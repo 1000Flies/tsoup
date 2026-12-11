@@ -1,0 +1,59 @@
+Extra browser voices (optional)
+
+Additional language models (unmodified, downloaded on demand in the browser):
+es_ES-sharvard-medium: Sharvard, two speakers (M=0, F=1), CC BY 3.0.
+Dataset: https://datashare.ed.ac.uk/handle/10283/574
+License: https://creativecommons.org/licenses/by/3.0/
+Model card: https://huggingface.co/diffusionstudio/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD
+de_DE-thorsten-medium: Thorsten Mueller, German, CC0.
+Dataset: https://github.com/thorstenMueller/Thorsten-Voice
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Model card: https://huggingface.co/diffusionstudio/piper-voices/blob/main/de/de_DE/thorsten/medium/MODEL_CARD
+fr_FR-siwis-medium: SIWIS French corpus, CC BY 4.0.
+Dataset: https://datashare.is.ed.ac.uk/handle/10283/2353
+License: https://creativecommons.org/licenses/by/4.0/
+Model card: https://huggingface.co/diffusionstudio/piper-voices/blob/main/fr/fr_FR/siwis/medium/MODEL_CARD
+These mirrored model cards describe training from the English lessac base.
+The upstream cards on rhasspy/main may describe newer retrained models;
+the download source used here is the diffusionstudio mirror listed above.
+
+Model: en_GB-vctk-medium, Piper. Original model card:
+https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_GB/vctk/medium/MODEL_CARD
+Dataset: CSTR VCTK Corpus 0.92, University of Edinburgh.
+https://datashare.ed.ac.uk/handle/10283/3443
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+The voice model is used unchanged. A shared model contains distinct speaker IDs.
+Training provenance, including the Hi-Fi TTS base model, is documented in its model card.
+
+Browser library: @mintplex-labs/piper-tts-web 1.0.5 (MIT), based on
+@diffusion-studio/vits-web. https://github.com/Mintplex-Labs/piper-tts-web
+Lab modification: the speaker ID is selectable instead of always zero.
+
+ONNX Runtime Web 1.31.1 (MIT): https://github.com/microsoft/onnxruntime
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+Piper phonemizer WebAssembly 1.0.0:
+https://www.npmjs.com/package/@diffusionstudio/piper-wasm
+https://github.com/diffusionstudio/piper-wasm
+Piper: Copyright (c) 2022 Michael Hansen (MIT).
+https://github.com/rhasspy/piper
+Uses eSpeak NG (GPLv3); source: https://github.com/espeak-ng/espeak-ng
+Browser runtime/phonemizer assets are fetched from version-pinned public URLs.
+No Windows executable or system voice installer is downloaded.
+
+MIT License
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

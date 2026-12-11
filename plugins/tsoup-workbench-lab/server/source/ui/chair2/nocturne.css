@@ -1,0 +1,47 @@
+/* Selected B — Website Nocturne. Surface treatment only: retain control order,
+   geometry, labels and behaviour. Loaded after the desktop/controller adapters. */
+:root{color-scheme:dark;--ink:var(--d-ink);--muted:var(--d-muted);--quiet:var(--d-quiet);--amber:var(--d-amber);--line:var(--d-line);--field:var(--d-field)}
+html,body,#stage{background-color:var(--d-surface)!important;color:var(--d-ink)!important}
+body,#stage{background-image:radial-gradient(ellipse at 42% 0,rgba(247,175,101,.09),transparent 55%)!important;background-attachment:fixed}
+#phoneApp #stage{background:transparent!important;color:var(--d-muted)!important}
+#stage[data-state=closed]>.relief{visibility:hidden!important}
+button,input,select,textarea,.picker{color:var(--d-ink);text-shadow:none!important}
+button:where(:not(.row):not(.text-button):not(#logo):not(#phoneLogo)),select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),.picker{border-color:var(--d-line)!important;background-color:var(--d-field)!important;box-shadow:none}
+select option{background:var(--d-field-solid);color:var(--d-ink)}
+input::placeholder,textarea::placeholder{color:var(--d-quiet)}
+button.primary,.button.primary,#phoneApp #dictate,#startPlaying,#localAIStatus #claudeSignIn,#controllerNetwork button{background:var(--d-primary)!important;border-color:var(--d-primary)!important;color:var(--d-primary-ink)!important}
+button.primary:hover:not(:disabled),.button.primary:hover:not(:disabled),#phoneApp #dictate:hover:not(:disabled){background:var(--d-primary-hover)!important;border-color:var(--d-primary-hover)!important}
+#turnActions button[data-kind=chat],#turnActions button[data-kind=react],#turnActions button[data-kind=declare],#quickPhoto{background:var(--d-field)!important;border-color:var(--d-line)!important;color:var(--d-ink)!important}
+#phoneApp #dictate[aria-pressed=true]{background:#673b30!important;border-color:#d88779!important;color:#fff4df!important}
+#mainNav button,#headerTools button,.text-button,#micBadge,#clearText{background:transparent!important}
+#mainNav button{color:var(--d-ink)}
+#mainNav button[aria-current=page]::after{background:var(--d-primary)}
+#clearText,#micBadge,summary::after,#openCameraPreview{color:#e6bc8c!important}
+#micBadge,#clearText{border-color:transparent!important}
+#interface>header,#routeBar,#workbenchFooter,#workbenchActions,#humanMoveHistory,details,#matchFooter,#controllerBrand{border-color:var(--d-line)!important}
+#interface .page-heading>.actions>button,#backRoute,#closeWorkbench{background:transparent!important;color:var(--d-ink)!important;border-color:var(--d-line)!important}
+#interface .page-heading>.actions>button.primary{background:var(--d-primary)!important;color:var(--d-primary-ink)!important;border-color:var(--d-primary)!important}
+#interface #currentMatch .aside-note,.chat-bubble,#phoneApp .chat-bubble,#localAIStatus{background:var(--d-surface-soft)!important;border-color:var(--d-line)!important;color:var(--d-ink)!important;box-shadow:inset 0 1px #fff1}
+#matchPhone:not(.error){background:var(--d-field)!important;color:var(--d-ink)!important;border-color:var(--d-line)!important}
+#workbenchActions .end-match-button,#phoneApp #workbenchActions .end-match-button{background:#42322d!important;border-color:#8c6354!important;color:#eec7b8!important}
+.support-dialog{--ask-ink:var(--d-ink);--ask-muted:var(--d-muted);--ask-amber:var(--d-amber)}
+dialog,.support-dialog,.transfer-dialog,#toast{background:var(--d-surface-soft)!important;color:var(--d-ink)!important;border-color:var(--d-line)!important}
+dialog::backdrop{background:#071711b8}
+#photoChoices label,#photoStatus,#photoQueueNote,#micHint,small,.hint,.subtitle,#receipt,#extraVoiceNote,#desktopVersion{color:var(--d-muted)!important}
+#answer,.reply{border-color:var(--seat-color,#d88779)!important}
+/* Solid sticky headers keep text legible while the controller scrolls. */
+#seatTabHeader,#seatTabs{background:var(--d-surface)!important}
+#seatTabs button{color:var(--d-ink)!important;opacity:1;background:color-mix(in srgb,var(--seat-color,#b2c4b8) 12%,var(--d-field))!important;border-color:transparent!important;text-shadow:none!important;box-shadow:inset 0 1px color-mix(in srgb,var(--seat-color,#b2c4b8) 55%,transparent)}
+[style*="--seat-color: #d88779"]{--seat-head:#49352f}
+[style*="--seat-color: #78a6bd"]{--seat-head:#243f49}
+#seatTabs button[aria-selected=true],#humanSeatBar{background:linear-gradient(180deg,var(--seat-head,color-mix(in srgb,var(--seat-color,#b2c4b8) 27%,var(--d-field))),color-mix(in srgb,var(--seat-head,color-mix(in srgb,var(--seat-color,#b2c4b8) 27%,var(--d-field))) 85%,var(--d-surface-soft)))!important;border-color:transparent!important;color:var(--d-ink)!important;text-shadow:none!important;box-shadow:inset 0 2px var(--seat-color,#b2c4b8)!important}
+#phoneApp #phoneMatch,#phoneApp #phoneInput,#seatHistory{background:linear-gradient(135deg,color-mix(in srgb,var(--seat-color,#b2c4b8) 5%,var(--d-surface-soft)),var(--d-surface-soft) 65%)!important;border-color:transparent!important;box-shadow:inset 0 0 0 1px var(--d-line),0 12px 30px #0000000a!important;color:var(--d-ink)!important}
+#seatTurnIndicator{background:var(--seat-head,color-mix(in srgb,var(--seat-color,#b2c4b8) 27%,var(--d-field)))!important;color:var(--d-ink)!important;text-shadow:none!important;box-shadow:inset 0 -1px var(--seat-color,#b2c4b8)!important}
+#quickPhotoCount{background:#ffe0a2!important;color:#172c22!important}
+#controllerBrand img,#stage[data-state=closed] #logo img,body.phone-entered #phoneLogo img{filter:brightness(0) invert(.94) sepia(.15)}
+#phoneApp #speechSpeed[aria-pressed=true]{border-color:#fa8c50!important;color:#ffd2af!important;background:#3e3426!important}
+#voiceTransfer{background:var(--d-field);border-color:#8e7951;color:var(--d-ink)}
+#voiceTransfer progress{accent-color:var(--d-primary)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,#seatTabs button:focus-visible{outline:2px solid #78a6bd!important;outline-offset:3px}
+/* Never suppress semantic errors, recording indicators or the user's turn pulse. */
+@media(prefers-reduced-motion:no-preference){#seatTabs .is-turn,#humanSeatBar.is-turn{animation:seat-turn 1.8s ease-in-out infinite}}

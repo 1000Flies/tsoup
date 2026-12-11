@@ -1,0 +1,21 @@
+#contactShortcut{white-space:nowrap}
+.contact-panel{position:fixed;inset:auto;margin:0;width:min(356px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;padding:22px 24px 16px;border:1px solid var(--d-line);border-radius:3px;background:var(--d-surface-deep);color:var(--d-ink);box-shadow:0 12px 36px var(--d-shadow);font-family:inherit;text-align:start}
+.contact-panel::backdrop{background:transparent}
+.contact-panel:focus{outline:none}
+.contact-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:6px}
+.contact-heading h2{margin:0;font-size:23px;font-weight:300;line-height:1.3}
+.contact-panel button{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0}
+.contact-panel .contact-close{font-size:25px;font-weight:300;width:44px;height:44px;margin-inline-end:-12px}
+.contact-email-row{display:flex;align-items:center;gap:10px;padding-bottom:16px}
+.contact-panel a{color:inherit;text-decoration:none}
+.contact-panel .contact-email{color:var(--d-amber);font-size:14px;overflow-wrap:anywhere;user-select:text;line-height:1.5}
+.contact-panel .contact-copy{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;margin-inline-start:auto;margin-inline-end:-12px;color:var(--d-muted)}
+.contact-copy svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4}
+.contact-link{display:grid;grid-template-columns:1fr 18px;gap:6px 12px;padding:17px 0;border-top:1px solid var(--d-line)}
+.contact-link-title{font-size:15px;line-height:1.4}.contact-link-hint{grid-column:1;font-size:12px;line-height:1.6;color:var(--d-muted)}
+.contact-arrow{grid-column:2;grid-row:1;color:var(--d-amber);font-size:18px}
+.contact-panel a:hover,.contact-panel button:hover{color:var(--d-amber)}
+.contact-panel :focus-visible{outline:2px solid var(--d-amber);outline-offset:4px}
+.contact-status{margin:0;font-size:12px;line-height:1.5;color:var(--d-amber)}.contact-status:empty{display:none}.contact-status a{text-decoration:underline}
+.contact-panel [hidden]{display:none}
+@media(max-width:1100px){#headerTools{gap:14px}#accountBar{gap:10px}}

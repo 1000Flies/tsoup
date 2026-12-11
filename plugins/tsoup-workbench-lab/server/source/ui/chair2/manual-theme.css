@@ -1,0 +1,14 @@
+/* App-only presentation. The canonical website manual remains unchanged. */
+@import url('/tsoup/theme.css');
+@media screen {
+ :root{color-scheme:dark;--paper:var(--d-surface);--ink:var(--d-ink);--muted:var(--d-muted);--accent:var(--d-amber);--line:var(--d-line);--wash:var(--d-surface-raised);--soft:var(--d-surface-deep)}
+ a:hover{color:var(--d-primary-hover)}
+ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline-color:var(--d-amber)}
+ .setup-block{border-top-color:var(--d-line)}
+ .ui{color:var(--d-ink)}
+ .search-row input{border-color:var(--d-field-line)}
+ .note,.example{border-left-color:var(--d-amber)}
+ .example,blockquote{background:var(--d-surface-deep);border-left-color:var(--d-amber)}
+ tbody tr:nth-child(even){background:var(--d-surface-raised)}
+ .manual-language select,.manual-language option{color:var(--d-ink);background:var(--d-field-solid)}
+}

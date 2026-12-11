@@ -1,0 +1,265 @@
+{
+  "sources": [
+    {
+      "family": "Noto Sans",
+      "file": "Noto-Sans-0-0.woff2",
+      "source": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5aPdu2ui.woff2"
+    },
+    {
+      "family": "Noto Sans",
+      "file": "Noto-Sans-1-1.woff2",
+      "source": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5ardu2ui.woff2"
+    },
+    {
+      "family": "Noto Sans",
+      "file": "Noto-Sans-2-2.woff2",
+      "source": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5a_du2ui.woff2"
+    },
+    {
+      "family": "Noto Sans",
+      "file": "Noto-Sans-3-3.woff2",
+      "source": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5aLdu2ui.woff2"
+    },
+    {
+      "family": "Noto Sans",
+      "file": "Noto-Sans-4-4.woff2",
+      "source": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5a3du2ui.woff2"
+    },
+    {
+      "family": "Noto Sans",
+      "file": "Noto-Sans-5-5.woff2",
+      "source": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5aHdu2ui.woff2"
+    },
+    {
+      "family": "Noto Sans",
+      "file": "Noto-Sans-6-6.woff2",
+      "source": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5aDdu2ui.woff2"
+    },
+    {
+      "family": "Noto Sans",
+      "file": "Noto-Sans-7-7.woff2",
+      "source": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5a7duw.woff2"
+    },
+    {
+      "family": "Noto Sans Arabic",
+      "file": "Noto-Sans-Arabic-0-0.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansarabic/v33/nwpCtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlj4wv4r4xA.woff2"
+    },
+    {
+      "family": "Noto Sans Arabic",
+      "file": "Noto-Sans-Arabic-1-1.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansarabic/v33/nwpCtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlj5Jv4r4xA.woff2"
+    },
+    {
+      "family": "Noto Sans Arabic",
+      "file": "Noto-Sans-Arabic-2-2.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansarabic/v33/nwpCtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlj5bv4r4xA.woff2"
+    },
+    {
+      "family": "Noto Sans Arabic",
+      "file": "Noto-Sans-Arabic-3-3.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansarabic/v33/nwpCtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlj47v4r4xA.woff2"
+    },
+    {
+      "family": "Noto Sans Arabic",
+      "file": "Noto-Sans-Arabic-4-4.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansarabic/v33/nwpCtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlj41v4o.woff2"
+    },
+    {
+      "family": "Noto Sans Hebrew",
+      "file": "Noto-Sans-Hebrew-0-0.woff2",
+      "source": "https://fonts.gstatic.com/s/notosanshebrew/v50/or30Q7v33eiDljA1IufXTtVf7V6RvEEdhQlk0LlGxCyaePiZTNzENg.woff2"
+    },
+    {
+      "family": "Noto Sans Hebrew",
+      "file": "Noto-Sans-Hebrew-1-1.woff2",
+      "source": "https://fonts.gstatic.com/s/notosanshebrew/v50/or30Q7v33eiDljA1IufXTtVf7V6RvEEdhQlk0LlGxCyaePiYTNzENg.woff2"
+    },
+    {
+      "family": "Noto Sans Hebrew",
+      "file": "Noto-Sans-Hebrew-2-2.woff2",
+      "source": "https://fonts.gstatic.com/s/notosanshebrew/v50/or30Q7v33eiDljA1IufXTtVf7V6RvEEdhQlk0LlGxCyaePiWTNzENg.woff2"
+    },
+    {
+      "family": "Noto Sans Hebrew",
+      "file": "Noto-Sans-Hebrew-3-3.woff2",
+      "source": "https://fonts.gstatic.com/s/notosanshebrew/v50/or30Q7v33eiDljA1IufXTtVf7V6RvEEdhQlk0LlGxCyaePiaTNzENg.woff2"
+    },
+    {
+      "family": "Noto Sans Hebrew",
+      "file": "Noto-Sans-Hebrew-4-4.woff2",
+      "source": "https://fonts.gstatic.com/s/notosanshebrew/v50/or30Q7v33eiDljA1IufXTtVf7V6RvEEdhQlk0LlGxCyaePiUTNw.woff2"
+    },
+    {
+      "family": "Noto Sans Devanagari",
+      "file": "Noto-Sans-Devanagari-0-0.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansdevanagari/v33/TuG7UUFzXI5FBtUq5a8bjKYTZjtRU6Sgv3NaV_SNmI0b8QQCQmHN5TV_9qo.woff2"
+    },
+    {
+      "family": "Noto Sans Devanagari",
+      "file": "Noto-Sans-Devanagari-1-1.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansdevanagari/v33/TuG7UUFzXI5FBtUq5a8bjKYTZjtRU6Sgv3NaV_SNmI0b8QQCQmHN6jV_9qo.woff2"
+    },
+    {
+      "family": "Noto Sans Devanagari",
+      "file": "Noto-Sans-Devanagari-2-2.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansdevanagari/v33/TuG7UUFzXI5FBtUq5a8bjKYTZjtRU6Sgv3NaV_SNmI0b8QQCQmHN5DV_.woff2"
+    },
+    {
+      "family": "Noto Sans Bengali",
+      "file": "Noto-Sans-Bengali-0-0.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansbengali/v33/Cn-fJsCGWQxOjaGwMQ6fIiMywrNJIky6nvd8BjzVMvJx2mc4I3mYvNY.woff2"
+    },
+    {
+      "family": "Noto Sans Bengali",
+      "file": "Noto-Sans-Bengali-1-1.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansbengali/v33/Cn-fJsCGWQxOjaGwMQ6fIiMywrNJIky6nvd8BjzVMvJx2mc4P3mYvNY.woff2"
+    },
+    {
+      "family": "Noto Sans Bengali",
+      "file": "Noto-Sans-Bengali-2-2.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansbengali/v33/Cn-fJsCGWQxOjaGwMQ6fIiMywrNJIky6nvd8BjzVMvJx2mc4MXmY.woff2"
+    },
+    {
+      "family": "Noto Sans Malayalam",
+      "file": "Noto-Sans-Malayalam-0-0.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansmalayalam/v29/sJov3K5XjsSdcnzn071rL37lpAOsUThnDZIfPdbeSNzVakglNOWE6zDy5A.woff2"
+    },
+    {
+      "family": "Noto Sans Malayalam",
+      "file": "Noto-Sans-Malayalam-1-1.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansmalayalam/v29/sJov3K5XjsSdcnzn071rL37lpAOsUThnDZIfPdbeSNzVakglNOWS6zDy5A.woff2"
+    },
+    {
+      "family": "Noto Sans Malayalam",
+      "file": "Noto-Sans-Malayalam-2-2.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansmalayalam/v29/sJov3K5XjsSdcnzn071rL37lpAOsUThnDZIfPdbeSNzVakglNOWc6zA.woff2"
+    },
+    {
+      "family": "Noto Sans Telugu",
+      "file": "Noto-Sans-Telugu-0-0.woff2",
+      "source": "https://fonts.gstatic.com/s/notosanstelugu/v30/0FlCVOGZlE2Rrtr-HmgkMWJNjJ5_RyT8o8c7fHkeg-esVARN5IjvvA.woff2"
+    },
+    {
+      "family": "Noto Sans Telugu",
+      "file": "Noto-Sans-Telugu-1-1.woff2",
+      "source": "https://fonts.gstatic.com/s/notosanstelugu/v30/0FlCVOGZlE2Rrtr-HmgkMWJNjJ5_RyT8o8c7fHkeg-esVARf5IjvvA.woff2"
+    },
+    {
+      "family": "Noto Sans Telugu",
+      "file": "Noto-Sans-Telugu-2-2.woff2",
+      "source": "https://fonts.gstatic.com/s/notosanstelugu/v30/0FlCVOGZlE2Rrtr-HmgkMWJNjJ5_RyT8o8c7fHkeg-esVARR5Ig.woff2"
+    },
+    {
+      "family": "Noto Sans Thai",
+      "file": "Noto-Sans-Thai-0-0.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansthai/v29/iJWQBXeUZi_OHPqn4wq6hQ2_hbJ1xyN9wd43SofNWcdfKI2hX2g.woff2"
+    },
+    {
+      "family": "Noto Sans Thai",
+      "file": "Noto-Sans-Thai-1-1.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansthai/v29/iJWQBXeUZi_OHPqn4wq6hQ2_hbJ1xyN9wd43SofNWcdfMo2hX2g.woff2"
+    },
+    {
+      "family": "Noto Sans Thai",
+      "file": "Noto-Sans-Thai-2-2.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansthai/v29/iJWQBXeUZi_OHPqn4wq6hQ2_hbJ1xyN9wd43SofNWcdfPI2h.woff2"
+    },
+    {
+      "family": "Noto Sans Armenian",
+      "file": "Noto-Sans-Armenian-0-0.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansarmenian/v47/ZgN7jOZKPa7CHqq0h37c7ReDUubm2SEdFXp7ig73qtTY5idbxZhVoDur.woff2"
+    },
+    {
+      "family": "Noto Sans Armenian",
+      "file": "Noto-Sans-Armenian-1-1.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansarmenian/v47/ZgN7jOZKPa7CHqq0h37c7ReDUubm2SEdFXp7ig73qtTY5idbxYZVoDur.woff2"
+    },
+    {
+      "family": "Noto Sans Armenian",
+      "file": "Noto-Sans-Armenian-2-2.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansarmenian/v47/ZgN7jOZKPa7CHqq0h37c7ReDUubm2SEdFXp7ig73qtTY5idbxYhVoA.woff2"
+    },
+    {
+      "family": "Noto Sans Georgian",
+      "file": "Noto-Sans-Georgian-0-0.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansgeorgian/v49/PlIVFke5O6RzLfvNNVSitxkr76PRHBC4Ytyq-Gof7PUs4S7zcH6Ukdjo.woff2"
+    },
+    {
+      "family": "Noto Sans Georgian",
+      "file": "Noto-Sans-Georgian-1-1.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansgeorgian/v49/PlIVFke5O6RzLfvNNVSitxkr76PRHBC4Ytyq-Gof7PUs4S7zcGyUkdjo.woff2"
+    },
+    {
+      "family": "Noto Sans Georgian",
+      "file": "Noto-Sans-Georgian-2-2.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansgeorgian/v49/PlIVFke5O6RzLfvNNVSitxkr76PRHBC4Ytyq-Gof7PUs4S7zcH-Ukdjo.woff2"
+    },
+    {
+      "family": "Noto Sans Georgian",
+      "file": "Noto-Sans-Georgian-3-3.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansgeorgian/v49/PlIVFke5O6RzLfvNNVSitxkr76PRHBC4Ytyq-Gof7PUs4S7zcA-Ukdjo.woff2"
+    },
+    {
+      "family": "Noto Sans Georgian",
+      "file": "Noto-Sans-Georgian-4-4.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansgeorgian/v49/PlIVFke5O6RzLfvNNVSitxkr76PRHBC4Ytyq-Gof7PUs4S7zcB2Ukdjo.woff2"
+    },
+    {
+      "family": "Noto Sans Georgian",
+      "file": "Noto-Sans-Georgian-5-5.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansgeorgian/v49/PlIVFke5O6RzLfvNNVSitxkr76PRHBC4Ytyq-Gof7PUs4S7zcH2Ukdjo.woff2"
+    },
+    {
+      "family": "Noto Sans Georgian",
+      "file": "Noto-Sans-Georgian-6-6.woff2",
+      "source": "https://fonts.gstatic.com/s/notosansgeorgian/v49/PlIVFke5O6RzLfvNNVSitxkr76PRHBC4Ytyq-Gof7PUs4S7zcHOUkQ.woff2"
+    },
+    {
+      "family": "Noto Sans JP",
+      "file": "Noto-Sans-JP-0-0.woff2",
+      "source": "https://fonts.gstatic.com/l/font?kit=-F62fjtqLzI2JPCgQBnw7HFowxrf1bTlAgmUljrhS3hzUFe-MCMW6l3nyUTMrb-R0o_PcpihVyLtnlznLL7qmTrpwXBC26gpOB4zLFJGgsMT5aaidZAiprh63TrOzHlm3PR82g7Pof4LvY8G2p5rQiZRFsF9g9pMwr7zGn0itmlCRTdlq9MAtatJHtXIjNVvS7yaaNsSo5NthnNrL0MkEjqdnGxCq9dCtI7rzWOF3ozrMUPdPkxMVkWc6iEsbs2IGVe8V4LgBG6880DLp5YIu1w6En0ptm2Ve7kC8y4qP_apyyT8tZFp-9AQMn2GnTZDFE3RSIcL3HdUTBmipWRf555AmgrDgG_KE4flrOkN7b5_oirOZ1EYZtnHpX65n4QR172xnDEvqfXFAi04qidj9qpPGMAbNv3EevmIToE0Z85LHmDJVQLrigNYv6gHdvb6T6giRYGWkhCD9jiIU5qx58mstHEfgcIaFct0UFzr6UEKzAEIP_f0_7zVK0xacyDE279JZgb4A5gKJHG_cfSACbqEIuo_pZKbGi6MaS_9DbmNO_o05VhOhZvr1U252TlZND0SRIOCLxj5WmC4jU5fG79aWsI-SpIxWFheIC4TqwHT8pbUvplfWFDBqsnAU7W8DczguLeAapBKVLShzpboxtk4wURei3NYm8H-rFEOQvpsm-qkkAmHz6TCiuBi5HYSumBZW9GN7ep9SHu8eHrSDi9mFWAyiDGb94wnF0PUpCFS5oUlybqIUtOzEX4HuuC14IPbD5v2pYn4AIqHRc5nnU9N_eB9nfq2t0hUfVtgL1DcxnbfrnwRyfCc95KATIhOTASYt3hlVUgEvFm89-KKpG8TEXUZ8rG-zmALokT82npezFaSfzb_aiK446qjPtSotragCX-Zo4seRl_udnNNQopEVOZ3fzjjBTRCpapDSw8a15n7zNUNi6Yl9cPJjUj0GY6Ufcm5TKQqNvncwT4EFGkIDuUKXitXDC0buUgwZJAsE8JwT2ykWiQyhQyVAq3AzGnd_qj2s8NI12_Z_KBlJDltHKJpHDo2WO3yvkyoMM_wsmQs3YTW8gYiOgSQ3y4sgHXc68HsTyk8xYdgEmP-VrW0GHtyP3OIvX70l21m0QshoRizfVyEyE3pEUNE-TXY6Z3NSXpeR8wLKQsFCAW0FwGNWFAU6LiUniyV-IgMsuPnwCIhpY3nCZMEaxeIJU7U_S7FB3NWhOKTmOYzke_7yRfEEwhEMBcp5MofXp0jLR_1tCX2QfVpCFZgfLf8PWDkvz2v0bz_Y_X_10VQ-n4kh8hDm2p51txRXpfJKRrxBq7qtzrxTuMzJg0POg&skey=72472b0eb8793570&v=v57"
+    },
+    {
+      "family": "Noto Sans JP",
+      "file": "Noto-Sans-JP-1-0.woff2",
+      "source": "https://fonts.gstatic.com/l/font?kit=-F62fjtqLzI2JPCgQBnw7HFowxqO1bLdFw-tujzYYH5LZVGGDiUu3FvcykL3s7mqyIn0W56bfSTQj1raK7jXqjzU4HZ-3K4VPRgPLlR6q8UvxaCdapYdsb5F1jzx_39YwfJCwAjxmPg1gIk405tqYCNQL8R8gd9N37vzEnghtmxAaTJgjtYEvK5AP9DBs9BmarmTT94bt5Zkh3ZiLEYtHD-VoWlKj9JKp4vg_maO-ongM0bXDElFf0CVxCQlU8iGHFKyVofuCmuz2UXHppMElFk2PngktWiYZLwP8ysnN_O7wyHulpR5zNUAPXiXuDNSOkjHcYIdz3JCUxy0vGFIy5tXuA_UumrdKILymOwa4btovS_ZY1QPb9zTkHuttYEFzrilhjQ7r_DRDCgtsiJ27a9aB8UOKvjRcPySfYQudstRH2XTVwfyiQZAia0fTfPlSa09S4SJlxWc4D2Xc5-uwMyzg3QBn8cEBc5qZVn1x0QXzgQVO_Lp8bnIIklGQCXny7pqQgPaEp0oMnSfavGnCb-iJe8ZhpewByunaCrXM7yiOf8b511hn57F0kiX3Dx3Nzg8RIavDh3VfmWUtUtsIbppQccNQZcDbl1sLSwZigPY-ZTfoJtUfVLNn8vNS7exJ87tnbWPfJJKa7ah_ZTp4ts58kZdhHFbq8P4vlMIYfholuihmwq_-Kf7kONb7XUsoWNmbdKzx-lAd3iOaXngJSxUGWMDiDKu5Y8TFED4ryJ644YN0bmhZdCaL30unOOczoDzH5jeoIrQA4mvTM1AvExq2-NYhPmSjktwd1l7ClLH1nTFin4M_vKC5ZCee4pSZgaDpXpAVUogkVub8-Ctl20yIHc46bOd3WIpjkbe2Xh8wVS_SDTSZCCV8KiJNtaCubSKHH2yn4k0VF3EWnFoeohiU-RRfzrFPTZlvqhkUQ0i0pvD1tc3nKQZwcH1mUrIHoyoeMuFSqYWK_vgwzw4Lms1IOc3XilnFi8rv0oAYJIcAMBAWG6TQyYFrw6jCK_2xWvrzqrAhsF53m3oy6JVBTtfMKBZLTc5VuD9tUGmK8L-umki4InY3gsvOwmcxyMnt3jX28zkSiQk64p5KG7kWbi1H3ZxF36Bg3PEkWBW4QYStxWCdFGxyEDaHE53-Tjn5pDxVndicME3HwY-DAiAPwy5YF0g3LWhhiGj3oUEsu7vxy8qqYDqKJ4JUxqFG0Pa6iPLPn5Yge-dhA&skey=72472b0eb8793570&v=v57"
+    },
+    {
+      "family": "Noto Sans JP",
+      "file": "Noto-Sans-JP-2-0.woff2",
+      "source": "https://fonts.gstatic.com/l/font?kit=-F62fjtqLzI2JPCgQBnw7HFowxrH0L_PNwK-nzHNV3Ncd1yRGig5xVbI6E_jjrS-7ITgT5OOfynCsVfIAbXEizHH0XtsyKMHJxUdKlloj8g94a2MSZsMkLNU9THg5nJI-f9NxAX8rvU5m4Q02pVZSy1jD8pIg9F5wrXHOXYWhWJ2XDxRttg3m6B_M97-jN5WdLejc9ApuphXl3hXN0gYCTGhhWd-odx9nYXU52i62ofVAUjjEEdxQk6h8yoRdca1BlyBTYndHWWBy0v2k5wKsVY4GHcruGeXfbMA-yQoHvyq1S7_optq9doTOneFhzxCH0fWYY0O9H1RZROssG5P4JRRjgDVhWXeNo3xiuMY7rRqoyDbY1sCUtPdrHSiqI4K87eqjTs3kP_dFichlC167aBWGcoFDffbX_OXUYspasRoGGroRAjKkwl4s6IgXfzfT6IHVIuynhqq8zK4bZCIysOUoQ&skey=72472b0eb8793570&v=v57"
+    },
+    {
+      "family": "Noto Sans SC",
+      "file": "Noto-Sans-SC-0-0.woff2",
+      "source": "https://fonts.gstatic.com/l/font?kit=k3kXo84MPvpLmixcA63oeALhLJAJ9ux-d0gim_M-N2jf4xBrcZTxftPUvK5S8CDpioutF7iIbYuqtEMw0Xz5UJDoHfamfHmTMbhmZsE8oMq4bBLFExIjTFGs-zX73vh-PG72tu4_azTgrLt2p-5NaL2CrhHLn0g5iPk2brN3Zlb9fxiN5kcjKvSEkk1er0eHJnsmmnKWdwCSMKm38Uj6G1HIopgJ08FwnPho8xvpjqCMj9xNPzH4QFs46dVJrLLOdvuLrgMGb-HXbKv-62CUxzaLrVfiuP6229tsF67I20A4oOXIF-q_mBpnCEWva3E7b5UqrdHHXktiiMsR2-Ji_jml3RnkYc8Y-ws79lW0Cpun8UoXLd_Y25pBWrXB46-QTRnZgVPyDGT1fUIm3CFzNNIV2LXmaFrYnlyHXT0P7XX-MIsi2TrOFJPjU7yKiVYxJVbh7JNhUUBXXgyf8etfCfLOm5r7Mcm8uv-pi4p19ay-Yq5Xc3iNbT08Gy5libNLThxfl-hH-TPS4dZa4-nLK7HBlcYn3iW0RvUYDTS2BSgFleNGDAzfBH6wiX1BiD9Wh9_y6V6UddaG2XQl8nd16dqAn7cdGSFoVKdF1yZUmYIjn8e1pMDeEWoLI_PdSu-DvEkUHYzwMyqi0YvPMolGkZjFujjJ6y87McDG9JQGAt7RwIUiVV0UMvn521axeVwLckOJ7IXNc4vc--1mAKwFV5UF3dvOss4Wp9Up55HQH0QifdW0jd0d91tUd-MK8xRq9lQEH_1mhmGP1phuXN946xpcrQOwpmvZbhczKDWO1EL165Pvi7EPRkUBid6KJOL3TugdNIm5oDZu-_eGKnPxGUhuw4ad4I6aq-kFsovVhc3HCFXtphQHB-1POztlA98GPfMlvoUWccFUZ06NkaH7GQSyXlHhtgQ7xAzXCSWo6B10BI_GB0Nl4PZXc8cIhTuNNrDF6rfcsK9x_MHpb8iT9BvbCh9EK3usVH2SQZi8Oyaffi_Bk3GkxL-aU5NcXU2e5994MMPfDWOkTC0_tCpogJxIKbHhSj8TRZL7KkZ1IRhZQSEMqkYcPETU2YYfWdbDID95QnfCeMKL1LAeSPepVV5KfLSuMy-sgIt-_VP7DM7St9cOqwdjlVtcfmq_O93Kvcd10sItjubgiJWeT_uIbfdsJcqDEONvmxsEPPhQdDQuKRUQK5xbORw_GuzIlIiIYtU0uGVILtve3Q&skey=cf0bb10b5602fdc3&v=v41"
+    },
+    {
+      "family": "Noto Sans SC",
+      "file": "Noto-Sans-SC-1-0.woff2",
+      "source": "https://fonts.gstatic.com/l/font?kit=k3kXo84MPvpLmixcA63oeALhLJBi9-lgbkoFvvEmOmrH1BJydJbofNHPr6xOyCL0uomwB7qYVYm6rkEgxn7se5L9I_SzZHuEFbpxTcMrjcivThDRFhA2UVO5yzfx8_p1CGz9g-w1ZzbqgLl_pexFTL-KjRPDjEo2jvs_aLF-clT0QBqH20UmIvaBiU9blkWCAnkhqnCRSAKTG6u1wUr6AlPIv5s0y8JMuvpr1Rnti6KJpd5JLjP8aFkzxtdDq7DDYPmEmQENRePdWqnr5GKF0zSaoFXzofynxdl9EazZ1kIokOfbN-isvxh0J0ewSnMkZ5c2nNPbQEl-lskC8-BxzTu28hvwec0M6wkv9FejC5mw-Ug_Bd3xxZhrYLfr7q29cBv0tVHdOmbYZ0ALzCNeLtA3-7fHSlj5uV6gSz8o7HfZCYkDxjjvOZHDVr6qolQSMlTC45FCakJ1fw69xulgKvDxrpjGAsuHsP2SuIhO066Ed6xtZ3q3Xj8FJyxctbFzax5nkOptzjH41tRx7evgI7PqscQM_ieeX_cyDDacJCosvuFuIA72EXyZkH9lsT1wt93W4VOPSNuaynk40Hpox9edj7oBLSx0fapm2ytwvI8EtcqWic3yMmcmHP7zUuK2kkQjMIHNEyem0obLJ4RCuJXBtDXC-iIwLc3N45kOLNPYzYgrS1AdG_Tw61u3WlENTE6P24jKUobb6uBhD6EdYpgd9dbXjsMPi9gx1JzLGEk5dtipk9AP2VZGV-4Z1hl_wVkTDfBxkmyYz5V6ftJs1hdIiQ6ksmbMbBohFjic_k_myp78urwdUkgTk9OYIO_lauUPEISogzt_2vqXCX7gAEV--4uS5IOXneQJqYbZjMP0I1vehhozBeN7JjVRKNExDv0Ti4snSc9nQECyna_EJgqCQF_RigoJyQLkGSud8xNBEYHyI01RzvhgSck8nDW5Fr7w2LnorKFFwc_dWMan0hXoEBF3MHWfQ3OgU5aNDimRWyDPtX6rybCVSpxTVUKRztBpJszOOWy3dSIssyV6v5NYDL7wWjAAfp3oHEltLRdeai4KnEkdA0vXx4kcS9nBLzB7XHjAeM2G6b8QdPimSFFFQbuhOCCgv4Ry51z3KsHet9gCtQhoslRWUWW6F9LNochM1c0WnenYkpqmdfS3ffhWI8W5D-xUkhQyL_d_ajsIIxo3CQ&skey=cf0bb10b5602fdc3&v=v41"
+    },
+    {
+      "family": "Noto Sans KR",
+      "file": "Noto-Sans-KR-0-0.woff2",
+      "source": "https://fonts.gstatic.com/l/font?kit=PbykFmXiEBPT4ITbgNA5Cgm202xs73GUPIOLTsbJ0lB4f5KY6ARA7rDwJKovYFlEgnnDMPQASO_a-5peXcvtmMHw4JSnD4dY5A5YIOcoo2Rm-CJ08ccl5RjxusHHlRsNzu79Mh53N7rHk-jx5FcIo8gS1nqKdlSX6BrhC6tVTCQFfNd5pQHcQgX-_7HXfmnSNeWqnH9wl90Idp2jkeurPEfmUdx6xeV2SxV8UJ1QhL6EZWZPFQu30lziF_EzCJp5ua7PqIqO1iGjGaWguUHl1OTcwiXujsJiAx1VGqloA2IqEaGsHAVWtoISzvdYeDvz-7ZzOmh1mrsNse-9etPmVEIAxk3Q1kwtx2PovBe7D7pgZA5ejknaDqXG0Oc_9G7WdhT4QmQ1OduSTsfjoWmMvLpgMdkNWOy4nMnQMfFQ-Lg5J8T2fTXtzKdTGYZ_AXjMtPsl501pM4kWptDaNmpdjjhUEBTYyUVglwUEc5LFzG_-DB35PVIvmJTCtPpMOpF0_cEmOawcWgj_OBceR0lLkaPTKv5HaBVybRWvu77x7xPBodWJjt-GGw0ug_w9AloNf6eGSqzpobvj0W2cS053Ek0SCTwE4TOAs-WhgS7Cq8smvA0pHINlDaaq4c4po7Njudv8TaK_VXAayLjlShwlbAg9vlhIqoR5PBNLl4Lj_vcXbsl2Jwc4B3DVvWNAo46crqUp4IXqyRYOMwGgN_Ch6XvLc7h7jiRXiggNZHRIROZBx0aCS4ceLc_kREhUXHrgZPr_rAgiVizj61zr_iN0yyi7l0bBgs2TGzGSDAafKg-hTmtLX-Zi6IHaAzUXnErunpXLVbbP9hQCdM3fPgMusHCivz7VMX7wSOeJFBAUWOY47c0UhE_p2PIudw2LduM3j6c83019OCIIcKA_bdCZaqoVsrw7vUbj9uZwhhNvvTr-TEtbt2bR8BP94P2J_LYbgbIpx2cRgmCER2otp9Nm4vlNW8-5tL4v-X5Vhh_dH997kx1QRqEdQtf1pyfBU6cB-ovPR4b1XJ8tDGaLdz3cq_JLupZu9OLzrb3KYUx2gfJZB_FdeGLIPWhJgLEIfX47h2MeePKZb77oSxbjv3fEOz1G9aoUfphvjebZSstYlffNPdlSJFGraVry6uvKLfjP5cdrYYE6dRMf3fnqeR52-xVIIBlJawlrjHXQN2LiRu3dJyQI1fquRLitzme42wgxYb0L7XmuHvf6Qg&skey=87e7ee645936e2c7&v=v40"
+    },
+    {
+      "family": "Noto Sans KR",
+      "file": "Noto-Sans-KR-1-0.woff2",
+      "source": "https://fonts.gstatic.com/l/font?kit=PbykFmXiEBPT4ITbgNA5Cgm202xA73OQOYa2b8P0-lVFUZemzQF-y7XOAKgJWFtjjXvbGvYYTu3DyJhGWcn3k8Pt45a7M4VH3wxKKuU6i2Z17CBi38Uz1hrnoMPQjRkb7ezrGxxhELjSjurlyFUcksoZ93iBeVac7RjsBKlYbCYLbdV3ogPSWgfwxLPeUGvaIueisn14sd8Ccp-lj-mtKUXhYN593OdzdRZGTZ5stL25UmVwJwiKy17iBvMzD5h-q6zOiIiP4yOjNqejgUPp2ObQ7yfij8BtGB9eAKtiC2A_K6O-BgdEk4AA5vVKUDnh_bRhNGpnkLkfru2gVtH7ZUAR60_B9E4_2GH7uRWoD7hzbwxNk0vJBqfS5-UryGzDbhbubWYjGdm4VMXIr2ukkbhII9sjS-6Wm8v9DfN87LoVCMbdUDfJ_qV1AYRZCnrtsvkE609ID4s2jtL6Emh_mjp2JBb5xEdBjgclQ5Dl2m3eHB_GBFAQhJb_r_h3GJNP9cMdJq45XAraPBU7WktthqH1HPxgSBdUTxeEkLza7RHortehid2oFQ8Ag_4fOVgteKWmZa7JuLnE6m-8cExXNE8zIj4kzzGhg-iBsyPimsYEhgAMBY5ALquP2MMPm75Eo9bcda-ffn047bXIXREKXAUQt1V0s4lHLx5_no_s-_oYSsR6Fgo1I33dnm5Ii4OUl6gh_oji8RsGCwyoAf22_XbTZ7VjnClPmQUUfHlRY-tY40udSooOEsL1ckVFQ3fxePfskgUxfiHw-lH73C5k6CWqiEvWvMCGADyALguNGwKzQ2ZZROtxyozJIjgEsUf9kZjYU7ve8hkTfMDOLw4_l32yrTPFIXPgTOqZLh0EXugX2MM7rkHGxPweTQO4du0GoKkM-ENKHSw-b64DR96lXKQop7IGsEje4OhNgx1RjzTBdEVlk2jg7B3M4fO53bgqvbwe12knoW6yQWQbtd1TzPd_ScGLjbAc_nBntRHsA9FKrhNheK8tVtnFqynxX6kx0YXgZonlZpA_IGmZWzLPpf1YrZl62-3mkbLfVkNjq_1NK_5JSG3eBGdZmr4aaXEpqmwHev2edbHuTRnhlnjEKzJG06UVfJduk-nYR8RXsPjCJNZcBV6lXlX8-OTILPfN6choWY44VRwe5PbtTRFw2hpJAhZKUQZWuHruOW3cdOLiBSswx_WVUreWx2iC-gcGUrImyXaKL_jfQJNi2mueXatrLyqMMXR56G2-ldNq5Dm5lcs6zHRepAxDU-wgmw&skey=87e7ee645936e2c7&v=v40"
+    },
+    {
+      "family": "Noto Sans KR",
+      "file": "Noto-Sans-KR-2-0.woff2",
+      "source": "https://fonts.gstatic.com/l/font?kit=PbykFmXiEBPT4ITbgNA5Cgm202xs73imOo2BQsjD8V5yRJyS2ApL5L77F6QkcVdPlHfPHfoNYuHX7JRSeMXjk8_-45qpEYlV3gBaIOkqo2pkwyx388klyxbwhs_BgxQ30-HEJxFODbX4oefP_1g2v8cv4HW3QFuk0RXVDqRhWiszWNhOhg7qRwrIyL7hQ2bkAuqckHBGitI-fJKWs-SZIUjUfNNI3OpGYRtzXpNfrLCKYGheOwWl11LwH_8gLpRslqDZtYSY9i-1Nau2gU_0y-rN1yv-qsx_PhNNLadwCWwxIK-0CAtOo4wK__lAVjXq5LhVB2ZSuLUqruGVUN3PT0wpzEP560IG0G3FlRmWE7RNfQBwo0f0O6voyukR7mD4cBrWQGobONW_RcnOn2eupbRCJdcueeKbscfyBv9y2bYYPcrQQzvL3Kl0MYheIHbtm_UEw0NLEYcrit7nCWRimDZrAhrn30tfhQs7f5z682HDHxPELVwSr5r_hPRxC59J988aFqI_agbZMBk4Tkdtl631H_BgdxtbaxuGt7DZ1hrStdyYo9aRLQQ4jfUnIlMVaK6eZKX2g7L72mSEQ0dvBkQKAjUd2TqboOyHvCfkksIDrQQFA4pLIK-E2ccGpbpMvtLTQKuQSXkqw7HVfxUWZAEPuVFwoo1BCxpzrovY3_4sXsBOCQ4AHnnsmmp5hoeln6wQ0YzS4B82IwiYJPmG33LsU7FTsC1_vwElZH1gSu9pxk-vbY48B8bGZEF2RnPDS_PdkwEAcCXB_lXN9SpS-CGdv0_mpMS1JTizAA--LgaAdmJqXu9Cwoj6LDw3tEPNq5zoab_v-x0iaMT_OAoOu3mDkDf1NXfvUe6WCRkLd-wY_Mc0iEXJ6vgOUAeqYekUl60e60dbMigvXqoUXtq1eqA5rrYXukzN2OxepBlBlzDRd0F1vWz_5xnTw_ek57w2uLgT9m0qp2q_R2AWpNlc2fNzQsWHr7QR23RqiRXhI9VBvxdrfaskWd3Moi34Xa04yIHneozcfpUGOGygbTf1vPhio5xBwejct7flbEZfq_lNLvpJQGnfCGNfl7oebHUtuWgIVfmPdrX5Qx3xjHzXLjZV1aEEcZN_jO3HX8BFjfzQI9JJBFqwQlHpzODeC_PZ8sx8VoosRxgUw_LiZRV5xx5ALBJAZgJimX7ZNGnrTObUIy8BxvGmebOl5Wyz9gM6V7YC9XKoCfz8XA&skey=87e7ee645936e2c7&v=v40"
+    },
+    {
+      "family": "Noto Sans KR",
+      "file": "Noto-Sans-KR-3-0.woff2",
+      "source": "https://fonts.gstatic.com/l/font?kit=PbykFmXiEBPT4ITbgNA5Cgm202yTCRaGWOKaL6fbuTFsFfOOhGVKgdH9Vsg_JTtXyRvUfJYEH5PareZeOLfo_rzJkumTRPp2j3N3RZoKxxlAnl9nkrkTmmbG87_twmUio5DnUmFIVMX56JfCqig_67cwjQKFICyZuGLla9NVO10wIa1MznvoIn_Pgcv6BhPy&skey=87e7ee645936e2c7&v=v40"
+    }
+  ],
+  "cjk": "Subset covers every CJK character in the application dictionaries and this prototype. System fonts cover additional user-entered characters."
+}

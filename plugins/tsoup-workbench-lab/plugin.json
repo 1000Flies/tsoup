@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tsoup-workbench-lab",
+  "version": "0.85.4",
+  "description": "Play your board games with AI opponents and a phone or tablet controller.",
+  "author": {
+    "name": "tsoup"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "tsoup!",
+        "shortDescription": "Board games with AI opponents"
+      },
+      "requires_local_executor": true
+    }
+  }
+}

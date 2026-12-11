@@ -1,0 +1,19 @@
+# tsoup! for ChatGPT on Windows
+
+Open ChatGPT desktop, choose **Codex → This computer**, and paste the appropriate message below. Approve access when requested. This is the Windows plugin, not the former standalone application.
+
+## First installation — copy this message
+
+> Install tsoup! on this Windows computer from its official Git marketplace: https://github.com/1000Flies/tsoup.git (branch main). Do the installation for me; do not ask me to locate or replace folders. First check that Git and the desktop app's Codex CLI are available. If codex is not on PATH, locate the bundled codex.exe under the installed OpenAI desktop application and inspect its plugin help; do not download an unofficial executable. If a prerequisite is missing, explain precisely what is missing and stop before claiming success. Use `codex plugin marketplace list` to inspect existing sources. Add the source with `codex plugin marketplace add https://github.com/1000Flies/tsoup.git --ref main`. Its marketplace name and plugin name are both `tsoup-workbench-lab` (legacy technical identifiers); its display name is tsoup!. If the same marketplace name is already registered from a different source, explain the conflict rather than deleting anything automatically. Install with `codex plugin add tsoup-workbench-lab@tsoup-workbench-lab --json`. Check the exit status and reported installed version/path. Do not edit plugin caches or alter other plugins, game libraries, matches or sign-ins. Tell me the installed version and whether I need to restart ChatGPT and open a new Codex / This computer chat to select @tsoup!. Do not say the plugin works until its MCP tools are available and a harmless check succeeds; distinguish installation from runtime verification.
+
+## Update — copy this message
+
+> Update my existing tsoup! plugin on this Windows computer from https://github.com/1000Flies/tsoup.git, branch main. Do it for me without asking me to replace folders. First ensure I have saved and closed any running tsoup! match; do not stop an active match yourself. Locate the installed desktop Codex CLI, inspect `codex plugin marketplace list`, and confirm marketplace `tsoup-workbench-lab` uses this exact official source. If it points somewhere else, report the conflict before changing it. Run `codex plugin marketplace upgrade tsoup-workbench-lab --json`, inspect the result for errors, then run `codex plugin add tsoup-workbench-lab@tsoup-workbench-lab --json` to install the refreshed release. Record and compare the old and new version; if unchanged, say it is already current rather than claiming a new update. Preserve libraries, matches, sign-ins and all unrelated plugins. Do not uninstall the plugin or edit its cache manually. Tell me the resulting version and ask me to restart ChatGPT and use a new Codex / This computer chat if required for its running MCP process to reload. Distinguish files updated from successful runtime verification.
+
+The MCP server runs on the user's own computer. GitHub distributes the plugin code and updates; it does not host matches. The marketplace includes the unchanged Node runtime required to start the local server.
+
+## Maintainer release procedure
+
+Publish updated plugin files to the same repository and main branch, with a new package version in both manifests. Keep marketplace/plugin IDs stable. Never publish personal libraries, matches, authentication files, or development test data. Users refresh the marketplace AND run plugin add to adopt its current version. An already-running process must be restarted to load changed files.
+
+The Git installation/update mechanism and MCP startup are tested separately from gameplay and the embedded host interface. A passing package test does not certify every UI flow, including the previously reported embedded “Table closed” issue.

@@ -1,0 +1,26 @@
+/* Selected B — Website Nocturne presentation tokens. Semantic status and player colors remain independent. */
+:root {
+  --d-surface: #10251e;
+  --d-surface-soft: #1b3028;
+  --d-surface-raised: #1b3028;
+  --d-surface-deep: #14281f;
+  --d-field: #14281f;
+  --d-field-solid: #14281f;
+  --d-ink: #fff4df;
+  --d-muted: #b2c4b8;
+  --d-quiet: #b2c4b8;
+  --d-amber: #fa8c50;
+  --d-primary: #fa8c50;
+  --d-primary-hover: #ffa56f;
+  --d-primary-ink: #172c22;
+  --d-line: #486356;
+  --d-field-line: #486356;
+  --d-backdrop: rgba(26, 29, 24, .58);
+  --d-shadow: rgba(24, 26, 22, .28);
+}
+/* Selection: Resources/Design/FINAL/Application/B-Website-Nocturne.
+   The restrained warm illumination is CSS, not a loaded background image.
+   Do not apply glowing borders to every control.
+   Preserve semantic status colors and individual player colors.
+   Validate muted/placeholder/disabled text against the actual composite. */
+

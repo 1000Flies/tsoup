@@ -1,4 +1,10 @@
 # tsoup!
+
+**Claude Windows extension:** [Installation and updates](./CLAUDE-INSTALL.md).
+
+
+**ChatGPT Windows plugin:** [Installation and updates](./CHATGPT-INSTALL.md).
+
 ## Physical board games. AI opponents. Your next game night.
 
 

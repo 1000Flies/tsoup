@@ -1,0 +1,3 @@
+import {t} from '/i18n/client.mjs';
+export function deleteButton(label,action){const b=document.createElement('button');b.type='button';b.className='delete-icon';b.title=t(label);b.setAttribute('aria-label',t(label));b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>';b.onclick=async()=>{b.disabled=true;try{await action();}finally{b.disabled=false;}};return b;}
+export function deletableRow(button,remove){const row=document.createElement('div');row.className='deletable-row';row.append(button,remove);return row;}

@@ -1,0 +1,67 @@
+@import url("/tsoup/theme.css");
+.card-rack{margin:1rem 0 1.1rem;padding:1rem;border:1px solid #dcc58b55;border-radius:14px;background:var(--d-field)}
+.move-issues[hidden]{display:none}.move-issues{margin:8px 0}.move-issue{display:flex;gap:10px;padding:10px 12px;margin:6px 0;border:1px solid #d9ba67;border-radius:8px;color:#ffe7a7;background:#493d23;font-size:14px;line-height:1.4}.move-issue[data-severity=error]{color:#ffe0db;background:#572d2a;border-color:#e0998d}.move-issue>b{flex:0 0 26px;align-self:flex-start;border:2px solid currentColor;border-radius:50%;text-align:center;font-size:19px;line-height:24px}.move-issue p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.move-issue strong{font-size:13px}
+#status[data-connection=connected]{color:#ceefbd}#status[data-connection=disconnected]{color:#ffd0c9}
+.move-issues{grid-column:1/-1}
+@keyframes issue-attention{0%,100%{border-color:#db665b;background:#572d2a;box-shadow:0 0 0 0 #ef786000}50%{border-color:#ffb5a8;background:#8b352e;box-shadow:0 0 0 3px #ef786088}}
+.move-issue[data-severity=error]{animation:issue-attention 1.6s ease-in-out infinite}
+.move-issue[data-severity=error] strong{color:#ffb0a5;font-weight:800}
+#turnActions [data-kind=chat]{grid-column:1/-1;order:10;margin-top:8px;background:var(--d-field-solid);border-color:var(--d-quiet);color:#f4f6e5}
+#returnToMove{margin-block:12px;min-height:44px}
+#localTurnNotice{border-inline-start:3px solid #dcb771;padding:10px 14px;color:#f3d9a8;font-weight:600}
+@media(prefers-reduced-motion:reduce){.move-issue[data-severity=error]{animation:none;border-width:2px}}
+.card-rack[hidden],.reply-details[hidden],.turn-pause[hidden]{display:none!important}
+.rack-title,.reply .rack-title{margin:0 0 .7rem!important;font-size:.82rem;font-weight:600;letter-spacing:.04em;color:#f6e8bd}
+.rack-step,.reply .rack-step{margin:.3rem 0!important;font-size:.76rem;font-weight:600;color:#f6e8bd}
+.card-slots{display:flex;flex-wrap:wrap;gap:12px 9px;list-style:none;padding:7px 3px 13px;margin:0}
+.card-slot{position:relative;flex:0 0 42px;height:65px;border:1px solid #d5d8cb70;border-radius:7px;display:grid;place-items:center;box-sizing:border-box;background:repeating-linear-gradient(45deg,rgba(203,201,189,.13) 0 4px,transparent 4px 9px),var(--d-surface-deep);color:#eee9d8}
+.card-slot.empty{background:transparent;border-style:dashed;color:#e5e5d39c}
+.card-slot.selected{background:#e7c77f;color:var(--d-surface-deep);border:2px solid #fff1c4;box-shadow:0 0 0 2px #e7c77f33}
+.slot-number{font-size:1.15rem;font-weight:700}
+.play-badge{position:absolute;top:-7px;right:-4px;min-width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--d-surface-deep);color:#fff3d2;border:1px solid #f9e7ad;font-size:.7rem;font-weight:700}
+.rack-hint,.reply .rack-hint{font-size:.76rem;opacity:.85;margin:.15rem 0 0!important;line-height:1.4}
+.reply-details{margin:.9rem 0;padding:.75rem 0;border-top:1px solid #d4d9c833}
+.reply-details>summary{cursor:pointer;font-size:.9rem;color:inherit;opacity:.85;padding:.25rem 0}
+.reply-details p,.reply .reply-details p{white-space:pre-wrap;line-height:1.55;font-size:.94rem;opacity:.9}
+.turn-pause{padding:.65rem .85rem;border-left:3px solid #e7c77f;background:var(--d-field);border-radius:0 8px 8px 0;font-size:.87rem;font-weight:600}
+.reply .turn-pause{font-size:.87rem;font-weight:600}
+.reply-step-title{font-size:1rem;font-weight:700;color:#f6e8bd;margin:1rem 0 .6rem}
+.reply-step-title[hidden],.reply-step-controls[hidden]{display:none!important}
+.reply-step-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0 1rem}
+.reply-step-controls button{flex:1;padding:.8rem .65rem;min-height:44px;font-size:.95rem}
+.reply-step-controls button:disabled{opacity:.45}
+.reply-step-controls #again{position:static;inset:auto;z-index:auto;padding:.8rem .65rem;min-height:44px;font-size:.95rem;border:1px solid var(--line,#e7e5c44a);background:var(--d-field);color:inherit}
+#sound>details>summary{padding-inline-end:0}
+#wholeMove ol{list-style:none;padding:0;line-height:1.6}
+#wholeMove li{padding:.55rem .6rem;border-left:3px solid transparent;white-space:pre-wrap}
+#wholeMove li.current{border-color:#e7c77f;background:var(--d-field)}
+#answer{white-space:pre-wrap}
+.reply-current{min-width:0;overflow-wrap:anywhere}
+.reply-current.has-steps{margin:1rem 0;padding:14px;border:1px solid #dcc58b70;border-radius:14px;background:var(--d-field)}
+.reply-current.has-steps .reply-step-title{margin:0 0 .65rem}
+.reply-current.has-steps #answer{margin:0 0 .8rem;padding:0;border:0;font-size:1.05rem;line-height:1.55}
+.reply-current.has-steps .card-rack{margin:0;padding:.75rem 0 0;border:0;border-top:1px solid #dcc58b33;border-radius:0;background:none}
+.reply-current.has-steps .rack-title{margin:0 0 .35rem!important}
+.reply-current.has-steps .rack-step,.reply-current.has-steps .rack-hint{display:none}
+.reply-current.has-steps .reply-step-controls{margin:.65rem 0 0}
+#turnActions [data-kind=continue],#turnActions [data-kind=decline]{grid-column:1/-1}
+@media(max-width:380px){.card-slots{gap:5px}.card-slot{flex-basis:36px;height:56px}.card-rack{padding:.8rem}}
+@media(max-width:380px){.reply-step-controls button{font-size:.8rem;padding:.75rem .2rem;overflow-wrap:normal}}
+.player-marker{display:flex;align-items:center;gap:9px;font-weight:700;margin:6px 0 10px;min-width:0;color:inherit;line-height:1.3}
+.player-marker svg{width:38px;height:38px;flex:0 0 auto;overflow:visible;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--player-color) 45%,transparent))}
+.gem-body{fill:var(--player-color);stroke:#fff2d9;stroke-width:1.6;stroke-linejoin:round}.gem-light{fill:#fff;fill-opacity:.3}.gem-facets{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:1}
+.player-marker.unassigned .gem-body{fill:transparent;stroke:#b6bdb7}.player-marker.unassigned .gem-light{fill-opacity:.05}.player-marker.unassigned svg{filter:none}
+.human-marker{justify-content:flex-end;grid-column:1/-1;align-self:start;margin:0 0 6px}
+.reply-identities{display:flex;justify-content:space-between;align-items:center;gap:12px}.reply-identities .human-marker{margin-inline-start:auto}
+.reply-stop{display:block;margin:5px 0 10px auto;padding:8px 14px;min-height:44px;color:#ffdfcf;border:1px solid #e2ac93;background:#513b32;border-radius:6px}.reply-stop::before{content:'■';margin-inline-end:8px}.reply-stop[hidden]{display:none}
+#publicConversation{display:grid;gap:12px}#publicConversation[hidden]{display:none}
+.chat-bubble{max-width:94%;padding:11px 14px;background:rgba(65,70,62,.95);border:1px solid #e0cf9a55;border-radius:10px;justify-self:start;overflow-wrap:anywhere}
+.chat-bubble p{white-space:pre-wrap;margin:7px 0;line-height:1.5}.chat-bubble .player-marker{margin:0 0 7px}.chat-bubble.speaking{border-color:#ffe1a3;box-shadow:0 0 0 2px #ffe1a333}
+.chat-bubble.human-bubble{justify-self:end;background:#493f29c9}.human-bubble .player-marker{justify-content:flex-end}
+.chat-listen{padding:6px 10px;min-height:40px;border:1px solid #e0cf9a88;border-radius:6px;background:transparent;color:inherit}
+@media(orientation:landscape) and (max-height:600px){.player-marker svg{width:28px;height:28px}.player-marker{font-size:14px;margin-block:3px 7px}.human-marker{margin-bottom:2px}.chat-bubble{padding:8px 10px;max-width:97%}}
+.human-marker.your-turn{border:2px solid #b9e698;background:#244b34;padding:8px 12px;border-radius:6px;animation:humanTurnGlow 1.8s ease-in-out infinite}.your-turn-label{font-size:14px;color:#e1ffcb;margin-inline-start:auto}.human-marker{gap:10px;flex-wrap:wrap}#recentMoves>div>section+section{border-top:1px solid var(--line);padding-top:10px}#recentMoves p{overflow-wrap:anywhere}#recentMoves{margin-block:12px}@keyframes humanTurnGlow{0%,100%{box-shadow:0 0 0 0 #b9e69811}50%{box-shadow:0 0 18px 5px #b9e698cc;background:#386e45;border-color:#edffd9}}@media(prefers-reduced-motion:reduce){.human-marker.your-turn{animation:none;box-shadow:0 0 8px #b9e69866}}
+/* Compact controls stay in their own content area across orientation changes. */
+#currentReply .reply-copy{min-width:0;overflow-wrap:anywhere}
+#currentReply .reply-stop{display:inline-flex;width:auto;max-width:100%;min-height:36px;margin:4px 0 8px;padding:5px 10px;font-size:13px;align-items:center}
+#currentReply #cardRack{margin-top:4px}

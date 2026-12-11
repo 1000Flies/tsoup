@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "tsoup_workbench_lab": {
+      "type": "stdio",
+      "command": "./runtime/node.exe",
+      "args": [
+        "${PLUGIN_ROOT}/server/bootstrap.mjs"
+      ],
+      "cwd": "${PLUGIN_ROOT}",
+      "env": {
+        "TSOUP_WORKBENCH_PHONE_PAGE": "https://tsoup.pages.dev/controller/"
+      }
+    }
+  }
+}
