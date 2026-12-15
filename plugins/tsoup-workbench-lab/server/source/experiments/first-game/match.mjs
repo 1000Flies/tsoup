@@ -46,7 +46,7 @@ function validate(data) {
 function freshMatch(config={}) {
   return { id:randomUUID(), title:config.game?.name || 'Santiago de Cuba', ...config, created:new Date().toISOString(), phase:'setup', events:[], pending:null, pendingMove:null };
 }
-export async function createMatch({ directory, account, journal, locale=()=>'en-US', preferredEfforts=()=>null, character=()=>null, opponentFor=()=>null, cameraSetup=()=>null, captureSettings=()=>null, defaultSettings=()=>null, applySettings=()=>{}, retirePhotos=async()=>[], socketFactory = (token,options) => new ContinuousResponses({ token, ...options }) }) {
+export async function createMatch({ onThinking, directory, account, journal, locale=()=>'en-US', preferredEfforts=()=>null, character=()=>null, opponentFor=()=>null, cameraSetup=()=>null, captureSettings=()=>null, defaultSettings=()=>null, applySettings=()=>{}, retirePhotos=async()=>[], socketFactory = (token,options) => new ContinuousResponses({ token, ...options }) }) {
   await mkdir(directory, { recursive: true });
   journal ??= usageJournal(directory);
   const file = join(directory, 'match.json');
@@ -161,6 +161,7 @@ export async function createMatch({ directory, account, journal, locale=()=>'en-
     const started=performance.now();
     progress={startedAt:repair?progress.startedAt:Date.now(),phase:repair?'repairing':'thinking',lastEventAt:null};
     const actor=item.actor||'ai-1',effort=effortFor(item,[...state.events].reverse().find(e=>(e.actor||'ai-1')===actor)?.answer,choices(actor));run.actor=actor;
+    if(!repair)onThinking?.(actor);
     if (providerAccount.status().levels?.length && !providerAccount.status().levels.includes(effort)) throw problem('EFFORT_UNAVAILABLE',409);
     const token = await providerAccount.token();
     checkRun(run);
@@ -172,7 +173,7 @@ export async function createMatch({ directory, account, journal, locale=()=>'en-
         if(progress&&activeRun===run&&!run?.cancelled){progress.lastEventAt=p.lastEventAt;if(p.phase==='writing'&&!repair)progress.phase='writing';}
       }});run.connections.add(connection);run.connection=connection;await connection.open();checkRun(run);
       context={connection,through:0};sessions.set(actor,context);
-      input.push({ role: 'user', content: 'Παιχνίδι: '+state.title+'\nΚανονισμός από τη βιβλιοθήκη του παίκτη:\n' + (state.game?.rules || rules) });
+      input.push({ role: 'user', content: 'Game: '+state.title+'\nRules from the player library:\n' + (state.game?.rules || rules) });
       if(state.game?.strategy?.guide)input.push({role:'user',content:JSON.stringify({optionalStrategyAdvice:state.game.strategy.guide,limitations:state.game.strategy.warnings||[]})});
     }
     for(const reply of context.deferredPublic||[])input.push({role:'user',content:JSON.stringify({publicOpponentAction:replyForModelHistory(reply)})});
@@ -221,7 +222,7 @@ export async function createMatch({ directory, account, journal, locale=()=>'en-
         (answer.proposal != null && (typeof answer.proposal !== 'string' || answer.proposal.length > 6000))) throw new Error('INVALID_ANSWER');
     const hand=handAfter(run.hands?.[actor]||state.privateHands?.[actor],item,actor,answer,{registrationOnly:!!item.photoRegistrationOnly});
     if(hand.pending.length&&(answer.cards?.selected?.length||answer.steps?.some(s=>s.cards?.selected?.length))){
-      Object.assign(answer,{phase:'input',turnOwner:'ai',proposal:'',cards:null,steps:null,message:serverText("I need a clear photo or clarification of the unresolved cards before choosing a position.", locale())});
+      Object.assign(answer,{phase:'input',turnOwner:'ai',proposal:'',cards:null,steps:null,photoRequest:'hand',observationTiming:'now',confirmationQuestion:null,confirmationChoices:null,message:serverText("I need a clear photo or clarification of the unresolved cards before choosing a position.", locale())});
     }
     run.memories[actor]=memoryAfter(run.memories[actor],item,actor,answer,hand);
     if(hand.cards.length||hand.pending.length||answer.privateHand!==undefined)run.hands={...run.hands,[actor]:hand};

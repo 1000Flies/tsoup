@@ -1,59 +1,703 @@
-Extra browser voices (optional)
+tsoup! computer voices
+Optional downloads. The Windows plugin installs the speech engine and selected unmodified models locally on request.
+Piper TTS 1.8.0 — https://pypi.org/project/piper-tts/1.8.0/
+ONNX Runtime — https://github.com/microsoft/onnxruntime
+uv 0.9.24 — https://github.com/astral-sh/uv/releases/tag/0.9.24
+Python runtime — https://github.com/astral-sh/python-build-standalone
+Installed package licenses and notices are in the runtime's Lib/site-packages directory.
+Models and dataset acknowledgements from rhasspy/piper-voices at revision cf910fb59f1d79ab3b625a63993a108751c6c25d
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/de/de_DE/kerstin/medium/MODEL_CARD
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/de/de_DE/thorsten/medium/MODEL_CARD
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/el/el_GR/joy/medium/MODEL_CARD
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/en/en_GB/vctk/medium/MODEL_CARD
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/es/es_ES/sharvard/medium/MODEL_CARD
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/fr/fr_FR/siwis/medium/MODEL_CARD
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/fr/fr_FR/upmc/medium/MODEL_CARD
+CSTR VCTK Corpus 0.92, University of Edinburgh — https://datashare.ed.ac.uk/handle/10283/3443
+Sharvard — https://datashare.ed.ac.uk/handle/10283/574
+Thorsten Müller — https://github.com/thorstenMueller/Thorsten-Voice
+SIWIS — https://datashare.is.ed.ac.uk/handle/10283/2353
 
-Additional language models (unmodified, downloaded on demand in the browser):
-es_ES-sharvard-medium: Sharvard, two speakers (M=0, F=1), CC BY 3.0.
-Dataset: https://datashare.ed.ac.uk/handle/10283/574
-License: https://creativecommons.org/licenses/by/3.0/
-Model card: https://huggingface.co/diffusionstudio/piper-voices/blob/main/es/es_ES/sharvard/medium/MODEL_CARD
-de_DE-thorsten-medium: Thorsten Mueller, German, CC0.
-Dataset: https://github.com/thorstenMueller/Thorsten-Voice
-License: https://creativecommons.org/publicdomain/zero/1.0/
-Model card: https://huggingface.co/diffusionstudio/piper-voices/blob/main/de/de_DE/thorsten/medium/MODEL_CARD
-fr_FR-siwis-medium: SIWIS French corpus, CC BY 4.0.
-Dataset: https://datashare.is.ed.ac.uk/handle/10283/2353
-License: https://creativecommons.org/licenses/by/4.0/
-Model card: https://huggingface.co/diffusionstudio/piper-voices/blob/main/fr/fr_FR/siwis/medium/MODEL_CARD
-These mirrored model cards describe training from the English lessac base.
-The upstream cards on rhasspy/main may describe newer retrained models;
-the download source used here is the diffusionstudio mirror listed above.
+All speech is AI-generated. Sample clips are synthetic gameplay lines for personal evaluation.
+Packs are downloaded on demand from the named publishers. Files are not bundled in the plugin.
+Pocket TTS 4.0.1 by Kyutai (CPU) — https://github.com/kyutai-labs/pocket-tts
+PyTorch CPU — https://pytorch.org/ · SentencePiece — https://github.com/google/sentencepiece
+Additional language engines use their own terms. See the following links and model cards.
+For CC BY 4.0 see https://creativecommons.org/licenses/by/4.0/ and for CC BY-SA 4.0 see https://creativecommons.org/licenses/by-sa/4.0/
+Greek voice references from Mozilla Common Voice via Myned AI. Four male and four female speakers.
+Other shared packs use only the selected precomputed embeddings from Kyutai. Paths point to local files.
+Lithuanian preprocessing by RobertasTa — https://huggingface.co/RobertasTa/lt_LT-reginute1-medium
+Japanese dictionaries via pyopenjtalk-plus — https://pypi.org/project/pyopenjtalk-plus/
+Greek JOY by Chara Kaltsou — CC BY-NC 4.0 — https://creativecommons.org/licenses/by-nc/4.0/
+Japanese Hi-Fi-CAPTAIN for non-commercial use only — https://creativecommons.org/licenses/by-nc-sa/4.0/
+Serbian regional options use Croatian speakers with Serbian phonemization. No change to model weights.
 
-Model: en_GB-vctk-medium, Piper. Original model card:
-https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_GB/vctk/medium/MODEL_CARD
-Dataset: CSTR VCTK Corpus 0.92, University of Edinburgh.
-https://datashare.ed.ac.uk/handle/10283/3443
-CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
-The voice model is used unchanged. A shared model contains distinct speaker IDs.
-Training provenance, including the Hi-Fi TTS base model, is documented in its model card.
+en-male-1, en-male-2, en-male-3, en-male-4, en-male-5, en-male-6, en-male-7, en-female-1, en-female-2, en-female-3, en-female-4, en-female-5
+en_GB-vctk-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/en/en_GB/vctk/medium/MODEL_CARD
+* URL: https://datashare.ed.ac.uk/handle/10283/3443
+* License: https://creativecommons.org/licenses/by/4.0/
 
-Browser library: @mintplex-labs/piper-tts-web 1.0.5 (MIT), based on
-@diffusion-studio/vits-web. https://github.com/Mintplex-Labs/piper-tts-web
-Lab modification: the speaker ID is selectable instead of always zero.
+es-male-1, es-female-1
+es_ES-sharvard-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/es/es_ES/sharvard/medium/MODEL_CARD
+* URL: https://datashare.ed.ac.uk/handle/10283/574
+* License: http://creativecommons.org/licenses/by/3.0/
 
-ONNX Runtime Web 1.31.1 (MIT): https://github.com/microsoft/onnxruntime
-Copyright (c) Microsoft Corporation. All rights reserved.
+es-female-2
+es_AR-daniela-high
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/es/es_AR/daniela/high/MODEL_CARD
+* URL: https://www.openslr.org/61/
+* License: Attribution-ShareAlike 4.0 International
 
-Piper phonemizer WebAssembly 1.0.0:
-https://www.npmjs.com/package/@diffusionstudio/piper-wasm
-https://github.com/diffusionstudio/piper-wasm
-Piper: Copyright (c) 2022 Michael Hansen (MIT).
-https://github.com/rhasspy/piper
-Uses eSpeak NG (GPLv3); source: https://github.com/espeak-ng/espeak-ng
-Browser runtime/phonemizer assets are fetched from version-pinned public URLs.
-No Windows executable or system voice installer is downloaded.
+es-male-2
+es_ES-davefx-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/es/es_ES/davefx/medium/MODEL_CARD
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License: CC0
 
-MIT License
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+es-female-3
+es_MX-claude-high
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/es/es_MX/claude/high/MODEL_CARD
+* URL: https://huggingface.co/spaces/HirCoir/Piper-TTS-Spanish
+* License: apache-2.0
+
+es-male-3, es-male-4, es-male-5, es-male-6, es-male-7, es-female-4, es-female-5, es-female-6, es-female-7, es-female-8
+pocket-es · CC BY 4.0
+https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/tree/0fc18535ef60b43603130f82832a2b6dbbe6b04b/languages/spanish/
+
+el-female-1
+el_GR-joy-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/el/el_GR/joy/medium/MODEL_CARD
+* License: CC BY-NC 4.0
+
+el-male-1, el-male-2, el-male-3, el-male-4, el-female-2, el-female-3, el-female-4, el-female-5
+pocket-el · CC BY 4.0
+https://huggingface.co/myned-ai/pocket-tts-greek/tree/36607e4c41841942cae57369f3fa17f4ba620f86/
+
+de-male-1
+de_DE-thorsten-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/de/de_DE/thorsten/medium/MODEL_CARD
+* URL: https://github.com/thorstenMueller/Thorsten-Voice
+* License: CC0
+
+de-female-1
+de_DE-kerstin-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/de/de_DE/kerstin/medium/MODEL_CARD
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License: CC0
+
+de-male-2, de-male-3, de-male-4, de-male-5, de-male-6, de-female-2, de-female-3, de-female-4, de-female-5, de-female-6
+pocket-de · CC BY 4.0
+https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/tree/0fc18535ef60b43603130f82832a2b6dbbe6b04b/languages/german/
+
+fr-female-1
+fr_FR-siwis-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/fr/fr_FR/siwis/medium/MODEL_CARD
+* URL: https://datashare.is.ed.ac.uk/handle/10283/2353
+* License: CC-BY 4.0
+
+fr-male-1, fr-female-2
+fr_FR-upmc-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/fr/fr_FR/upmc/medium/MODEL_CARD
+* URL: https://github.com/marytts/upmc-pierre-data
+* License: http://creativecommons.org/licenses/by-sa/4.0/
+
+fr-male-2, fr-male-3, fr-male-4, fr-male-5, fr-male-6, fr-female-3, fr-female-4, fr-female-5, fr-female-6, fr-female-7
+pocket-fr · CC BY 4.0
+https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/tree/0fc18535ef60b43603130f82832a2b6dbbe6b04b/languages/french/
+
+it-female-1
+it_IT-serena-high
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/it/it_IT/serena/high/MODEL_CARD
+* URL: https://huggingface.co/datasets/committa/serena-synthetic-it-27h
+* License: CC-BY-4.0
+
+it-male-1, it-male-2, it-male-3, it-male-4, it-male-5, it-female-2, it-female-3, it-female-4, it-female-5, it-female-6
+pocket-it · CC BY 4.0
+https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/tree/0fc18535ef60b43603130f82832a2b6dbbe6b04b/languages/italian/
+
+nl-male-1
+nl_NL-pim-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/nl/nl_NL/pim/medium/MODEL_CARD
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License:  CC0
+
+nl-female-1
+nl_BE-nathalie-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/nl/nl_BE/nathalie/medium/MODEL_CARD
+* URL: https://github.com/rhasspy/dataset-voice-nathalie
+* License:  CC0
+
+nl-male-2
+nl_NL-alex-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/nl/nl_NL/alex/medium/MODEL_CARD
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License:  CC0
+
+nl-male-3, nl-male-4, nl-male-5, nl-male-6, nl-male-7, nl-female-2, nl-female-3, nl-female-4, nl-female-5, nl-female-6
+pocket-nl · CC BY 4.0
+https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/tree/0fc18535ef60b43603130f82832a2b6dbbe6b04b/languages/dutch/
+
+pt-male-1
+pt_PT-tugão-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/pt/pt_PT/tugão/medium/MODEL_CARD
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License: CC0
+
+pt-female-1
+pt_BR-helena-medium · mit
+https://huggingface.co/brunodbarros/piper-tts-pt_BR-helena-medium/tree/6788f423a3b8af669f19b7155b5070df3d35c00e/
+
+pt-male-2
+pt_BR-cadu-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/pt/pt_BR/cadu/medium/MODEL_CARD
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License: CC0
+
+pt-male-3
+pt_BR-faber-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/pt/pt_BR/faber/medium/MODEL_CARD
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License: CC0
+
+pt-male-4, pt-male-5, pt-male-6, pt-male-7, pt-male-8, pt-female-2, pt-female-3, pt-female-4, pt-female-5, pt-female-6
+pocket-pt · CC BY 4.0
+https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/tree/0fc18535ef60b43603130f82832a2b6dbbe6b04b/languages/portuguese/
+
+ru-male-1
+ru_RU-denis-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/ru/ru_RU/denis/medium/MODEL_CARD
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License: CC0
+
+ru-female-1
+ru_RU-terra5871-medium · apache-2.0
+https://huggingface.co/rraaww/ru_piper/tree/ba4a8c784ff536f71e4dd48bd6815092fb02cd65/
+
+ru-male-2
+ru_RU-dmitri-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/ru/ru_RU/dmitri/medium/MODEL_CARD
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License: CC0
+
+ru-female-2
+ru_RU-kat580-medium · apache-2.0
+https://huggingface.co/rraaww/ru_piper/tree/ba4a8c784ff536f71e4dd48bd6815092fb02cd65/
+
+ru-male-3, ru-male-4, ru-male-5, ru-male-6, ru-male-7, ru-female-3, ru-female-4, ru-female-5, ru-female-6, ru-female-7
+poly · Supertone Supertonic 3 · OpenRAIL · 8-bit model conversion by askurios8
+https://huggingface.co/Supertone/supertonic-3
+https://huggingface.co/askurios8/supertonic-3-int8
+
+uk-male-1
+uk_UA-oleksa-high
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/uk/uk_UA/oleksa/high/MODEL_CARD
+* URL: https://github.com/egorsmkv/ukrainian-tts-datasets
+* License: Apache 2.0
+
+uk-female-1
+uk_UA-tetiana-high
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/uk/uk_UA/tetiana/high/MODEL_CARD
+* URL: https://github.com/egorsmkv/ukrainian-tts-datasets
+* License: Apache 2.0
+
+uk-male-2
+uk_UA-mykyta-high
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/uk/uk_UA/mykyta/high/MODEL_CARD
+* URL: https://github.com/egorsmkv/ukrainian-tts-datasets
+* License: Apache 2.0
+
+uk-male-3, uk-male-4, uk-male-5, uk-male-6, uk-male-7, uk-female-2, uk-female-3, uk-female-4, uk-female-5, uk-female-6
+poly · Supertone Supertonic 3 · OpenRAIL · 8-bit model conversion by askurios8
+https://huggingface.co/Supertone/supertonic-3
+https://huggingface.co/askurios8/supertonic-3-int8
+
+pl-male-1
+pl_PL-mc_speech-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/pl/pl_PL/mc_speech/medium/MODEL_CARD
+* URL: https://www.kaggle.com/datasets/czyzi0/the-mc-speech-dataset
+* License: CC0
+
+pl-female-1
+pl_PL-gosia-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/pl/pl_PL/gosia/medium/MODEL_CARD
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License: CC0
+
+pl-male-2
+pl_PL-darkman-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/pl/pl_PL/darkman/medium/MODEL_CARD
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License: CC0
+
+pl-male-3
+pl_PL-bass-high
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/pl/pl_PL/bass/high/MODEL_CARD
+
+
+pl-male-4, pl-male-5, pl-male-6, pl-male-7, pl-male-8, pl-female-2, pl-female-3, pl-female-4, pl-female-5, pl-female-6
+poly · Supertone Supertonic 3 · OpenRAIL · 8-bit model conversion by askurios8
+https://huggingface.co/Supertone/supertonic-3
+https://huggingface.co/askurios8/supertonic-3-int8
+
+lt-female-1
+lt_LT-ingute-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/lt/lt_LT/ingute/medium/MODEL_CARD
+# Model card for ingute (medium)
+
+* Language: lt_LT (Lithuanian, Lithuania)
+* Speakers: 1
+* Quality: medium
+* Samplerate: 22,050Hz
+
+**Synthetic voice.** Everything this model produces is AI-generated speech, not
+a human recording. If you publish audio made with it, disclose that it is
+machine-generated: the licence requires it, and the EU AI Act (Article 50,
+applicable since 2 August 2026) may require an AI label as well.
+
+## Licence
+
+* License: NewGenLTU Open RAIL-D License 1.0
+* URL: https://sitti.vdu.lt/newgenltu-openrail-d-license/
+* Copyright (c) 2026 Lithuanian State Digital Solutions Agency
+
+Free of charge: you may use, share and modify the voice; the licence does not
+prohibit commercial use. Its use restrictions (Attachment A) apply to everyone
+who uses the voice and must travel with every copy — they are reproduced at
+the end of this card. The full licence text is also in the voice repository:
+https://huggingface.co/RobertasTa/lt_LT-ingute-medium (`LICENSE-VOICE`).
+Credit: *Ingutė (`lt_LT-ingute-medium`), Robertas & Claude, grown from
+Reginutė*.
+
+## Training
+
+Fine-tuned from `lt_LT-reginute1-medium` (CC-BY-4.0, trained on the LIEPA
+corpus of Vilnius University), which is itself fine-tuned from
+`ru_RU-irina-medium`, fine-tuned in turn from `en_US-lessac-medium` (see
+discussion #94 on that base). Trained with our own tools. The training
+checkpoint is not distributed.
+
+## Phonemization
+
+`"phoneme_type": "lithuanian"` — the same phonemizer and the same
+`phoneme_id_map` as `lt_LT-reginute1-medium` (piper1-gpl #296). Piper runs the
+phonemizer itself and ships its stress dictionary as package data, so nothing
+else is needed. A Piper without it (1.8.0 and older) refuses to load the voice
+with a clear error rather than producing noise.
+
+For an older Piper, the voice repository has the same model with a `text`
+config and the phonemizer beside it.
+
+## Known limitations
+
+* **Numbers are read by espeak-ng.** Piper's Lithuanian phonemizer does not
+  expand digits, and espeak-ng often gets the case endings wrong. Write
+  numbers out in words, or use the expander in the voice repository.
+* **The stress dictionary has individual errors.** It is derived, not checked
+  word by word; words missing from it get espeak-ng's own guess.
+* **Homographs are not solved** — `nãmo` ("of the house") and `namõ`
+  ("homewards") are spelled the same and differ only in accent; a word-level
+  lookup cannot choose.
+* **`length_scale` 1.15 is a judgement by ear.** Override it freely.
+
+## Attribution
+
+* Starting model: `lt_LT-reginute1-medium` (CC-BY-4.0).
+* LIEPA corpus (2013-2015) — Vilnius University, with the Institute of the
+  Lithuanian Language, the Lithuanian University of Educational Sciences and
+  Šiauliai University; published as `meldynamics/liepa-tts` (CC-BY-4.0).
+* Stress dictionary derived from `svogunas/g2p-lt-lexicon` by Arūnas Smaliukas
+  (CC BY 4.0) and from the LIEPA annotations.
+
+## Use restrictions (Attachment A of the licence, verbatim)
+
+```
+Attachment A are mandatory Use-based restrictions. Therefore You may not Use the Artifact in violation of such restrictions. You may Use the Artifact only subject to this License. You shall require all of Your users who use the Artifact or its Derivative to comply with the terms of this paragraph.
+4.	The Output You Generate with a Model Trained on the Artifact. Licensor claims no rights in the Output You generate. You are accountable for the Output You generate and its subsequent uses. No use of the Output may contravene any provision as stated in this License.
+5.	Distribution and Redistribution. You may host, reproduce and distribute copies of the Artifact or its Derivatives in any medium, with or without modifications, provided that You meet the following conditions:
+i)	Use-based restrictions in paragraph 3 (and in the Attachment A) MUST be included as a condition precedent to effect any type of legal agreement (e.g. a license) governing the use and/or distribution of the Artifact or its Derivatives, and You shall give such notice to any subsequent Third Party recipients; 
+ii)	You shall give any Third Party recipients of the Artifact or its Derivatives a copy of this License;
+iii)	You shall cause any modified files to carry prominent notices stating that You changed the files;
+iv)	You shall retain all copyright, patent, trademark, and attribution notices excluding those notices that do not pertain to any part of the Artifact or its Derivatives.
+v)	You may use the Artifact or its Derivatives only for Model training or other language technology development or production of datasets for Model training.
+Section IV: OTHER PROVISIONS
+6.	Updates and Runtime Restrictions. To the maximum extent permitted by law, Licensor reserves the right to restrict or update the Artifact or revoke access to it in the event of violations of this License.
+7.	Trademarks and related. Nothing in this License permits You to make use of Licensors’ trademarks, trade names, logos or to otherwise suggest endorsement or misrepresent the relationship between the parties; and any rights not expressly granted herein are reserved by the Licensors.
+8.	Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Artifact (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using the Artifact, and assume any risks associated with Your exercise of permissions under this License.
+9.	Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Artifact (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+10.	If any provision of this License is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
+11.	Term and Termination. The term of this License will commence upon the earlier of (a) Your acceptance of this License or (b) accessing the Artifact; and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Licensor may terminate this License if You are in breach of any term or condition of this Agreement. Upon termination of this Agreement, You shall delete and cease use of the Artifact. Section 9 shall survive the termination of this License.
+
+END OF TERMS AND CONDITIONS
+
+Attachment A
+
+Use Restrictions
+You agree not to use the Artifact or its Derivatives in any of the following ways:
+1.	Discrimination
+a)	To discriminate or exploit individuals or groups based on legally protected characteristics and/or vulnerabilities.
+b)	For purposes of administration of justice, law enforcement, immigration, or asylum processes, such as predicting that a natural person will commit a crime or the likelihood thereof.
+c)	To engage in, promote, incite, or facilitate discrimination or other unlawful or harmful conduct in the provision of employment, employment benefits, credit, housing, or other essential goods and services.
+2.	Military
+a)	For weaponry or warfare.
+3.	Legal
+a)	To engage or enable fully automated decision-making that adversely impacts a natural person’s legal rights without expressly and intelligibly disclosing the impact to such natural person and providing an appeal process.
+b)	To engage or enable fully automated decision-making that creates, modifies or terminates a binding, enforceable obligation between entities; whether these include natural persons or not.
+c)	In any way that violates any applicable national, federal, state, local or international law or regulation.
+4.	Disinformation
+a)	To create, present or disseminate verifiably false or misleading information for economic gain or to intentionally deceive the public, including creating false impersonations of natural persons.
+b)	To synthesize or modify a natural person's appearance, voice, or other individual characteristics, unless prior informed consent of said natural person is obtained.
+c)	To autonomously interact with a natural person, in text or audio format, unless disclosure and consent is given prior to interaction that the system engaging in the interaction is not a natural person.
+d)	To defame or harm a natural person\'s reputation, such as by generating, creating, promoting, or spreading defamatory content (statements, images, or other content).
+e)	To generate or disseminate information (including – but not limited to – images, code, posts, articles), and place the information in any public context without expressly and intelligibly disclaiming that the information and/or content is machine generated.
+5.	Privacy
+a)	To utilize personal information to infer additional personal information about a natural person, including but not limited to legally protected characteristics, vulnerabilities or categories; unless informed consent from the data subject to collect said inferred personal information for a stated purpose and defined duration is received.
+b)	To generate or disseminate personal identifiable information that can be used to harm an individual or to invade the personal privacy of an individual.
+c)	To engage in, promote, incite, or facilitate the harassment, abuse, threatening, or bullying of individuals or groups of individuals.
+6.	Health
+a)	To provide medical advice or make clinical decisions without necessary (external) accreditation of the system; unless the use is (i) in an internal research context with independent and accountable oversight and/or (ii) with medical professional oversight that is accompanied by any related compulsory certification and/or safety/quality standard for the implementation of the technology.
+b)	To provide medical advice and medical results interpretation without external, human validation of such advice or interpretation.
+c)	In connection with any activities that present a risk of death or bodily harm to individuals, including self-harm or harm to others, or in connection with regulated or controlled substances.
+d)	In connection with activities that present a risk of death or bodily harm to individuals, including inciting or promoting violence, abuse, or any infliction of bodily harm to an individual or group of individuals.
+7.	Malware
+a)	To generate and/or disseminate malware (including – but not limited to – ransomware) or any other content to be used for the purpose of Harming electronic systems.
+8.	General
+a)	To defame, disparage or otherwise harass others.
+b)	To Intentionally deceive or mislead others, including failing to appropriately disclose to end users any known dangers of your system.
+9.	Research
+a)	In connection with any academic dishonesty, including submitting any informational content or output of a Model as Your own work in any academic setting.
+10.	Other restrictions
+a)	The Artifact may not be used to extract or obtain personal data.
+b)	Any Model trained on the Artifact shall have adequate limitations to ensure that personal information from the Artifact may not be provided as an Output.
+```
+
+
+lt-female-2
+lt_LT-reginute1-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/lt/lt_LT/reginute1/medium/MODEL_CARD
+* URL: https://huggingface.co/datasets/meldynamics/liepa-tts
+* License: CC-BY-4.0
+
+lt-male-1, lt-male-2, lt-male-3, lt-male-4, lt-male-5, lt-female-3, lt-female-4, lt-female-5, lt-female-6, lt-female-7
+poly · Supertone Supertonic 3 · OpenRAIL · 8-bit model conversion by askurios8
+https://huggingface.co/Supertone/supertonic-3
+https://huggingface.co/askurios8/supertonic-3-int8
+
+ja-male-1, ja-female-1
+ja_JP-hi_fi_captain-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/ja/ja_JP/hi_fi_captain/medium/MODEL_CARD
+* URL: https://ast-astrec.nict.go.jp/en/release/hi-fi-captain/
+* License: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en
+
+ja-male-2, ja-male-3, ja-male-4, ja-male-5, ja-male-6, ja-female-2, ja-female-3, ja-female-4, ja-female-5, ja-female-6
+poly · Supertone Supertonic 3 · OpenRAIL · 8-bit model conversion by askurios8
+https://huggingface.co/Supertone/supertonic-3
+https://huggingface.co/askurios8/supertonic-3-int8
+
+hr-male-1
+hr_HR-p1-medium · cc-by-sa-4.0
+https://huggingface.co/joehope/hr_HR-p1-medium/tree/437eb96419cb6873ad86721ccd7000185c51b5e2/
+
+hr-male-2
+hr_HR-p3-medium · cc-by-sa-4.0
+https://huggingface.co/joehope/hr_HR-p3-medium/tree/a5d0982d535c7beec114f9f9a35f752fd8a5418a/
+
+hr-male-3, hr-male-4, hr-male-5, hr-male-6, hr-male-7, hr-female-1, hr-female-2, hr-female-3, hr-female-4, hr-female-5
+poly · Supertone Supertonic 3 · OpenRAIL · 8-bit model conversion by askurios8
+https://huggingface.co/Supertone/supertonic-3
+https://huggingface.co/askurios8/supertonic-3-int8
+
+sr-male-1
+sr_Marko_medium · mit
+https://huggingface.co/phantom9623/piper-serbian-tts/tree/a71694f9ec3480f132dffaf7eb422d43aebd69e0/
+
+sr-male-2
+hr_HR-p1-medium · cc-by-sa-4.0
+https://huggingface.co/joehope/hr_HR-p1-medium/tree/437eb96419cb6873ad86721ccd7000185c51b5e2/
+
+sr-male-3
+hr_HR-p3-medium · cc-by-sa-4.0
+https://huggingface.co/joehope/hr_HR-p3-medium/tree/a5d0982d535c7beec114f9f9a35f752fd8a5418a/
+
+sr-male-4, sr-male-5, sr-male-6, sr-male-7, sr-male-8, sr-female-1, sr-female-2, sr-female-3, sr-female-4, sr-female-5
+poly · Supertone Supertonic 3 · OpenRAIL · 8-bit model conversion by askurios8
+https://huggingface.co/Supertone/supertonic-3
+https://huggingface.co/askurios8/supertonic-3-int8
+
+cs-male-1
+cs_CZ-jirka-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/cs/cs_CZ/jirka/medium/MODEL_CARD
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License: CC0
+
+cs-female-1
+cs_CZ-kasandra-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/cs/cs_CZ/kasandra/medium/MODEL_CARD
+* URL: https://huggingface.co/ondrazarici/Cassandra-Kasandra-piper-cz
+* License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+cs-male-2, cs-male-3, cs-male-4, cs-male-5, cs-male-6, cs-female-2, cs-female-3, cs-female-4, cs-female-5, cs-female-6
+poly · Supertone Supertonic 3 · OpenRAIL · 8-bit model conversion by askurios8
+https://huggingface.co/Supertone/supertonic-3
+https://huggingface.co/askurios8/supertonic-3-int8
+
+hi-male-1, hi-male-2, hi-male-3, hi-male-4, hi-male-5, hi-female-1, hi-female-2, hi-female-3, hi-female-4, hi-female-5
+poly · Supertone Supertonic 3 · OpenRAIL · 8-bit model conversion by askurios8
+https://huggingface.co/Supertone/supertonic-3
+https://huggingface.co/askurios8/supertonic-3-int8
+
+da-male-1, da-male-2, da-male-3, da-male-4, da-male-5, da-female-1, da-female-2, da-female-3, da-female-4, da-female-5
+poly · Supertone Supertonic 3 · OpenRAIL · 8-bit model conversion by askurios8
+https://huggingface.co/Supertone/supertonic-3
+https://huggingface.co/askurios8/supertonic-3-int8
+
+sv-male-1, sv-male-2, sv-male-3, sv-male-4, sv-male-5, sv-female-1, sv-female-2, sv-female-3, sv-female-4, sv-female-5
+poly · Supertone Supertonic 3 · OpenRAIL · 8-bit model conversion by askurios8
+https://huggingface.co/Supertone/supertonic-3
+https://huggingface.co/askurios8/supertonic-3-int8
+
+fi-male-1, fi-male-2, fi-male-3, fi-male-4, fi-male-5, fi-female-1, fi-female-2, fi-female-3, fi-female-4, fi-female-5
+poly · Supertone Supertonic 3 · OpenRAIL · 8-bit model conversion by askurios8
+https://huggingface.co/Supertone/supertonic-3
+https://huggingface.co/askurios8/supertonic-3-int8
+
+no-male-1, no-male-2, no-male-3, no-male-4, no-male-5, no-female-1, no-female-2, no-female-3, no-female-4, no-female-5
+no_NO-nvcc-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/no/no_NO/nvcc/medium/MODEL_CARD
+* URL: https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-75/
+* License:  CC0
+
+hu-female-1
+hu_HU-anna-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/hu/hu_HU/anna/medium/MODEL_CARD
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License: CC0
+
+hu-male-1
+hu_HU-imre-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/hu/hu_HU/imre/medium/MODEL_CARD
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License: CC0
+
+hu-female-2
+hu_HU-berta-medium
+https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/hu/hu_HU/berta/medium/MODEL_CARD
+* URL: https://github.com/OHF-Voice/voice-datasets
+* License: CC0
+
+hu-male-2, hu-male-3, hu-male-4, hu-male-5, hu-male-6, hu-female-3, hu-female-4, hu-female-5, hu-female-6, hu-female-7
+poly · Supertone Supertonic 3 · OpenRAIL · 8-bit model conversion by askurios8
+https://huggingface.co/Supertone/supertonic-3
+https://huggingface.co/askurios8/supertonic-3-int8
+
+The compact multilingual package is provided under the following terms.
+BigScience Open RAIL-M License
+dated August 18, 2022
+
+Section I: PREAMBLE
+
+This Open RAIL-M License was created by BigScience, a collaborative open innovation project aimed at
+the responsible development and use of large multilingual datasets and Large Language Models
+(“LLMs”). While a similar license was originally designed for the BLOOM model, we decided to adapt it
+and create this license in order to propose a general open and responsible license applicable to other
+machine learning based AI models (e.g. multimodal generative models).
+In short, this license strives for both the open and responsible downstream use of the accompanying
+model. When it comes to the open character, we took inspiration from open source permissive licenses
+regarding the grant of IP rights. Referring to the downstream responsible use, we added use-based
+restrictions not permitting the use of the Model in very specific scenarios, in order for the licensor to be
+able to enforce the license in case potential misuses of the Model may occur. Even though downstream
+derivative versions of the model could be released under different licensing terms, the latter will always
+have to include - at minimum - the same use-based restrictions as the ones in the original license (this
+license).
+The development and use of artificial intelligence (“AI”), does not come without concerns. The world has
+witnessed how AI techniques may, in some instances, become risky for the public in general. These risks
+come in many forms, from racial discrimination to the misuse of sensitive information.
+BigScience believes in the intersection between open and responsible AI development; thus, this License
+aims to strike a balance between both in order to enable responsible open-science in the field of AI.
+This License governs the use of the model (and its derivatives) and is informed by the model card
+associated with the model.
+
+NOW THEREFORE, You and Licensor agree as follows:
+
+1. Definitions
+(a) "License" means the terms and conditions for use, reproduction, and Distribution as defined in
+this document.
+(b) “Data” means a collection of information and/or content extracted from the dataset used with the
+Model, including to train, pretrain, or otherwise evaluate the Model. The Data is not licensed under
+this License.
+(c)“Output” means the results of operating a Model as embodied in informational content resulting
+therefrom.
+(d)“Model” means any accompanying machine-learning based assemblies (including checkpoints),
+consisting of learnt weights, parameters (including optimizer states), corresponding to the model
+architecture as embodied in the Complementary Material, that have been trained or tuned, in whole or
+in part on the Data, using the Complementary Material.
+(e) “Derivatives of the Model” means all modifications to the Model, works based on the Model, or any
+other model which is created or initialized by transfer of patterns of the weights, parameters,
+activations or output of the Model, to the other model, in order to cause the other model to perform
+similarly to the Model, including - but not limited to - distillation methods entailing the use of
+intermediate data representations or methods based on the generation of synthetic data by the Model
+for training the other model.
+(f)“Complementary Material” means the accompanying source code and scripts used to define,
+run, load, benchmark or evaluate the Model, and used to prepare data for training or evaluation, if
+any. This includes any accompanying documentation, tutorials, examples, etc, if any.
+(g) “Distribution” means any transmission, reproduction, publication or other sharing of the Model or
+Derivatives of the Model to a third party, including providing the Model as a hosted service made
+available by electronic or other remote means - e.g. API-based or web access.
+(h) “Licensor” means the copyright owner or entity authorized by the copyright owner that is
+granting the License, including the persons or entities that may have rights in the Model and/or
+distributing the Model.
+(i) "You" (or "Your") means an individual or Legal Entity exercising permissions granted by this
+License and/or making use of the Model for whichever purpose and in any field of use, including
+usage of the Model in an end-use application - e.g. chatbot, translator, image generator.
+(j) “Third Parties” means individuals or legal entities that are not under common control with
+Licensor or You.
+(k) "Contribution" means any work of authorship, including the original version of the Model and
+any modifications or additions to that Model or Derivatives of the Model thereof, that is
+intentionally submitted to Licensor for inclusion in the Model by the copyright owner or by an
+individual or Legal Entity authorized to submit on behalf of the copyright owner. For the
+purposes of this definition,
+“submitted” means any form of electronic, verbal, or written
+communication sent to the Licensor or its representatives, including but not limited to
+communication on electronic mailing lists, source code control systems, and issue tracking
+systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and
+improving the Model, but excluding communication that is conspicuously marked or otherwise
+designated in writing by the copyright owner as "Not a Contribution."
+(l) "Contributor" means Licensor and any individual or Legal Entity on behalf of whom a
+Contribution has been received by Licensor and subsequently incorporated within the Model.
+
+
+Section II: INTELLECTUAL PROPERTY RIGHTS
+
+Both copyright and patent grants apply to the Model, Derivatives of the Model and Complementary
+Material. The Model and Derivatives of the Model are subject to additional terms as described in Section III.
+
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor
+hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare, publicly display, publicly perform, sublicense, and distribute the
+Complementary Material, the Model, and Derivatives of the Model.
+
+3. Grant of Patent License. Subject to the terms and conditions of this License and where and as
+applicable, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge,
+royalty-free, irrevocable (except as stated in this paragraph) patent license to make, have made, use, offer
+to sell, sell, import, and otherwise transfer the Model and the Complementary Material, where such
+license applies only to those patent claims licensable by such Contributor that are necessarily infringed by
+their Contribution(s) alone or by combination of their Contribution(s) with the Model to which such
+Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim
+or counterclaim in a lawsuit) alleging that the Model and/or Complementary Material or a Contribution
+incorporated within the Model and/or Complementary Material constitutes direct or contributory patent
+infringement, then any patent licenses granted to You under this License for the Model and/or Work shall
+terminate as of the date such litigation is asserted or filed.
+Section III: CONDITIONS OF USAGE, DISTRIBUTION AND REDISTRIBUTION
+
+4. Distribution and Redistribution. You may host for Third Party remote access purposes (e.g.
+software-as-a-service), reproduce and distribute copies of the Model or Derivatives of the Model thereof
+in any medium, with or without modifications, provided that You meet the following conditions:
+
+a. Use-based restrictions as referenced in paragraph 5 MUST be included as an enforceable provision
+by You in any type of legal agreement (e.g. a license) governing the use and/or distribution of the
+Model or Derivatives of the Model, and You shall give notice to subsequent users You Distribute to,
+that the Model or Derivatives of the Model are subject to paragraph 5. This provision does not apply
+to the use of Complementary Material.
+
+b. You must give any Third Party recipients of the Model or Derivatives of the Model a copy of this
+License;
+
+c. You must cause any modified files to carry prominent notices stating that You changed the files;
+
+d. You must retain all copyright, patent, trademark, and attribution notices excluding those notices
+that do not pertain to any part of the Model, Derivatives of the Model.
+You may add Your own copyright statement to Your modifications and may provide additional or
+different license terms and conditions - respecting paragraph 4.a.
+- for use, reproduction, or Distribution
+of Your modifications, or for any such Derivatives of the Model as a whole, provided Your use,
+reproduction, and Distribution of the Model otherwise complies with the conditions stated in this License.
+
+5. Use-based restrictions. The restrictions set forth in Attachment A are considered Use-based restrictions.
+Therefore You cannot use the Model and the Derivatives of the Model for the specified restricted uses. You
+may use the Model subject to this License, including only for lawful purposes and in accordance with the
+License. Use may include creating any content with, finetuning, updating, running, training, evaluating and/or
+reparametrizing the Model. You shall require all of Your users who use the Model or a Derivative of the Model
+to comply with the terms of this paragraph (paragraph 5).
+
+6. The Output You Generate. Except as set forth herein, Licensor claims no rights in the Output You
+generate using the Model. You are accountable for the Output you generate and its subsequent uses. No
+use of the output can contravene any provision as stated in the License.
+
+Section IV: OTHER PROVISIONS
+
+7. Updates and Runtime Restrictions. To the maximum extent permitted by law, Licensor reserves the
+right to restrict (remotely or otherwise) usage of the Model in violation of this License, update the Model
+through electronic means, or modify the Output of the Model based on updates. You shall undertake
+reasonable efforts to use the latest version of the Model.
+
+8. Trademarks and related. Nothing in this License permits You to make use of Licensors’ trademarks,
+trade names, logos or to otherwise suggest endorsement or misrepresent the relationship between the
+parties; and any rights not expressly granted herein are reserved by the Licensors.
+
+9. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides
+the Model and the Complementary Material (and each Contributor provides its Contributions) on an "AS
+IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied,
+including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT,
+MERCHANTABILITY , or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for
+determining the appropriateness of using or redistributing the Model, Derivatives of the Model, and the
+Complementary Material and assume any risks associated with Your exercise of permissions under this
+License.
+
+10. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence),
+contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or
+agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect,
+special, incidental, or consequential damages of any character arising as a result of this License or out of
+the use or inability to use the Model and the Complementary Material (including but not limited to
+damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other
+commercial damages or losses), even if such Contributor has been advised of the possibility of such
+damages.
+
+11. Accepting Warranty or Additional Liability. While redistributing the Model, Derivatives of the
+Model and the Complementary Material thereof, You may choose to offer, and charge a fee for, acceptance
+of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License.
+However, in accepting such obligations, You may act only on Your own behalf and on Your sole
+responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and
+hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor
+by reason of your accepting any such warranty or additional liability.
+
+12. If any provision of this License is held to be invalid, illegal or unenforceable, the remaining
+provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
+
+END OF TERMS AND CONDITIONS
+
+Attachment A
+
+Use Restrictions
+
+You agree not to use the Model or Derivatives of the Model:
+(a) In any way that violates any applicable national, federal, state, local or international law
+or regulation;
+(b) For the purpose of exploiting, harming or attempting to exploit or harm minors in any
+way;
+(c) To generate or disseminate verifiably false information and/or content with the purpose of
+harming others;
+(d) To generate or disseminate personal identifiable information that can be used to harm an
+individual;
+(e) To generate or disseminate information and/or content (e.g. images, code, posts, articles),
+and place the information and/or content in any context (e.g. bot generating tweets)
+without expressly and intelligibly disclaiming that the information and/or content is
+machine generated;
+(f) To defame, disparage or otherwise harass others;
+(g) To impersonate or attempt to impersonate (e.g. deepfakes) others without their consent;
+(h) For fully automated decision making that adversely impacts an individual’s legal rights or
+otherwise creates or modifies a binding, enforceable obligation;
+(i) For any use intended to or which has the effect of discriminating against or harming
+individuals or groups based on online or offline social behavior or known or predicted
+personal or personality characteristics;
+(j) To exploit any of the vulnerabilities of a specific group of persons based on their age,
+social, physical or mental characteristics, in order to materially distort the behavior of a
+person pertaining to that group in a manner that causes or is likely to cause that person or
+another person physical or psychological harm;
+(k) For any use intended to or which has the effect of discriminating against individuals or
+groups based on legally protected characteristics or categories;
+(l) To provide medical advice and medical results interpretation;
+(m) To generate or disseminate information for the purpose to be used for administration of
+justice, law enforcement, immigration or asylum processes, such as predicting an
+individual will commit fraud/crime commitment (e.g. by text profiling, drawing causal
+relationships between assertions made in documents, indiscriminate and
+arbitrarily-targeted use).

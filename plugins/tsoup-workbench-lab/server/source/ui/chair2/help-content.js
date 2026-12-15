@@ -1,11 +1,19 @@
 // Generated from Development/tsoup-web/quick-guide.html. Do not edit.
 export const version = "plugin-guide-1";
-export const reviewed = "2026-12-09";
+export const reviewed = "2026-12-15";
 export const guide = {
   "home": [
     [
+      "Use the browser for the library and table. Keep the desktop app running and the browser open.",
+      "Χρησιμοποίησε τον browser για τη βιβλιοθήκη και το τραπέζι. Κράτησε ανοιχτά την εφαρμογή υπολογιστή και τον browser."
+    ],
+    [
       "Create match starts with fresh choices. Most recent match returns to your unfinished game.",
       "Η Δημιουργία παρτίδας ξεκινά με νέες επιλογές. Η Πιο πρόσφατη παρτίδα επιστρέφει στην παρτίδα που άφησες."
+    ],
+    [
+      "To switch between ChatGPT and Claude, save the match and choose Close table on the computer. Open the match in the other app. Its AI will use the saved game history.",
+      "Για να αλλάξεις μεταξύ ChatGPT και Claude, αποθήκευσε την παρτίδα και πάτησε «Κλείσιμο τραπεζιού» στον υπολογιστή. Άνοιξε την παρτίδα στην άλλη εφαρμογή. Το AI της θα χρησιμοποιήσει το αποθηκευμένο ιστορικό."
     ],
     [
       "Load saved match opens a position you saved earlier.",
@@ -14,8 +22,12 @@ export const guide = {
   ],
   "saved": [
     [
-      "Choose a saved position, check its photos, then reconnect the devices you will use.",
-      "Διάλεξε αποθηκευμένη θέση, έλεγξε τις φωτογραφίες και σύνδεσε τις συσκευές που θα χρησιμοποιήσεις."
+      "To switch between ChatGPT and Claude, save the match and choose Close table on the computer. Open the match in the other app. Its AI will use the saved game history.",
+      "Για να αλλάξεις μεταξύ ChatGPT και Claude, αποθήκευσε την παρτίδα και πάτησε «Κλείσιμο τραπεζιού» στον υπολογιστή. Άνοιξε την παρτίδα στην άλλη εφαρμογή. Το AI της θα χρησιμοποιήσει το αποθηκευμένο ιστορικό."
+    ],
+    [
+      "Check the saved position and reconnect your devices. The controller waits until you press Continue match on the computer.",
+      "Έλεγξε την αποθηκευμένη θέση και σύνδεσε τις συσκευές σου. Το χειριστήριο περιμένει μέχρι να πατήσεις Συνέχεια παρτίδας στον υπολογιστή."
     ]
   ],
   "saved-detail": [
@@ -30,8 +42,8 @@ export const guide = {
       "Διάλεξε έτοιμο παιχνίδι από τη Βιβλιοθήκη ή εισήγαγε ένα έτοιμο πακέτο που έχεις. Αν το παιχνίδι σου δεν είναι ακόμη έτοιμο, πρόσθεσε τους κανόνες του και προετοίμασέ το πρώτα."
     ],
     [
-      "Choose one, two or three AI opponents. Declare the turn order later with the initial table setup from the controller.",
-      "Επίλεξε έναν, δύο ή τρεις AI αντιπάλους. Τη σειρά θα τη δηλώσεις αργότερα, μαζί με το αρχικό στήσιμο από το χειριστήριο."
+      "Choose up to three AI opponents. Confirm the starting order on the controller when the rules leave it open.",
+      "Διάλεξε έως τρεις αντιπάλους AI. Επιβεβαίωσε τη σειρά στο χειριστήριο αν δεν την ορίζουν οι κανόνες."
     ],
     [
       "Select the optional strategy only if you want the AI opponents to use the prepared advice in this match.",
@@ -40,26 +52,38 @@ export const guide = {
   ],
   "match": [
     [
-      "Send moves reports part of your turn without ending it. Send moves & end turn sends all described moves and ends your turn. Chat is discussion only.",
-      "Η Δήλωση κίνησης στέλνει ένα ενδιάμεσο τμήμα. Η Ολοκλήρωση σειράς δίνει τη σειρά στον επόμενο. Το Chat είναι μόνο συζήτηση."
+      "Already played your opening move? Report it once during setup. Check who is next, then tap Start playing. An AI starts automatically if it is next.",
+      "Έχεις κάνει την πρώτη κίνηση; Δήλωσέ τη μία φορά στο στήσιμο. Έλεγξε ποιος παίζει μετά και πάτησε Start playing. Αν είναι η σειρά AI, ξεκινά αυτόματα."
     ],
     [
-      "Next step advances the spoken instructions. Reactions and new cards pause the same AI turn until you respond.",
-      "Το Επόμενο βήμα προχωρά την εκφώνηση. Η αντίδραση και η νέα κάρτα διακόπτουν προσωρινά την ίδια σειρά του AI."
+      "Send & keep playing reports an intermediate move. Send & end turn passes play on. Chat keeps the turn open.",
+      "Η πράσινη σειρά στέλνει ενδιάμεση κίνηση. Η πορτοκαλί ολοκληρώνει τη σειρά σου. Το Chat αφήνει τη σειρά ανοιχτή."
     ],
     [
-      "Photos let the AI also check the visible board, which can make replies slower. When the position is already clear and no visual check is needed, describe the changes and choose No new photo. Photos already queued will still be sent.",
-      "Οι φωτογραφίες επιτρέπουν στο AI να ελέγχει και το ορατό ταμπλό, οπότε η απάντηση μπορεί να αργεί περισσότερο. Όταν η θέση είναι ήδη σαφής και δεν χρειάζεται οπτικός έλεγχος, περιέγραψε τις αλλαγές και επίλεξε Χωρίς νέα φωτογραφία. Φωτογραφίες που υπάρχουν ήδη στην ουρά θα σταλούν."
+      "Use Next step for a move with several parts. If Your turn appears after a roll or draw, play and report the result with your move. If the AI pauses for it, reply first.",
+      "Πάτησε Next step για κίνηση με πολλά βήματα. Αν δεις Your turn μετά από ζάρι ή τράβηγμα κάρτας, παίξε και πες το αποτέλεσμα μαζί με την κίνησή σου. Αν το AI περιμένει, απάντησε πρώτα."
+    ],
+    [
+      "Under a question, send the requested camera view or take and confirm a photo on this device. Your draft stays here.",
+      "Κάτω από την ερώτηση, στείλε την εικόνα της κάμερας ή τράβηξε και επιβεβαίωσε μια φωτογραφία με αυτή τη συσκευή. Το πρόχειρό σου μένει εδώ."
+    ],
+    [
+      "Match details groups public notes by player and colour. Check Your previous move to compare what you sent with what the AI understood.",
+      "Το Match details χωρίζει τις δημόσιες σημειώσεις ανά παίκτη και χρώμα. Στο Your previous move σύγκρινε τι έστειλες με όσα κατάλαβε το AI."
+    ],
+    [
+      "Wait for the reply, then use Save match at the bottom. Check for the save confirmation before End match or Close table.",
+      "Περίμενε την απάντηση και πάτησε Save match στο κάτω μέρος. Έλεγξε την επιβεβαίωση αποθήκευσης πριν πατήσεις End match ή Close table."
     ]
   ],
   "match-menu": [
     [
-      "Change cameras or opponent options without a new match. Restart returns to a new setup.",
-      "Άλλαξε κάμερες ή επιλογές αντιπάλου χωρίς νέα παρτίδα. Η επανεκκίνηση επιστρέφει σε νέο στήσιμο."
+      "Reconnect the controller or adjust cameras at any time. Choose different opponents when you start a new match.",
+      "Μπορείς να επανασυνδέσεις το χειριστήριο ή να ρυθμίσεις τις κάμερες ανά πάσα στιγμή. Άλλαξε αντιπάλους ξεκινώντας νέα παρτίδα."
     ],
     [
-      "Use Save match for a checkpoint. End match ends the game. Close table stops cameras, audio and game activity on connected devices. Both buttons are at the bottom.",
-      "Πάτησε Save match για αποθήκευση. Το End match τερματίζει την παρτίδα. Το Close table σταματά κάμερες, ήχο και δραστηριότητα στις συνδεδεμένες συσκευές. Και τα δύο κουμπιά βρίσκονται κάτω."
+      "Wait for the reply, then use Save match at the bottom. Check for the save confirmation before End match or Close table.",
+      "Περίμενε την απάντηση και πάτησε Save match στο κάτω μέρος. Έλεγξε την επιβεβαίωση αποθήκευσης πριν πατήσεις End match ή Close table."
     ]
   ],
   "usage": [
@@ -74,12 +98,16 @@ export const guide = {
   ],
   "library": [
     [
-      "Choose a ready game or import a prepared package here. To create rules, use Add New Board Game inside the desktop app chat.",
-      "Διάλεξε έτοιμο παιχνίδι ή εισήγαγε ένα έτοιμο πακέτο. Αν χρειάζεται να προετοιμάσεις το δικό σου, η Προσθήκη νέου επιτραπέζιου αποθηκεύει κανόνες και υλικό για επόμενες παρτίδες."
+      "Choose Import package for a .tsoup game. For a PDF, images or notes, choose Add New Board Game.",
+      "Για παιχνίδι .tsoup επίλεξε Import package. Για PDF, εικόνες ή σημειώσεις επίλεξε Add New Board Game."
     ],
     [
-      "Export games transfers prepared rules. Import package replaces the rules of the same game; it does not load a match.",
-      "Η Εξαγωγή μεταφέρει έτοιμους κανόνες. Η Εισαγωγή αντικαθιστά τους κανόνες του ίδιου παιχνιδιού· δεν φορτώνει παρτίδα."
+      "ChatGPT and Claude share the library, the most recent match and saved matches under the same Windows account.",
+      "Στον ίδιο λογαριασμό Windows, το ChatGPT και το Claude μοιράζονται τη βιβλιοθήκη, την πιο πρόσφατη παρτίδα και τις αποθηκευμένες παρτίδες."
+    ],
+    [
+      "Export games shares prepared text only. Original files and board images stay out. Importing the same game replaces its library entry.",
+      "Το Export games μεταφέρει μόνο το έτοιμο κείμενο, χωρίς αρχεία ή εικόνες ταμπλό. Η εισαγωγή του ίδιου παιχνιδιού αντικαθιστά την καταχώρισή του."
     ],
     [
       "The delete icon asks for confirmation. Deleting Library rules does not delete saved matches. The preparation model is shown beside each game when recorded.",
@@ -88,28 +116,40 @@ export const guide = {
   ],
   "game": [
     [
-      "Add files and instructions, then Prepare or Update saves and applies them together. Discard changes cancels your pending edits.",
-      "Πρόσθεσε αρχεία και οδηγίες. Η Προετοιμασία ή Ενημέρωση τα αποθηκεύει και τα εφαρμόζει μαζί. Η Απόρριψη αλλαγών ακυρώνει τις εκκρεμείς αλλαγές."
+      "Choose files or a folder with subfolders. Identical files are skipped. Use a PDF or a clear photo for diagrams.",
+      "Διάλεξε αρχεία ή φάκελο με υποφακέλους. Τα ίδια αρχεία παραλείπονται. Για διαγράμματα βάλε PDF ή καθαρή φωτογραφία."
     ],
     [
-      "Answer now opens one question. Add its answer and any files, choose how certain you are, then press OK. Your progress stays in Library.",
-      "Το Απάντησε τώρα ανοίγει μία ερώτηση. Πρόσθεσε απάντηση και τυχόν αρχεία, επίλεξε πόσο σίγουρος είσαι και πάτησε ΟΚ. Η πρόοδός σου μένει στη Βιβλιοθήκη."
+      "Put house rules in Rules or instructions for the AI. Notes for the player appear when choosing the game.",
+      "Βάλε τις αλλαγές κανόνων στο Rules or instructions for the AI. Οι σημειώσεις στο Notes for the player εμφανίζονται κατά την επιλογή παιχνιδιού."
     ],
     [
-      "Ask in game leaves that rule open until a move actually needs it. Saved answers can be changed later.",
-      "Το Ρώτησε στην παρτίδα αφήνει τον κανόνα ανοιχτό μέχρι να τον χρειαστεί κάποια κίνηση. Οι αποθηκευμένες απαντήσεις αλλάζουν και αργότερα."
+      "Prepare game with AI or Update game rules saves and processes your changes together. Reloading clears unsaved selections.",
+      "Το Prepare game with AI ή το Update game rules αποθηκεύει και επεξεργάζεται μαζί τις αλλαγές. Η ανανέωση της σελίδας σβήνει τις μη αποθηκευμένες επιλογές."
     ],
     [
-      "Strategy stores optional advice, your notes and online sources. Export this game includes them with its rules.",
-      "Η Στρατηγική κρατά προαιρετικές συμβουλές, σημειώσεις και online πηγές. Η Εξαγωγή αυτού του παιχνιδιού τις μεταφέρει μαζί με τους κανόνες."
+      "If preparation stops, check what was saved. Select Continue preparation in this entry. The last step may run again.",
+      "Αν διακοπεί η προετοιμασία, δες τι αποθηκεύτηκε. Πάτησε Continue preparation εδώ. Το τελευταίο βήμα μπορεί να επαναληφθεί."
     ],
     [
-      "Keep the setup chat selected while preparing or updating Library rules. Its model handles this preparation. Saved answers are applied when you continue preparation.",
-      "Κράτησε επιλεγμένο το chat προετοιμασίας όσο προετοιμάζονται ή ενημερώνονται κανόνες Βιβλιοθήκης. Χρησιμοποιείται το μοντέλο του. Οι αποθηκευμένες απαντήσεις εφαρμόζονται όταν συνεχίσεις την προετοιμασία."
+      "Choose Answer now, set your confidence and press OK. Ask in game defers the question. Select Continue preparation to apply saved answers.",
+      "Πάτησε Answer now, επίλεξε πόσο σίγουρος είσαι και πάτησε OK. Το Ask in game αφήνει την ερώτηση για την παρτίδα. Εφάρμοσε τις απαντήσεις με Continue preparation."
     ],
     [
-      "Select several files together, or choose a folder including subfolders. Check the pending list and skipped files. Office documents supply text and saved cell values; use PDF for diagrams.",
-      "Επίλεξε πολλά αρχεία μαζί ή φάκελο με υποφακέλους. Έλεγξε την εκκρεμή λίστα και όσα παραλείφθηκαν. Τα αρχεία Office δίνουν κείμενο και αποθηκευμένες τιμές κελιών· για διαγράμματα χρησιμοποίησε PDF."
+      "If saving is interrupted, keep the tab open. Check the saved status after reconnecting. Press OK to confirm any recovered drafts.",
+      "Αν διακοπεί η αποθήκευση, κράτησε ανοιχτή την καρτέλα. Μόλις επανέλθει η σύνδεση, έλεγξε τι αποθηκεύτηκε και πάτησε OK στα πρόχειρα που ανακτήθηκαν."
+    ],
+    [
+      "Use all suggestions fills blank answers. 3/3 selects I am sure, 2/3 selects I am not sure, and 1/3 or no proposal selects Ask in game. Review before continuing.",
+      "Το Use all suggestions συμπληρώνει τις κενές απαντήσεις. Στο 3/3 επιλέγει I am sure, στο 2/3 I am not sure και στο 1/3 ή χωρίς πρόταση Ask in game. Έλεγξέ τες πριν συνεχίσεις."
+    ],
+    [
+      "Rules use a separate AI session, initially on High when available. Keep the browser and desktop app open. Match settings stay separate.",
+      "Οι κανόνες ετοιμάζονται σε χωριστή συνεδρία AI, αρχικά σε High όπου διατίθεται. Κράτησε ανοιχτά τον browser και την εφαρμογή. Οι ρυθμίσεις παρτίδας παραμένουν ανεξάρτητες."
+    ],
+    [
+      "Export this game shares prepared rules and current strategy text. Files disappear from the list after preparation. Add a correction to update the rules.",
+      "Το Export this game μεταφέρει τους έτοιμους κανόνες και το κείμενο της ενημερωμένης στρατηγικής. Μετά την προετοιμασία τα αρχεία φεύγουν από τη λίστα. Για αλλαγές πρόσθεσε μια διόρθωση."
     ]
   ],
   "add": [
@@ -118,20 +158,36 @@ export const guide = {
       "Γράψε τον επίσημο τίτλο. Επίλεξε εγγραφή BGG αν διατίθεται αναζήτηση· το link ή ID του BGG είναι προαιρετικό και δεν αντικαθιστά τους κανόνες."
     ],
     [
-      "Start with the rulebook. Add other references or photos only for useful gaps.",
-      "Ξεκίνα με το rulebook. Πρόσθεσε άλλες αναφορές ή φωτογραφίες μόνο για ό,τι χρειάζεται συμπλήρωση."
+      "Check the edition and expansions. A BoardGameGeek link identifies the game. Add the rulebook in Materials & notes.",
+      "Έλεγξε έκδοση και επεκτάσεις. Ο σύνδεσμος BoardGameGeek προσδιορίζει το παιχνίδι. Βάλε το εγχειρίδιο στο Materials & notes."
+    ],
+    [
+      "Choose files or a folder with subfolders. Identical files are skipped. Use a PDF or a clear photo for diagrams.",
+      "Διάλεξε αρχεία ή φάκελο με υποφακέλους. Τα ίδια αρχεία παραλείπονται. Για διαγράμματα βάλε PDF ή καθαρή φωτογραφία."
+    ],
+    [
+      "Rules use a separate AI session, initially on High when available. Keep the browser and desktop app open. Match settings stay separate.",
+      "Οι κανόνες ετοιμάζονται σε χωριστή συνεδρία AI, αρχικά σε High όπου διατίθεται. Κράτησε ανοιχτά τον browser και την εφαρμογή. Οι ρυθμίσεις παρτίδας παραμένουν ανεξάρτητες."
     ]
   ],
   "settings": [
     [
-      "Language, AI defaults and computer camera settings are here. Dictation uses the phone or tablet microphone. Read aloud and voices are controlled on the phone or tablet.",
-      "Εδώ βρίσκονται γλώσσα, προεπιλογές AI και κάμερες υπολογιστή. Η υπαγόρευση χρησιμοποιεί το μικρόφωνο κινητού ή tablet. Η εκφώνηση και οι φωνές ρυθμίζονται στο κινητό ή tablet."
+      "Set AI language on the Opponent screen. Choose and test the voice at the top of each opponent’s card. Read aloud and chimes are on the controller.",
+      "Επίλεξε γλώσσα AI και φωνές στην κορυφή της οθόνης αντιπάλου στον υπολογιστή. Η εκφώνηση και οι ειδοποιήσεις ρυθμίζονται στο κινητό."
+    ],
+    [
+      "Choose AI language on the computer at the top of Opponent before opening the table. It sets dictation and all AI replies for this match. Reconnecting keeps the same language and voices.",
+      "Διάλεξε τη γλώσσα AI στον υπολογιστή πριν ανοίξεις το τραπέζι. Η υπαγόρευση και οι απαντήσεις του AI ακολουθούν αυτή τη γλώσσα σε όλη την παρτίδα, ακόμη και μετά από επανασύνδεση."
     ]
   ],
   "language": [
     [
-      "Changes the interface and the language requested from the AI. Voices are selected separately for this language.",
-      "Αλλάζει το περιβάλλον και τη γλώσσα που ζητάμε από το AI. Οι φωνές επιλέγονται χωριστά για αυτή τη γλώσσα."
+      "Interface language changes menus and controls only. It leaves your AI language unchanged.",
+      "Η γλώσσα περιβάλλοντος αλλάζει μόνο τα μενού και τα χειριστήρια. Η γλώσσα του AI παραμένει ίδια."
+    ],
+    [
+      "Choose AI language on the computer at the top of Opponent before opening the table. It sets dictation and all AI replies for this match. Reconnecting keeps the same language and voices.",
+      "Διάλεξε τη γλώσσα AI στον υπολογιστή πριν ανοίξεις το τραπέζι. Η υπαγόρευση και οι απαντήσεις του AI ακολουθούν αυτή τη γλώσσα σε όλη την παρτίδα, ακόμη και μετά από επανασύνδεση."
     ]
   ],
   "opponent": [
@@ -140,32 +196,44 @@ export const guide = {
       "Διάλεξε χαρακτήρα, μοντέλο και επίπεδο σκέψης για κάθε αντίπαλο. Κάθε αντίπαλος έχει ξεχωριστή συνεδρία. Οι αλλαγές ισχύουν για τις επόμενες απαντήσεις."
     ],
     [
-      "Choose a voice under Sound and voice on this phone or tablet. Test voice plays the current selection. Beside Test voice, choose 1× for normal speed or 0.85× for slower speech. The selected speed stays highlighted. Changes apply from the next sentence. Device voices depend on the browser and operating system.",
-      "Διάλεξε φωνή στο Sound and voice του κινητού ή tablet. Το Test voice δοκιμάζει την τρέχουσα επιλογή. Δίπλα στο Test voice, διάλεξε 1× για κανονική ή 0.85× για πιο αργή ομιλία. Η επιλεγμένη ταχύτητα παραμένει φωτισμένη. Η αλλαγή ισχύει από την επόμενη πρόταση. Οι φωνές συσκευής εξαρτώνται από τον browser και το λειτουργικό."
+      "The list shows the latest available model in each family. Opponents start on Medium when available unless you saved another default.",
+      "Η λίστα δείχνει το τελευταίο διαθέσιμο μοντέλο κάθε οικογένειας. Οι αντίπαλοι ξεκινούν σε Medium όπου διατίθεται, εκτός αν όρισες άλλη προεπιλογή."
+    ],
+    [
+      "Choose a voice on each opponent’s card. Select Download, wait for Installed, then try Test voice at 0.85×, 1× or 1.15×. Each opponent keeps their own speed.",
+      "Στον υπολογιστή πάτησε Download στην κάρτα κάθε αντιπάλου. Μόλις εμφανιστεί Installed, δοκίμασε τη φωνή κάθε αντιπάλου σε 0,85×, 1× ή 1,15×. Οι επιλογές αποθηκεύονται αυτόματα και κλειδώνουν όταν ανοίξεις το τραπέζι."
     ]
   ],
   "voices": [
     [
-      "Choose a voice under Sound and voice on this phone or tablet. Test voice plays the current selection. Beside Test voice, choose 1× for normal speed or 0.85× for slower speech. The selected speed stays highlighted. Changes apply from the next sentence. Device voices depend on the browser and operating system.",
-      "Διάλεξε φωνή στο Sound and voice του κινητού ή tablet. Το Test voice δοκιμάζει την τρέχουσα επιλογή. Δίπλα στο Test voice, διάλεξε 1× για κανονική ή 0.85× για πιο αργή ομιλία. Η επιλεγμένη ταχύτητα παραμένει φωτισμένη. Η αλλαγή ισχύει από την επόμενη πρόταση. Οι φωνές συσκευής εξαρτώνται από τον browser και το λειτουργικό."
+      "On the computer, choose Download beside a voice pack. Wait for Installed, then use Test voice for each opponent. Selections are saved automatically and locked when you open the table.",
+      "Στον υπολογιστή πάτησε Download στην κάρτα κάθε αντιπάλου. Μόλις εμφανιστεί Installed, δοκίμασε τη φωνή κάθε αντιπάλου. Οι επιλογές αποθηκεύονται αυτόματα και κλειδώνουν όταν ανοίξεις το τραπέζι."
     ],
     [
-      "Extra voices use language packs saved in this browser. Only the pack you select is downloaded. First use may take longer; later sessions may still need a short load into memory. A progress bar shows downloading; a completion message confirms readiness. Generated speech stays temporarily in memory, not in saved audio files.",
-      "Οι πρόσθετες φωνές χρησιμοποιούν πακέτα γλώσσας αποθηκευμένα στον browser. Κατεβαίνει μόνο το πακέτο που επιλέγεις. Η πρώτη χρήση μπορεί να αργήσει· αργότερα ίσως χρειαστεί λίγη φόρτωση στη μνήμη. Η μπάρα δείχνει τη λήψη και εμφανίζεται μήνυμα ολοκλήρωσης. Η εκφώνηση μένει προσωρινά στη μνήμη, όχι σε αποθηκευμένα αρχεία ήχου."
+      "The first download installs a shared speech engine on the computer. No voice files are installed on the controller.",
+      "Η πρώτη λήψη εγκαθιστά κοινή μηχανή φωνής στον υπολογιστή. Δεν εγκαθίστανται φωνές στο κινητό."
     ],
     [
-      "Remove extra voices deletes all downloaded extra voice packs from this browser. Device voices and saved games remain. Selecting an extra voice again downloads the pack again.",
-      "Το Remove extra voices διαγράφει όλα τα πρόσθετα πακέτα φωνών από αυτόν τον browser. Οι φωνές συσκευής και οι αποθηκευμένες παρτίδες μένουν. Αν επιλέξεις ξανά πρόσθετη φωνή, το πακέτο θα κατέβει ξανά."
+      "If there is no download for your language, playback depends on a matching system voice.",
+      "Αν δεν υπάρχει διαθέσιμο πακέτο για τη γλώσσα σου, η εκφώνηση εξαρτάται από τη διαθεσιμότητα αντίστοιχης φωνής στη συσκευή."
     ]
   ],
   "cameras": [
     [
-      "Each detected computer camera has a row. Choose Table or Private AI hand and its owner. Previous assignments are remembered for available cameras.",
-      "Κάθε εντοπισμένη κάμερα έχει δική της γραμμή. Διάλεξε τραπέζι ή ιδιωτικές κάρτες και τον κάτοχό τους. Οι προηγούμενες επιλογές θυμούνται για τις διαθέσιμες κάμερες."
+      "Check the fresh snapshots. Live view is optional. Table photos are public. Assign each private hand to its owner.",
+      "Έλεγξε τις νέες φωτογραφίες. Η ζωντανή προβολή είναι προαιρετική. Οι φωτογραφίες του τραπεζιού είναι δημόσιες. Αντιστοίχισε κάθε ιδιωτικό χέρι στον κάτοχό του."
     ],
     [
-      "Cameras never start automatically in a restored window. Select them and press Enable cameras at the top, then open a preview to position them. If it is busy, close old tsoup tables and other camera apps. Stop preview retains the last still. Open table when ready; the controller can also add its own photos.",
-      "Οι κάμερες δεν ξεκινούν αυτόματα σε επαναφερμένο παράθυρο. Επίλεξέ τες και πάτησε Enable cameras πάνω, έπειτα άνοιξε προεπισκόπηση για τοποθέτηση. Αν είναι δεσμευμένη, κλείσε παλιά τραπέζια tsoup και άλλες εφαρμογές κάμερας. Η διακοπή κρατά το τελευταίο καρέ. Πάτησε Open table όταν είσαι έτοιμος· και το χειριστήριο μπορεί να προσθέτει φωτογραφίες."
+      "Computer cameras open one at a time, even after reconnecting. When sending several photos, hold the board and cards still until the last photo is taken.",
+      "Οι κάμερες του υπολογιστή ανοίγουν μία μία, ακόμη και μετά την επανασύνδεση. Αν στέλνεις πολλές φωτογραφίες, κράτησε το ταμπλό και τις κάρτες ακίνητα μέχρι να ολοκληρωθεί η τελευταία λήψη."
+    ],
+    [
+      "Detected cameras are preselected. The first covers the table and the second covers a private AI hand. Saved roles take priority. Check the owner before enabling cameras.",
+      "Οι κάμερες προεπιλέγονται για το τραπέζι και το ιδιωτικό χέρι του AI αντίστοιχα. Προηγούνται οι αποθηκευμένοι ρόλοι. Έλεγξε τον κάτοχο του χεριού πριν ενεργοποιήσεις τις κάμερες."
+    ],
+    [
+      "Check the snapshots and select Next to open or resume the table. Adjust the angle using the live view on your controller. If a preview fails, close other camera apps and select Refresh cameras to try again.",
+      "Έλεγξε τις εικόνες και πάτησε Επόμενο για να ανοίξεις ή να συνεχίσεις την παρτίδα. Ρύθμισε τη γωνία από τη ζωντανή προβολή στο χειριστήριο. Αν αποτύχει η λήψη, κλείσε άλλες εφαρμογές που χρησιμοποιούν την κάμερα και πάτησε Ανανέωση καμερών."
     ]
   ],
   "connections": [
@@ -184,8 +252,8 @@ export const guide = {
       "Το plugin χρησιμοποιεί την υποστηριζόμενη τοπική σύνδεση AI. Η σύνδεση λογαριασμού γίνεται από τον πάροχο."
     ],
     [
-      "Use Save match for a checkpoint. End match ends the game. Close table stops cameras, audio and game activity on connected devices. Both buttons are at the bottom.",
-      "Πάτησε Save match για αποθήκευση. Το End match τερματίζει την παρτίδα. Το Close table σταματά κάμερες, ήχο και δραστηριότητα στις συνδεδεμένες συσκευές. Και τα δύο κουμπιά βρίσκονται κάτω."
+      "Use the browser for the library and table. Keep the desktop app running and the browser open.",
+      "Χρησιμοποίησε τον browser για τη βιβλιοθήκη και το τραπέζι. Κράτησε ανοιχτά την εφαρμογή υπολογιστή και τον browser."
     ]
   ],
   "phone": [
@@ -194,12 +262,20 @@ export const guide = {
       "Σκάναρε το τωρινό QR στο κινητό ή tablet, στο ίδιο τοπικό δίκτυο με τον υπολογιστή. Επίτρεψε πρόσβαση στο τοπικό δίκτυο όταν ζητηθεί."
     ],
     [
-      "The connected controller waits until you press Open table on the computer. Keep the desktop host and game service running.",
-      "Το χειριστήριο περιμένει μέχρι να πατήσεις Open table στον υπολογιστή. Κράτησε ανοιχτή την εφαρμογή desktop και την υπηρεσία της παρτίδας."
+      "Finish setup on the computer. Press Open table for a new match or Continue match to resume. The controller opens automatically.",
+      "Ολοκλήρωσε τη ρύθμιση στον υπολογιστή. Πάτησε Άνοιγμα τραπεζιού για νέα παρτίδα ή Συνέχεια παρτίδας για επαναφορά. Το χειριστήριο ανοίγει αυτόματα."
     ],
     [
-      "Allow camera and microphone access when you use them. If dictation is unavailable, type or use keyboard dictation.",
-      "Επίτρεψε κάμερα και μικρόφωνο όταν τα χρησιμοποιήσεις. Αν η υπαγόρευση δεν είναι διαθέσιμη, γράψε ή χρησιμοποίησε την υπαγόρευση πληκτρολογίου."
+      "Allow camera and microphone access when prompted. To use keyboard dictation instead, tap the text box, then the microphone on your keyboard.",
+      "Επίτρεψε την πρόσβαση σε κάμερα και μικρόφωνο όταν ζητηθεί. Για υπαγόρευση με το πληκτρολόγιό σου, πάτησε στο πεδίο κειμένου και μετά στο μικρόφωνο του πληκτρολογίου."
+    ],
+    [
+      "Already played your opening move? Report it once during setup. Check who is next, then tap Start playing. An AI starts automatically if it is next.",
+      "Έχεις κάνει την πρώτη κίνηση; Δήλωσέ τη μία φορά στο στήσιμο. Έλεγξε ποιος παίζει μετά και πάτησε Start playing. Αν είναι η σειρά AI, ξεκινά αυτόματα."
+    ],
+    [
+      "Choose AI language on the computer at the top of Opponent before opening the table. It sets dictation and all AI replies for this match. Reconnecting keeps the same language and voices.",
+      "Διάλεξε τη γλώσσα AI στον υπολογιστή πριν ανοίξεις το τραπέζι. Η υπαγόρευση και οι απαντήσεις του AI ακολουθούν αυτή τη γλώσσα σε όλη την παρτίδα, ακόμη και μετά από επανασύνδεση."
     ]
   ],
   "microphone": [
@@ -208,8 +284,20 @@ export const guide = {
       "Η υπαγόρευση χρησιμοποιεί το μικρόφωνο αυτού του κινητού ή tablet. Επίτρεψε πρόσβαση όταν ζητηθεί. Δεν χρειάζεται ρύθμιση μικροφώνου υπολογιστή."
     ],
     [
-      "Review the recognised text before sending. Dictation support and available languages vary by device.",
-      "Έλεγξε το αναγνωρισμένο κείμενο πριν το στείλεις. Η υποστήριξη υπαγόρευσης και γλωσσών διαφέρει ανά συσκευή."
+      "Choose AI language on the computer at the top of Opponent before opening the table. It sets dictation and all AI replies for this match. Reconnecting keeps the same language and voices.",
+      "Διάλεξε τη γλώσσα AI στον υπολογιστή πριν ανοίξεις το τραπέζι. Η υπαγόρευση και οι απαντήσεις του AI ακολουθούν αυτή τη γλώσσα σε όλη την παρτίδα, ακόμη και μετά από επανασύνδεση."
+    ],
+    [
+      "Tap Dictate once. Pause briefly between phrases while Listening… is visible. After about 15 seconds of silence or sooner on some devices, tap Dictate again to continue. Stop dictation keeps your text. Clear text erases it.",
+      "Πάτησε Dictate μία φορά. Μπορείς να κάνεις μικρές παύσεις όσο βλέπεις Listening… Η ακρόαση σταματά μετά από περίπου 15 δευτερόλεπτα σιωπής ή νωρίτερα σε ορισμένες συσκευές. Πάτησε ξανά Dictate για να συνεχίσεις. Το Stop dictation κρατά το κείμενο. Το Clear text το σβήνει."
+    ],
+    [
+      "Dictate uses browser recognition. To use your keyboard instead, tap the text box on your controller, then tap the microphone on your keyboard.",
+      "Η υπαγόρευση χρησιμοποιεί την αναγνώριση του browser. Για να χρησιμοποιήσεις το πληκτρολόγιό σου, πάτησε στο πεδίο κειμένου και μετά στο μικρόφωνο του πληκτρολογίου."
+    ],
+    [
+      "tsoup! uses the game’s vocabulary to interpret misheard terms across languages. Check names, numbers and locations before sending.",
+      "Το tsoup! χρησιμοποιεί το λεξικό του παιχνιδιού για να καταλαβαίνει παρακούσματα σε διαφορετικές γλώσσες. Έλεγξε ονόματα, αριθμούς και τοποθεσίες πριν την αποστολή."
     ]
   ],
   "wifi": [
@@ -222,8 +310,8 @@ export const guide = {
       "Το χειριστήριο περιμένει μέχρι να πατήσεις Open table στον υπολογιστή. Κράτησε ανοιχτή την εφαρμογή desktop και την υπηρεσία της παρτίδας."
     ],
     [
-      "Allow camera and microphone access when you use them. If dictation is unavailable, type or use keyboard dictation.",
-      "Επίτρεψε κάμερα και μικρόφωνο όταν τα χρησιμοποιήσεις. Αν η υπαγόρευση δεν είναι διαθέσιμη, γράψε ή χρησιμοποίησε την υπαγόρευση πληκτρολογίου."
+      "Allow camera and microphone access when prompted. To use keyboard dictation instead, tap the text box, then the microphone on your keyboard.",
+      "Επίτρεψε την πρόσβαση σε κάμερα και μικρόφωνο όταν ζητηθεί. Για υπαγόρευση με το πληκτρολόγιό σου, πάτησε στο πεδίο κειμένου και μετά στο μικρόφωνο του πληκτρολογίου."
     ]
   ],
   "resume-ready": [
@@ -234,41 +322,77 @@ export const guide = {
   ],
   "help": [
     [
-      "Ask tsoup answers app and saved-rule questions in a separate help session. Close cancels a pending question. User guide opens as a separate document.",
-      "Το Ask tsoup απαντά για την εφαρμογή και τους αποθηκευμένους κανόνες σε ξεχωριστή συνεδρία. Το Close ακυρώνει εκκρεμή ερώτηση. Ο οδηγός ανοίγει χωριστά."
+      "Open Rulebook for the saved rules. Ask tsoup! covers app controls. User guide opens the full instructions.",
+      "Άνοιξε το Rulebook για τους αποθηκευμένους κανόνες. Το Ask tsoup! βοηθά με την εφαρμογή. Το User guide ανοίγει τον πλήρη οδηγό."
     ],
     [
-      "Use Save match for a checkpoint. End match ends the game. Close table stops cameras, audio and game activity on connected devices. Both buttons are at the bottom.",
-      "Πάτησε Save match για αποθήκευση. Το End match τερματίζει την παρτίδα. Το Close table σταματά κάμερες, ήχο και δραστηριότητα στις συνδεδεμένες συσκευές. Και τα δύο κουμπιά βρίσκονται κάτω."
+      "Use the browser for the library and table. Keep the desktop app running and the browser open.",
+      "Χρησιμοποίησε τον browser για τη βιβλιοθήκη και το τραπέζι. Κράτησε ανοιχτά την εφαρμογή υπολογιστή και τον browser."
     ]
   ],
   "ai-settings": [
     [
-      "These defaults save automatically for new matches. They do not overwrite an existing match. Change an individual opponent from Match menu → Opponent.",
-      "Οι προεπιλογές αποθηκεύονται αυτόματα για νέες παρτίδες. Δεν αλλάζουν υπάρχουσα παρτίδα. Άλλαξε μεμονωμένο αντίπαλο από Μενού παρτίδας → Αντίπαλος."
+      "These defaults apply to new matches. Opponents are locked when you open the table.",
+      "Οι προεπιλογές ισχύουν για νέες παρτίδες. Οι αντίπαλοι κλειδώνουν μόλις ανοίξεις το τραπέζι."
+    ],
+    [
+      "The list shows the latest available model in each family. Opponents start on Medium when available unless you saved another default.",
+      "Η λίστα δείχνει το τελευταίο διαθέσιμο μοντέλο κάθε οικογένειας. Οι αντίπαλοι ξεκινούν σε Medium όπου διατίθεται, εκτός αν όρισες άλλη προεπιλογή."
     ]
   ]
 };
 export const controllerExtra = [
   [
+    "Move, Reply and Continue can include the board for all opponents, each private hand for its owner, or both.",
+    "Σε Κίνηση, Απάντηση και Συνέχεια μπορείς να στείλεις το ταμπλό σε όλους, κάθε χέρι μόνο στον κάτοχό του ή και τα δύο."
+  ],
+  [
+    "Take a photo below Chat, then tap an opponent to send the photos with your text.",
+    "Τράβηξε φωτογραφία κάτω από το Chat και πάτησε το όνομα του αντιπάλου για να στείλεις φωτογραφίες και κείμενο."
+  ],
+  [
+    "If a reply stops, three descending tones warn you when alerts are on. Retry sends the same message. Cancel and correct lets you edit it.",
+    "Αν διακοπεί η απάντηση, ακούς τρεις φθίνοντες τόνους όταν οι ειδοποιήσεις είναι ενεργές. Με την επανάληψη στέλνεις το ίδιο μήνυμα. Με την ακύρωση μπορείς να το διορθώσεις."
+  ],
+  [
+    "Computer cameras open one at a time, even after reconnecting. When sending several photos, hold the board and cards still until the last photo is taken.",
+    "Οι κάμερες του υπολογιστή ανοίγουν μία μία, ακόμη και μετά την επανασύνδεση. Αν στέλνεις πολλές φωτογραφίες, κράτησε το ταμπλό και τις κάρτες ακίνητα μέχρι να ολοκληρωθεί η τελευταία λήψη."
+  ],
+  [
+    "To switch between ChatGPT and Claude, save the match and choose Close table on the computer. Open the match in the other app. Its AI will use the saved game history.",
+    "Για να αλλάξεις μεταξύ ChatGPT και Claude, αποθήκευσε την παρτίδα και πάτησε «Κλείσιμο τραπεζιού» στον υπολογιστή. Άνοιξε την παρτίδα στην άλλη εφαρμογή. Το AI της θα χρησιμοποιήσει το αποθηκευμένο ιστορικό."
+  ],
+  [
     "Use the coloured player tabs. Your turn appears below them; new replies select the speaking opponent. On a landscape tablet, opponents stay on the left and your controls on the right.",
     "Χρησιμοποίησε τις χρωματιστές καρτέλες παικτών. Η ένδειξη σειράς βρίσκεται κάτω από αυτές· νέα απάντηση επιλέγει τον αντίπαλο που μιλά. Σε οριζόντιο tablet οι αντίπαλοι είναι αριστερά και τα χειριστήριά σου δεξιά."
   ],
   [
-    "With photo takes fresh computer-camera photos; No new photo skips capture. Already added photos are sent either way. Chat does not end your turn.",
-    "Το With photo τραβά νέες φωτογραφίες από κάμερες υπολογιστή· το No new photo παραλείπει τη λήψη. Οι ήδη προστεθειμένες φωτογραφίες στέλνονται και στις δύο περιπτώσεις. Το Chat δεν τελειώνει τη σειρά σου."
+    "Choose AI language on the computer at the top of Opponent before opening the table. It sets dictation and all AI replies for this match. Reconnecting keeps the same language and voices.",
+    "Διάλεξε τη γλώσσα AI στον υπολογιστή πριν ανοίξεις το τραπέζι. Η υπαγόρευση και οι απαντήσεις του AI ακολουθούν αυτή τη γλώσσα σε όλη την παρτίδα, ακόμη και μετά από επανασύνδεση."
   ],
   [
-    "Extra voices use language packs saved in this browser. Only the pack you select is downloaded. First use may take longer; later sessions may still need a short load into memory. A progress bar shows downloading; a completion message confirms readiness. Generated speech stays temporarily in memory, not in saved audio files.",
-    "Οι πρόσθετες φωνές χρησιμοποιούν πακέτα γλώσσας αποθηκευμένα στον browser. Κατεβαίνει μόνο το πακέτο που επιλέγεις. Η πρώτη χρήση μπορεί να αργήσει· αργότερα ίσως χρειαστεί λίγη φόρτωση στη μνήμη. Η μπάρα δείχνει τη λήψη και εμφανίζεται μήνυμα ολοκλήρωσης. Η εκφώνηση μένει προσωρινά στη μνήμη, όχι σε αποθηκευμένα αρχεία ήχου."
+    "Tap Dictate once. Pause briefly between phrases while Listening… is visible. After about 15 seconds of silence or sooner on some devices, tap Dictate again to continue. Stop dictation keeps your text. Clear text erases it.",
+    "Πάτησε Dictate μία φορά. Μπορείς να κάνεις μικρές παύσεις όσο βλέπεις Listening… Η ακρόαση σταματά μετά από περίπου 15 δευτερόλεπτα σιωπής ή νωρίτερα σε ορισμένες συσκευές. Πάτησε ξανά Dictate για να συνεχίσεις. Το Stop dictation κρατά το κείμενο. Το Clear text το σβήνει."
   ],
   [
-    "Remove extra voices deletes all downloaded extra voice packs from this browser. Device voices and saved games remain. Selecting an extra voice again downloads the pack again.",
-    "Το Remove extra voices διαγράφει όλα τα πρόσθετα πακέτα φωνών από αυτόν τον browser. Οι φωνές συσκευής και οι αποθηκευμένες παρτίδες μένουν. Αν επιλέξεις ξανά πρόσθετη φωνή, το πακέτο θα κατέβει ξανά."
+    "Dictate uses browser recognition. To use your keyboard instead, tap the text box on your controller, then tap the microphone on your keyboard.",
+    "Η υπαγόρευση χρησιμοποιεί την αναγνώριση του browser. Για να χρησιμοποιήσεις το πληκτρολόγιό σου, πάτησε στο πεδίο κειμένου και μετά στο μικρόφωνο του πληκτρολογίου."
   ],
   [
-    "Use Save match for a checkpoint. End match ends the game. Close table stops cameras, audio and game activity on connected devices. Both buttons are at the bottom.",
-    "Πάτησε Save match για αποθήκευση. Το End match τερματίζει την παρτίδα. Το Close table σταματά κάμερες, ήχο και δραστηριότητα στις συνδεδεμένες συσκευές. Και τα δύο κουμπιά βρίσκονται κάτω."
+    "tsoup! uses the game’s vocabulary to interpret misheard terms across languages. Check names, numbers and locations before sending.",
+    "Το tsoup! χρησιμοποιεί το λεξικό του παιχνιδιού για να καταλαβαίνει παρακούσματα σε διαφορετικές γλώσσες. Έλεγξε ονόματα, αριθμούς και τοποθεσίες πριν την αποστολή."
+  ],
+  [
+    "Next passes play to the named opponent. React addresses the current opponent. Others silently record the photos they receive.",
+    "Το Next δίνει τη σειρά στον αντίπαλο που αναγράφεται. Με το React απαντάς στον τωρινό αντίπαλο. Οι υπόλοιποι καταγράφουν τις φωτογραφίες τους χωρίς να απαντούν."
+  ],
+  [
+    "The page sends text. The grid shares the board with all opponents. The cards send each hand only to its owner. The last icon does both. You can show just new cards.",
+    "Η σελίδα στέλνει κείμενο. Το πλέγμα στέλνει το ταμπλό σε όλους. Οι κάρτες στέλνουν κάθε χέρι μόνο στον κάτοχό του. Το τελευταίο εικονίδιο κάνει και τα δύο. Αρκεί να δείξεις τις νέες κάρτες."
+  ],
+  [
+    "In Sound and voice, choose 0.85×, 1× or 1.15× for each opponent. Changes start with the next sentence. Use Listen again to replay a reply. The selected voices and AI language stay locked.",
+    "Στο Sound and voice διάλεξε 0,85×, 1× ή 1,15× για κάθε αντίπαλο. Η ταχύτητα αλλάζει από την επόμενη πρόταση. Με το Listen again ακούς ξανά την απάντηση. Η γλώσσα και οι φωνές ορίζονται στον υπολογιστή πριν από την παρτίδα."
   ]
 ];
 export const connectionSections = [];
@@ -276,7 +400,7 @@ export const usageLines = [
   "For a lighter trial, choose a lower thinking level or a less demanding model. Check the quality of its moves before using it for a full match.",
   "Choose one thinking level for each opponent. A higher level can increase waiting and allowance use; test it in a short familiar game.",
   "Long rules, photos, long conversations and more AI opponents can increase usage. Send a new photo when the AI needs to see a change.",
-  "Check remaining usage in your provider account before a long match. A full match is not guaranteed to fit within one usage window."
+  "On an entry-level paid plan, a long game may need a pause until the five-hour usage window resets."
 ];
 export const topics = {
   "home": "quick-start",
@@ -309,8 +433,36 @@ export const inline = {
     "Σκάναρε το τωρινό QR στο κινητό ή tablet, στο ίδιο τοπικό δίκτυο με τον υπολογιστή. Επίτρεψε πρόσβαση στο τοπικό δίκτυο όταν ζητηθεί."
   ],
   "desktopExitHint": [
-    "Use Save match for a checkpoint. End match ends the game. Close table stops cameras, audio and game activity on connected devices. Both buttons are at the bottom.",
-    "Πάτησε Save match για αποθήκευση. Το End match τερματίζει την παρτίδα. Το Close table σταματά κάμερες, ήχο και δραστηριότητα στις συνδεδεμένες συσκευές. Και τα δύο κουμπιά βρίσκονται κάτω."
+    "Wait for the reply, then use Save match at the bottom. Check for the save confirmation before End match or Close table.",
+    "Περίμενε την απάντηση και πάτησε Save match στο κάτω μέρος. Έλεγξε την επιβεβαίωση αποθήκευσης πριν πατήσεις End match ή Close table."
+  ],
+  "noProposals": [
+    "No suggested rulings are available. Use all suggestions sets unanswered questions to Ask in game. You can also choose Answer now.",
+    "Δεν υπάρχουν προτάσεις. Με το Use all suggestions οι αναπάντητες ερωτήσεις μένουν για την παρτίδα. Μπορείς επίσης να πατήσεις Answer now."
+  ],
+  "noBlankProposals": [
+    "No blank questions remain. Check your answers and press OK on any edits before continuing.",
+    "Δεν υπάρχουν άλλες κενές απαντήσεις. Έλεγξέ τες και πάτησε OK σε τυχόν αλλαγές πριν συνεχίσεις."
+  ],
+  "answerSteps": [
+    "3/3 → I am sure · 2/3 → I am not sure · 1/3 or no suggestion → Ask in game. Your answers stay as entered. You can edit the choices before Continue preparation.",
+    "3/3 → I am sure · 2/3 → I am not sure · 1/3 ή χωρίς πρόταση → Ask in game. Οι δικές σου απαντήσεις διατηρούνται. Μπορείς να κάνεις αλλαγές πριν πατήσεις Continue preparation."
+  ],
+  "unverified": [
+    "The final answer could not be verified. The group action leaves this question for play.",
+    "Η τελική απάντηση δεν επαληθεύτηκε. Η μαζική επιλογή αφήνει την ερώτηση για την παρτίδα."
+  ],
+  "limited": [
+    "The evidence is limited. The group action leaves this question for play.",
+    "Η τεκμηρίωση είναι περιορισμένη. Η μαζική επιλογή αφήνει την ερώτηση για την παρτίδα."
+  ],
+  "partial": [
+    "There is some support for this ruling. The group action saves it as uncertain.",
+    "Η πρόταση έχει μερική τεκμηρίωση. Η μαζική επιλογή την αποθηκεύει ως αβέβαιη."
+  ],
+  "corroborated": [
+    "The final review found support on multiple sites. The group action selects I am sure for this table.",
+    "Ο τελικός έλεγχος βρήκε υποστήριξη σε πολλές ιστοσελίδες. Η μαζική επιλογή βάζει I am sure για το τραπέζι σου."
   ]
 };
 export const controllerOrientation = [
@@ -327,7 +479,7 @@ export const connectionQuickSteps = [
     "Το χειριστήριο περιμένει μέχρι να πατήσεις Open table στον υπολογιστή. Κράτησε ανοιχτή την εφαρμογή desktop και την υπηρεσία της παρτίδας."
   ],
   [
-    "Allow camera and microphone access when you use them. If dictation is unavailable, type or use keyboard dictation.",
-    "Επίτρεψε κάμερα και μικρόφωνο όταν τα χρησιμοποιήσεις. Αν η υπαγόρευση δεν είναι διαθέσιμη, γράψε ή χρησιμοποίησε την υπαγόρευση πληκτρολογίου."
+    "Allow camera and microphone access when prompted. To use keyboard dictation instead, tap the text box, then the microphone on your keyboard.",
+    "Επίτρεψε την πρόσβαση σε κάμερα και μικρόφωνο όταν ζητηθεί. Για υπαγόρευση με το πληκτρολόγιό σου, πάτησε στο πεδίο κειμένου και μετά στο μικρόφωνο του πληκτρολογίου."
   ]
 ];

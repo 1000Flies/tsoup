@@ -93,7 +93,7 @@ export function libraryTransfer({lib,cache,prepared,preparation,jobs,stamp,built
    const game={kind:'game',name:g.name,bggId:g.bggId,sources,sourceNotes:[],draft:null,...(g.strategy?{strategy:g.strategy}:{})};
    game.analysis={digest:stamp(game),guide:g.rules,questions:[],notes:[],materials:sources.map(({name,sha256})=>({name,sha256}))};
    // Only the wrapper changed; retain already-current optional strategy without a new AI preparation.
-   if(game.strategy?.analysis?.rulesDigest===hash(g.rules))game.strategy.analysis.rulesDigest=hash(g.rules+'\n\nΣημειώσεις πηγών:\n');
+   if(game.strategy?.analysis?.rulesDigest===hash(g.rules))game.strategy.analysis.rulesDigest=hash(g.rules+'\n\nSource notes:\n');
    return game;
   });
   return decoded;

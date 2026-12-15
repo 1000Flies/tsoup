@@ -79,19 +79,21 @@ const followReply=phoneReplyFollower();
 const player=replyPlayer({audio:(...args)=>playAnswer?.(...args),stopAudio:()=>playAnswer?.stop(),onChange:draw,onPresent:followReply});
 lifecycle.append($('humanMarker'));
 const queue = [];
-// Destination and source share one compact strip beneath Capture.
-$('quickPhoto').parentElement.after($('photoChoices'),$('photoQueueStatus'),$('photos'));
-$('quickPhoto').parentElement.append($('clearPhotos'));
+// Keep text controls together. Optional photos follow the conversation hints.
+$('dictate').after($('clearText'));
 const photosFor=kind=>kind==='chat'?queue.filter(manualPhoto):queue;
 const dictation=controllerDictation({button:$('dictate'),note:$('note'),status:$('dictationStatus'),onChange:draw,quiet:()=>playAnswer?.stop(),post});
 // Keep the source selector outside the two adjacent action buttons.
 const microphoneChoice=document.querySelector('.dictation-source');if(microphoneChoice)$('phoneSettings').append(microphoneChoice);
-const captureExtras=document.createElement('div');captureExtras.className='capture-extras';$('quickPhoto').before(captureExtras);captureExtras.append($('quickPhoto'),$('clearPhotos'));
+const captureExtras=document.createElement('div');captureExtras.className='capture-extras';captureExtras.append($('quickPhoto'),$('clearPhotos'));
+const photoTools=document.createElement('div');photoTools.id='photoTools';
+$('autoCameraStatus').after(photoTools);
+photoTools.append(captureExtras,$('photoChoices'),$('quickPhotoStatus'),$('photoQueueStatus'),$('photos'));
 const cameraPreview=phoneCameraPreview({post,refresh:()=>refresh(false)});
 const updateHelp=controllerHelp();
 const rulesDialog=rulesConversation({mount:matchFooter,mode:'match',request:data=>post('/game/rules',{headers:{'content-type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(200000)})});
 matchFooter.prepend($('askRules'));
-const moveActions=splitMoveActions({send:kind=>sendAction(kind,true)});
+const moveActions=splitMoveActions({send:(kind,mode=true)=>sendAction(kind,mode)});
 $('note').addEventListener('input',()=>draw());
 $('clearText').onclick=()=>{dictation.cancel();$('note').value='';$('dictationStatus').textContent='';draw();};
 async function post(path, options = {}) {
@@ -164,9 +166,11 @@ function draw() {
   const frozen = blocked;
   const draftFrozen=!!queuedAction||capturing||!!state?.resumePending||(frozen&&!waiting?.draftCleared);
 
-  $('autoCameraStatus').hidden=!chatMode&&!state?.cameras?.count;
+  const assigned=state?.cameras?.configuredCameras||state?.cameras?.cameras||[];
+  const bothRoles=assigned.some(s=>s.role==='table')&&assigned.some(s=>s.role==='ai_cards'&&(!state.cameras.moveRecipient||s.owner===state.cameras.moveRecipient));
+  $('autoCameraStatus').hidden=!chatMode&&(!state?.cameras?.count||(!queue.length&&state.cameras.ready&&!preparing));
   const missingCameras=state?.cameras?.missingCameras||[];
-  $('autoCameraStatus').textContent=missingCameras.length?t('Disconnected cameras:')+' '+missingCameras.map(c=>cameraLabel(c,playerName)).join(', ')+'. '+t('You can continue without these photos.'):chatMode?t('Chat sends only the photos you add.'):state?.cameras?.count ? !state.cameras.ready?t('Cameras need activation on the computer'):preparing?t('Fresh camera photos added on setup or move:')+' '+state.cameras.count:t('Choose With photo to take new camera photos. Already added photos go with either option.'):'';
+  $('autoCameraStatus').textContent=missingCameras.length?t('Disconnected cameras:')+' '+missingCameras.map(c=>cameraLabel(c,playerName)).join(', ')+'. '+t('You can continue without these photos.'):chatMode?t('Chat sends only the photos you add.'):state?.cameras?.count ? !state.cameras.ready?t('Cameras need activation on the computer'):preparing?t('Fresh camera photos added on setup or move:')+' '+state.cameras.count:state.cameras.tableOnly?t(bothRoles?'No photo and Board only exclude queued photos.':'Move buttons leave queued photos out. Use Chat to send them.'):t('Choose With photo to take new camera photos. Already added photos go with either option.'):'';
   $('photoLimit').textContent=t('Up to eight photos per message.');
   $('endMatch').hidden=!state || ['lobby','preparing'].includes(state.phase);
   $('endMatch').textContent=t(preparing?'Cancel match':'End match');
@@ -207,7 +211,7 @@ function draw() {
     if(kind==='chat'){button.hidden=false;button.title=t('Send queued photos and text to the selected recipient without ending your turn.');}
   }
   $('extraActions').hidden=preparing||chatMode || !state?.allowed.includes('correct');
-  moveActions.update(state,{privateBatch:multi&&queue.some(privatePhoto)});
+  moveActions.update(state,{queued:queue.length>0,privateBatch:multi&&queue.some(privatePhoto)});
   updateTurnNotice();
   if(queuedAction)$('receipt').textContent=t(queuedMessage);
   requestAnimationFrame(showSelectedSources);
@@ -315,6 +319,35 @@ async function convert(file) {
     throw new Error('IMAGE');
   } finally { URL.revokeObjectURL(src); }
 }
+// Reply to the specific question without consuming the composer's draft or queue.
+async function sendRequestedPhoto({session,eventId,role,actor,cameraId,file}){
+ if(dictation.busy)await dictation.finish();
+ const valid=()=>state?.matchId===session&&state.lastEventId===eventId&&state.reply?.photoRequest===role&&
+   state.speakerId===actor&&state.phase==='input'&&state.turnFlow?.owner==='ai'&&state.allowed?.includes('info')&&
+   !state.busy&&!state.resumePending&&!state.interrupted&&!waiting&&!sending&&!queuedAction&&!editing&&!dictation.busy;
+ if(!valid()||capturing||!player.atEnd)return false;
+ const revision=state.revision,audience=role==='hand'?actor:'public';
+ capturing=true;draw();
+ try{
+  let id;
+  if(cameraId){
+   const result=await capture('extra',session,revision,{cameraId,audience,requestEvent:eventId});
+   const source=result.photos?.[0]?.receipt?.source;
+   if(result.photos?.length!==1||source?.cameraId!==cameraId||
+      (role==='hand'?source.role!=='ai_cards'||source.owner!==actor:source.role!=='table'))return false;
+   id=result.photos[0].id;
+  }else if(file){
+   const image=await convert(file);URL.revokeObjectURL(image.url);
+   if(!valid())return false;
+   id=image.id;
+   await post('/photo',{headers:{'content-type':'image/jpeg','x-upload-id':id,'x-photo-audience':audience},body:image.jpeg});
+  }else return false;
+  if(!valid()||state.revision!==revision)return false;
+  remember({id:uuid(),kind:'info',session,revision,text:'',photos:[id],photoTargets:[],audience,draftCleared:true,requestedPhoto:true});
+ }finally{capturing=false;draw();}
+ await submit('info',false,false);
+ return state?.lastEventId!==eventId;
+}
 function choose(event) {
   const session=state?.matchId,audience=$('photoRecipient').value;
   const files = Array.from(event.target.files); event.target.value = '';
@@ -345,7 +378,17 @@ function pollVisible(announce=true) {
   const request=sending&&!waiting?pollController('/game/presence'):refresh(announce);
   request.catch(()=>{ $('status').textContent=t("Reconnecting to the computer…");$('status').dataset.connection='disconnected'; }).finally(()=>{polling=false;});
 }
-function completeSubmission(){if(waiting?.draftCleared)remember(null);else reset();}
+function completeSubmission(){
+  if(waiting?.draftCleared){remember(null);return;}
+  if(waiting&&['finish','declare'].includes(waiting.kind)){
+    dictation.cancel();cameraIssue=false;photoNotice='';
+    for(let i=queue.length-1;i>=0;i--)if(waiting.photos.includes(queue[i].id)){
+      if(queue[i].url)URL.revokeObjectURL(queue[i].url);queue.splice(i,1);
+    }
+    $('note').value='';remember(null);return;
+  }
+  reset();
+}
 function restoreCancelledDraft(){
   if(waiting?.draftCleared){
     dictation.cancel();$('note').value=[waiting.text,$('note').value].filter(Boolean).join('\n');
@@ -376,7 +419,11 @@ async function submit(kind, retry = false, withCamera = !['declare','react','fin
   const tapped=performance.now(), timed=!waiting && !retry && !document.hidden;
   // The final batch selector is authoritative, even if it changed after capture.
   // Dedicated private-hand cameras retain their configured owner.
-  const photos=photosFor(kind).map(p=>manualPhoto(p)&&p.receipt?.source?.role!=='ai_cards'?{...p,audience:$('photoRecipient').value}:p),submittedText=$('note').value,automaticPhotos=withCamera&&kind!=='chat'&&Boolean(state?.cameras?.count);
+  const move=kind==='finish'||kind==='declare';
+  const boardOnly=move&&withCamera==='table',handOnly=move&&withCamera==='hand';
+  const singleRole=boardOnly?'table':handOnly?'ai_cards':null;
+  if(!waiting&&singleRole&&(!state?.cameras?.count||!(boardOnly?state.cameras.tableOnly:state.cameras.handOnly))){$('receipt').textContent=t('Check the camera connection.');return;}
+  const photos=(move&&(!withCamera||singleRole)?[]:photosFor(kind)).map(p=>manualPhoto(p)&&p.receipt?.source?.role!=='ai_cards'?{...p,audience:$('photoRecipient').value}:p),submittedText=$('note').value,automaticPhotos=withCamera&&withCamera!=='queued'&&kind!=='chat'&&Boolean(state?.cameras?.count);
   if(!waiting&&photos.some(p=>p.receipt?.source?.role==='ai_cards'&&$('photoRecipient').value!==(p.receipt.source.owner||'ai-1'))){$('receipt').textContent=t('Choose this camera’s owner as recipient.');$('photoRecipient').focus();return;}
   if(!waiting&&live&&photos.some(p=>manualPhoto(p)&&!p.audience)){$('receipt').textContent=t('Choose who receives the queued photos.');$('photoRecipient').focus();return;}
   if (live && !waiting && !$('note').value.trim() && !photos.length && !automaticPhotos && ['setup','prepare','declare','react','correct','chat','info'].includes(kind)) {
@@ -398,8 +445,11 @@ async function submit(kind, retry = false, withCamera = !['declare','react','fin
         let automatic={photos:[]};
         if(automaticPhotos){
           $('receipt').textContent=t('Taking camera photos…');
-          automatic=await capture('automatic',session,revision,{kind,audience:state?.tableSetup?.active||['info','continue'].includes(kind)&&state?.turnFlow?.owner==='ai'?$('photoRecipient').value:'public'});
+          automatic=await capture('automatic',session,revision,{kind,...(boardOnly?{tableOnly:true}:handOnly?{handOnly:true}:{}),audience:state?.tableSetup?.active||['info','continue'].includes(kind)&&state?.turnFlow?.owner==='ai'?$('photoRecipient').value:'public'});
           if(activeSend!==attempt)return;
+          if(move&&(!automatic.photos.length||(singleRole&&automatic.photos.some(p=>p.receipt?.source?.role!==singleRole)))){
+            $('receipt').textContent=t('No photo was taken. Check the camera connection.');return;
+          }
           if(automatic.skipped?.length)photoNotice=t('Disconnected cameras:')+' '+automatic.skipped.map(c=>cameraLabel(c,playerName)).join(', ')+'. '+t('You can continue without these photos.');
         }
         if(state.matchId!==session||state.revision!==revision)throw Error('STALE');

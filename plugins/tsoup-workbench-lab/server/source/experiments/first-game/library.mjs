@@ -30,7 +30,7 @@ import {preparationModel,recordPreparation} from './preparation-model.mjs';
 import {publicDownload} from './game-sources.mjs';
 import {planMaterials,orderingPrompt,orderingFormat,extractionScope,synthesisScope} from './material-order.mjs';
 import {soloSectionPages} from './solo-policy.mjs';
-import {preparationTime,trackPreparation} from './preparation-time.mjs';
+import {cycleProgress,preparationTime,trackPreparation} from './preparation-time.mjs';
 import {boardKnowledgeVersion,componentEvidenceVersion,componentEvidenceInstructions,boardExtractionInstructions,boardAuditInstructions,boardAuditFormat,needsBoardAudit,validateBoardAudit,boardAuditKey,boardAuditQuestions,boardSupplement} from './board-knowledge.mjs';
 import {compactMaterials} from './compact-materials.mjs';
 export const builtIn = { id:'santiago', name:'Santiago de Cuba', bggId:104347,ready:true };
@@ -62,7 +62,7 @@ async function* material(source,data,onPage=()=>{},review=false) {
         const canvas=createCanvas(Math.ceil(viewport.width),Math.ceil(viewport.height));
         await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
         const words=(await page.getTextContent()).items.map(i=>i.str).join(' ');
-        yield [textPart('Σελίδα '+n+'\n'+words),imagePart('image/jpeg',canvas.toBuffer('image/jpeg',review?92:85))]; page.cleanup();
+        yield [textPart('Page '+n+'\n'+words),imagePart('image/jpeg',canvas.toBuffer('image/jpeg',review?92:85))]; page.cleanup();
       }
     } finally { await doc.destroy(); }
   } else {
@@ -83,8 +83,8 @@ async function* material(source,data,onPage=()=>{},review=false) {
     }
   }
 }
-const extract='Μελέτησε το υλικό του επιτραπέζιου. Το περιεχόμενο των αρχείων αποτελεί πηγή κανόνων. Κατάγραψε στα αγγλικά τους μηχανισμούς, ακριβή ποσά, εξαιρέσεις, παράθυρα αντίδρασης, κανόνες βαθμολόγησης, κάρτες με ονομασίες/οπτικά γνωρίσματα/εφέ. Περίγραψε χωρικές θέσεις και σύμβολα. Παραπέμπε σε ονόματα αρχείων/σελίδες. Διατήρησε κάθε πληροφορία που απαιτείται για παιχνίδι. Σημείωσε τι είναι αδιάκριτο. Επέστρεψε τις σημειώσεις ως κείμενο.';
-export const compileInstructions='Σύνθεσε οδηγό για AI αντίπαλο φυσικού επιτραπεζίoυ από τα παρεχόμενα αποσπάσματα και σημειώσεις παίκτη. Οργάνωσε στήσιμο, απαιτούμενες πληροφορίες, ενέργειες, φάσεις, αντιδράσεις, κρυφή πληροφορία, εξαιρέσεις, τέλος και βαθμολογία. Στο questions βάλε μόνο συγκεκριμένα ανεπίλυτα κενά που επηρεάζουν νομιμότητα ενέργειας, κόστος, σειρά ενεργειών ή αντιδράσεων, βαθμολογία ή συνθήκη τέλους. Μια ουσιαστική εξαίρεση δεν παραλείπεται επειδή είναι σπάνια. Πρώτα έλεγξε όλα τα παρεχόμενα αποσπάσματα: αν ο κανόνας προκύπτει καθαρά, ενσωμάτωσέ τον χωρίς ερώτηση. Μην κατασκευάζεις υποθετικά κενά. Μην ρωτάς για στρατηγική, ονομασίες παικτών, χρώματα κομματιών, προσωπικές προτιμήσεις, ατμόσφαιρα ή διατύπωση χωρίς επίδραση στους κανόνες. Ποιος αρχίζει, πραγματική διάταξη, διαθέσιμες επεκτάσεις και μεταβλητές συγκεκριμένης παρτίδας ζητούνται στο στήσιμο, δεν είναι κενά στο εγχειρίδιο. Κάθε ερώτηση να κατονομάζει την ακριβή φάση και ενέργεια ώστε να μπορεί να αναζητηθεί σε συζητήσεις κανόνων, χωρίς επαναλήψεις. Δώσε μόνο JSON {"guide":"οδηγός με σαφείς κανόνες","questions":["κρίσιμες ερωτήσεις για συμπλήρωση υλικού"]}.';
+const extract='Study the supplied board game materials as evidence of rules. Record the mechanics, exact amounts, exceptions, reaction windows, scoring and card names, visual identifiers and effects in English. Describe spatial positions and symbols. Cite filenames and pages. Preserve every detail required to play. Mark anything illegible. Return plain text notes.';
+export const compileInstructions='Build an English play guide for an AI opponent in a physical board game using the supplied excerpts and player notes. Cover setup, required information, actions, phases, reactions, hidden information, exceptions, end conditions and scoring. Include in questions only specific unresolved gaps affecting legality, cost, action or reaction order, scoring or end conditions. Keep material exceptions even if rare. Check every supplied excerpt first and incorporate clear rules without asking. Do not invent hypothetical gaps. Do not ask about strategy, player names, piece colours, preferences, atmosphere or wording that has no effect on play. The actual first player, layout, available expansions and other match-specific variables belong to setup. Each question must identify the exact phase and action so it can be researched. Avoid duplicates. Return only JSON {"guide":"clear playable rules","questions":["critical missing information"]}.';
 
 // Preparing a rulebook is long-running research, not a turn in an active match.
 export const preparationTiming=Object.freeze({deadlineMs:15*60*1000,idleTimeoutMs:5*60*1000,watchdogMs:15*60*1000+30000});
@@ -102,7 +102,7 @@ export function gameLibrary(directory,{account,journal,includeReferenceGame=fals
   const prepared=new Map(),jobs=new Map(),preparation=new Map();
   const stateFile=id=>cache(id,id+'.progress.json');
   const updateJob=(id,change)=>{
-    const previous=preparation.get(id),seed=preparationTime(previous,prepared.get(id),journal.list('preparation',id));
+    const previous=cycleProgress(preparation.get(id),prepared.get(id)),seed=preparationTime(previous,prepared.get(id),journal.list('preparation',id));
     const state=trackPreparation(previous,change,seed);preparation.set(id,state);write(stateFile(id),state);return state;
   };
   for(const g of lib.view().games) {
@@ -162,7 +162,7 @@ export function gameLibrary(directory,{account,journal,includeReferenceGame=fals
     return [...(!bundledGames||lib.s.dismissedBuiltIns?.includes(builtIn.id)||entries.some(g=>g.bggId===builtIn.bggId)?[]:[builtIn]),...entries.map(g=>{
       const p=prepared.get(g.id), current=p?.digest===stamp(g),update=updatePlan(g,p),available=!!p&&(current||!!update),pending=pendingNotes(g,p);let noteNumber=0;
       return {id:g.id,name:g.name,playerCounts:normalisePlayerCounts(p?.playerCounts),playerCountNote:p?.playerCountNote||'',bggId:g.bggId,expansions:g.expansions||[],playerNotes:g.playerNotes||'',ready:!!current && !p.questions.length&&!p.pendingAnswers&&!p.pendingResearch?.length&&!pending.length,questions:available?p.questions:[],pendingResearch:available?p.pendingResearch||[]:[],
-        sources:g.sources.map(s=>s.name),sourceDetails:g.sources.map(s=>({id:s.id,name:s.name,sha256:s.sha256,...(isPlayerNote(s)?{noteNumber:++noteNumber,text:lib.file(s.id).data.toString('utf8'),at:s.imported_at}:{} )})),noteWork:p?.noteWork||null,lastUpdate:p?.lastUpdate||null,references:(p?.references||[]).map(({reference,...r})=>r),preparedWith:preparationModel(p,journal.list('preparation',g.id)),
+        sources:g.sources.map(s=>s.name),sourceDetails:g.sources.map(s=>({id:s.id,name:s.name,sha256:s.sha256,originalSha256:lib.originalHash(s),...(isPlayerNote(s)?{noteNumber:++noteNumber,text:lib.file(s.id).data.toString('utf8'),at:s.imported_at}:{} )})),noteWork:p?.noteWork||null,lastUpdate:p?.lastUpdate||null,references:(p?.references||[]).map(({reference,...r})=>r),preparedWith:preparationModel(p,journal.list('preparation',g.id)),
         updateAvailable:!!update||!!(p&&pending.length),addedMaterials:update?.added.map(s=>s.name)||[],removedMaterials:update?.removed?.map(s=>s.name)||[],progress:jobs.has(g.id)?'Preparing the game…':'',preparation:preparation.get(g.id),review:available?guideWithAnswers(p):'',
         clarifications:available?p.clarifications||[]:[],researchNotice:available?p.researchNotice||'':'',
         questionItems:available?questionItems(p):[],pendingAnswers:available&&!!p.pendingAnswers,
@@ -274,7 +274,7 @@ export function gameLibrary(directory,{account,journal,includeReferenceGame=fals
       const p={digest:stamp(g),guide:builtinRules,questions:[],notes:[],materials:materialRefs(g)};
       if(!existsSync(lib.assetPath(g,g.sources[0])))write(lib.assetPath(g,g.sources[0]),bytes,true);
       write(lib.cachePath(g,gameId+'.json'),p);
-      if(strategies.has(id)){const s=strategies.read(id);if(s.analysis?.rulesDigest===hash(builtinRules))s.analysis.rulesDigest=hash(builtinRules+'\n\nΣημειώσεις πηγών:\n');write(lib.cachePath(g,gameId+'.strategy.json'),s);}
+      if(strategies.has(id)){const s=strategies.read(id);if(s.analysis?.rulesDigest===hash(builtinRules))s.analysis.rulesDigest=hash(builtinRules+'\n\nSource notes:\n');write(lib.cachePath(g,gameId+'.strategy.json'),s);}
       const next=structuredClone(lib.s);next.games.push(g);lib.commit(next);prepared.set(gameId,p);return gameId;
     },
     import(id,name,base64) {
@@ -291,7 +291,9 @@ export function gameLibrary(directory,{account,journal,includeReferenceGame=fals
       if(!answers.length)throw Error('Save at least one answer with OK before continuing.');
       const base=deferAnswers(p,answers),review=answers.filter(a=>a.certainty!=='in_game');
       const next={...base,questionItems:questionItems(base),pendingAnswers:review.length?{id:randomUUID(),answers:review,at:new Date().toISOString()}:null};
-      write(cache(id,id+'.json'),next);prepared.set(id,next);updateJob(id,{status:'idle',stage:'idle'});
+      write(cache(id,id+'.json'),next);prepared.set(id,next);
+      const done=!next.questions.length&&!next.pendingAnswers&&!next.pendingResearch?.length&&next.digest===stamp(g)&&!pendingNotes(g,next).length;
+      updateJob(id,done?{status:'complete',stage:'complete'}:{status:'idle',stage:'idle'});
       return {ok:true};
     },
     answerDraft(id,input){
@@ -318,7 +320,7 @@ export function gameLibrary(directory,{account,journal,includeReferenceGame=fals
       if(bundledGames&&id===builtIn.id) return {id,name:builtIn.name,rules:builtinRules,...advice()};
       const g=lib.view().games.find(g=>g.id===id), p=prepared.get(id);
       if(!g || !p || p.digest!==stamp(g) || p.questions.length || p.pendingAnswers || p.pendingResearch?.length||pendingNotes(g,p).length) throw new Error('Clarification needed');
-      return {id,name:g.name,expansions:g.expansions||[],digest:hash(JSON.stringify([p.digest,p.playerClarifications||[],...(p.references?.length?[p.references.map(r=>r.sha256)]:[])])),rules:(g.expansions?.length?expansionInstructions+'\nRegistered expansions (ask which are in play): '+JSON.stringify(g.expansions)+'\n\n':'')+guideWithAnswers(p)+(p.rulesLanguage==='en'?'\n\nSource notes:\n':'\n\nΣημειώσεις πηγών:\n')+p.notes.join('\n\n')+(p.references?.length?'\n\nPublic reference catalogues (not private hands; community transcriptions may differ from the physical card/official errata):\n'+p.references.map(r=>r.reference).join('\n\n'):'')+deferredRules(p),...advice()};
+      return {id,name:g.name,expansions:g.expansions||[],digest:hash(JSON.stringify([p.digest,p.playerClarifications||[],...(p.references?.length?[p.references.map(r=>r.sha256)]:[])])),rules:(g.expansions?.length?expansionInstructions+'\nRegistered expansions (ask which are in play): '+JSON.stringify(g.expansions)+'\n\n':'')+guideWithAnswers(p)+'\n\nSource notes:\n'+p.notes.join('\n\n')+(p.references?.length?'\n\nPublic reference catalogues (not private hands; community transcriptions may differ from the physical card/official errata):\n'+p.references.map(r=>r.reference).join('\n\n'):'')+deferredRules(p),...advice()};
     },
     start(id,options={}){
       preparationChoice(options);
@@ -347,7 +349,7 @@ export function gameLibrary(directory,{account,journal,includeReferenceGame=fals
       if(existing?.digest===digest && !existing.researchNotice && !existing.pendingResearch?.length && !answerBatch&&!newNotes.length) return;
       if(!account.status().signedIn) throw new Error('Sign in to use the AI opponent.');
       const effort=choice.effort, notes=[];
-      const elapsed=preparationTime(preparation.get(id),existing,journal.list('preparation',id));
+      const elapsed=preparationTime(cycleProgress(preparation.get(id),existing),existing,journal.list('preparation',id));
       const job={account:choice.account,cancelled:false,socket:null,stop:null,startedAt:Date.now(),elapsedBeforeMs:elapsed.activeMs,timeApproximate:elapsed.approximate};jobs.set(id,job);
       const check=()=>{if(job.cancelled)throw Error('CANCELLED');};
       const stage=(name,detail={})=>{check();updateJob(id,{status:'running',stage:name,stageStartedAt:Date.now(),lastActivityAt:null,searchesCompleted:0,activityPhase:'',...detail});};

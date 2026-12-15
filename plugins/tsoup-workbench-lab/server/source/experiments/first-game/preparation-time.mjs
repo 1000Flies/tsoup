@@ -1,3 +1,11 @@
+// A completed guide ends a cycle. Questions, interruptions and retries stay in it.
+export function cycleProgress(progress,saved){
+ if(progress?.status==='complete'&&progress.stage==='complete'||
+    !progress&&saved?.guide&&!saved.questions?.length&&!saved.pendingAnswers&&!saved.pendingResearch?.length){
+  return {totalActiveMs:0,activeStartedAt:null,timeApproximate:false};
+ }
+ return progress;
+}
 export function preparationTime(progress,saved,usage=[],now=Date.now()){
  if(Number.isFinite(progress?.totalActiveMs))return {activeMs:progress.totalActiveMs+(progress.status==='running'&&progress.activeStartedAt?Math.max(0,now-progress.activeStartedAt):0),approximate:!!progress.timeApproximate};
  if(saved?.preparationTime)return saved.preparationTime;

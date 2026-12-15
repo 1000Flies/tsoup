@@ -97,7 +97,7 @@ function researchFailureText(g){
 const preparationLabels={ordering: "Identifying rulebooks and reading order",planning_notes:'Understanding your instructions',following_notes:'Researching your requested material',collecting_cards:'Collecting the complete card catalogue',note_failed:'Your instruction is not complete',reading:'Reading your materials',reusing:'Reusing saved analysis',analysing:'Analysing the rules',verifying_boards:'Verifying boards against the original images',compiling:'Building the game guide',updating:'Updating the saved rules',researching:'Checking and clarifying rules online',research_failed:'Online rule check needs retry',applying:'Applying your answers to the saved rules',saving:'Saving the game guide',complete:'Ready to play',questions:'Analysis complete — your answer is needed',cancelled:'Preparation stopped',timeout:'The AI took too long to respond',signin:'Sign in to continue preparation',failed:'Preparation could not finish',interrupted:'Preparation was interrupted'};
 function drawPreparation(g){
   const p=g.preparation?.status==='idle'?null:g.preparation || (g.review?{status:'complete',stage:g.questions?.length?'questions':'complete'}:null);
-  const seconds=Math.max(0,Math.floor((g.preparationTime?.activeMs||0)/1000));
+  const seconds=g.ready?0:Math.max(0,Math.floor((g.preparationTime?.activeMs||0)/1000));
   $('preparationTime').textContent=seconds||p?.status==='running'?t(g.preparationTime?.approximate?'Recorded AI time':'Total preparation time')+': '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')+' · '+t('Your answering time is not counted.'):'';
   // Keep totals in their progress panel when it is present, and beside it for
   // imported/idle guides whose saved timing has no progress panel to display.
@@ -231,7 +231,7 @@ function drawLibrary(s) {
   strategyUI.draw(g,{signedIn:s.signedIn,editingLibrary});
   gameExport.disabled=editingLibrary||!!g.progress||g.strategy?.progress?.status==='running';gameExport.textContent=t('Export this game');
   editStrategy.textContent=t('Strategy');
-  editRules.hidden=!g.ready;editRules.disabled=editingLibrary||g.strategy?.progress?.status==='running';editRules.textContent=t('Update rules / add expansion');
+  editRules.hidden=g.id!=='santiago'||!g.ready;editRules.disabled=editingLibrary||g.strategy?.progress?.status==='running';editRules.textContent=t('Update rules / add expansion');
   $('libStatus').textContent=t(g.progress) || t(g.ready?'Ready to play':g.pendingAnswers?'Apply saved answers':g.questions?.length?'Continue preparation':g.updateAvailable?'Rule update available':g.pendingResearch?.length?'Online rule check needs retry':g.sources?.length?'Ready for AI preparation':'Needs materials');
   $('answerMaterialHint').hidden=!g.questions?.length;
   drawNoteWork(g);
@@ -250,8 +250,11 @@ function drawLibrary(s) {
   preparationChoicesUI.update(s,g);
   $('librarySignin').hidden=s.signedIn;$('librarySignin').disabled=editingLibrary||!!g.progress;
   if(!s.signedIn)$('preparationHint').dataset.connection='disconnected';else delete $('preparationHint').dataset.connection;
-  $('preparationHint').textContent=t(g.progress?'Preparing the game…':!s.signedIn?(g.sources?.length?'Materials saved. Connect your AI account to prepare this game.':'Connect your AI account to continue.'):g.updateAvailable?'Only added material and affected rules are reviewed. Previous analysis is kept.':g.questions?.length?'Save each answer with OK, then apply the saved answers to the rules.':g.sources?.length||$('materials').files.length||$('notes').value.trim()?'Prepare the game with AI. The analysis is saved for future matches.':'Add a rulebook, images or notes to prepare this game.');
+  $('preparationHint').textContent=t(g.progress?'Preparing the game…':!s.signedIn?(g.sources?.length?'Materials saved. Connect your AI account to prepare this game.':'Connect your AI account to continue.'):g.updateAvailable?'Only added material and affected rules are reviewed. Previous analysis is kept.':g.questions?.length?'Save each answer with OK, then apply the saved answers to the rules.':g.sources?.length||materialDraft.files.length||$('notes').value.trim()?'Prepare the game with AI. The analysis is saved for future matches.':'Add a rulebook, images or notes to prepare this game.');
   $('prepare').textContent=t(g.questions?.length||g.pendingResearch?.length||g.pendingAnswers||(!g.ready&&g.review)||['failed','interrupted'].includes(g.preparation?.status)?'Continue preparation':g.updateAvailable||g.ready?'Update game rules':'Prepare game with AI');
+  if(!g.progress&&s.signedIn&&materialDraft.files.length){
+    $('preparationHint').textContent=t('Files are saved automatically when you select {action}.').replace('{action}',$('prepare').textContent);
+  }
   $('prepare').hidden=g.id==='santiago'||(g.ready&&!materialDraft.changed());
   $('prepare').disabled=editingLibrary||materialDraft.loading||!!g.progress||g.strategy?.progress?.status==='running'||!s.signedIn||(!g.sources?.length&&!materialDraft.files.length&&!$('notes').value.trim())||(g.ready&&!materialDraft.changed());
   $('create').disabled=editingLibrary;$('librarySelect').disabled=editingLibrary;

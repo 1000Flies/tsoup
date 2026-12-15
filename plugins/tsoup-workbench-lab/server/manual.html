@@ -4,8 +4,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A quick start and user guide for the <strong>tsoup!</strong> plugin, computer table and phone or tablet controller.">
+<meta name="description" content="Install the tsoup! plugin, prepare rules in your browser and play a physical board game using your phone or tablet.">
 <meta name="tsoup-guide-edition" content="plugin-1">
+<meta name="tsoup-guide-revision" content="2026121511">
 <title>tsoup! — Plugin user guide</title>
 <style>
 :root{color-scheme:light;--paper:#fffef9;--ink:#20352f;--muted:#52665e;--accent:#1b6254;--line:#d8dfd5;--wash:#edf2e9;--soft:#f6f6ef}
@@ -92,6 +93,28 @@ details[open]>summary>.disclosure-mark:after{content:"−";font-size:27px}
 .note p:last-child,.example p:last-child{margin-bottom:0}
 .example>strong{display:block;font-size:13px;letter-spacing:.5px;margin-bottom:8px}
 blockquote{background:#f4f1e8;border-left:3px solid #aa8a49;padding:17px 22px;margin:22px 0}
+/* The controller's four send actions, in reading order. */
+.send-key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 20px;padding:15px 16px 17px;border-radius:10px;background:#1c3028;color:#fffef9;break-inside:avoid}
+.send-key figcaption{grid-column:2/-1;display:flex;align-items:center;gap:7px;color:#ffd2af;font-size:14px;font-weight:600;line-height:1.3}
+.send-key figcaption:before,.send-key figcaption:after{content:"";flex:1;height:8px;align-self:end;border-top:1px solid #90ab9d}
+.send-key figcaption:before{border-left:1px solid #90ab9d;border-top-left-radius:5px}
+.send-key figcaption:after{border-right:1px solid #90ab9d;border-top-right-radius:5px}
+.send-key svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;height:25px;max-width:100%}
+.send-key figcaption svg{height:18px;width:18px}
+.send-key [data-capture]{text-align:center;min-width:0;font-size:16px;line-height:1.35;font-weight:600}
+.send-key .send-sample{display:flex;justify-content:center;align-items:center;height:46px;color:#26180d;background:#f69256;border-radius:5px;margin-bottom:8px;padding:0 4px}
+@media(max-width:540px){
+ .send-key{gap:7px 4px;padding:10px 7px 12px}
+ .send-key figcaption{gap:5px;font-size:13px}
+ .send-key [data-capture]{font-size:14px}
+ .send-key .send-sample{height:40px;margin-bottom:6px;padding:0 2px}
+ .send-key .send-sample svg{height:clamp(16px,5.3vw,24px)}
+ .send-key .send-label span{display:block}
+}
+@media print{
+ .send-key,.send-key figcaption,.send-key .send-sample{background:white;color:#111}
+ .send-key .send-sample{border:1px solid #999}
+}
 .table-wrap{overflow-x:auto;width:100%;margin:20px 0 25px}
 table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65}
 th,td{text-align:left;vertical-align:top;padding:12px 13px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
@@ -234,54 +257,64 @@ footer{font-size:8pt;padding:15pt 0 0}
 <h2 id="quick-title">Your first game, in four steps.</h2>
 
 <ol class="simple-steps">
-<li><span class="step-number" aria-hidden="true">1</span><h3>Open tsoup</h3><p><strong>ChatGPT:</strong> choose <span class="ui">Codex</span> and <span class="ui">This computer</span>. In a new chat, type <strong>@</strong>, select the <strong>tsoup!</strong> plugin and send it. No extra message is needed.</p><p><strong>Claude Desktop:</strong> start a new chat and ask <strong>“Open tsoup!”</strong></p><a href="#install">First time? Install the plugin</a></li>
-<li><span class="step-number" aria-hidden="true">2</span><h3>Choose your game</h3><p>In the window that opens, select <span class="ui">Play → Create match</span>. Choose a prepared game, enter your name and choose your AI opponents.</p><p>No games yet? Use <span class="ui">Library → Import package</span> to add a prepared game.</p><a href="#new-match">Set up a match</a></li>
-<li><span class="step-number" aria-hidden="true">3</span><h3>Connect your controller</h3><p>Put your phone or tablet on the same local network as your computer. Scan the QR code and allow local-network access if asked.</p><p>Finish the camera choices on the computer, then select <span class="ui">Open table</span>. Your controller waits until you do.</p><a href="#phone-controller">Connect a phone or tablet</a></li>
+<li><span class="step-number" aria-hidden="true">1</span><h3>Open tsoup!</h3><p>Open <strong>ChatGPT Desktop</strong> and choose <span class="ui">Codex → This computer</span>, or open <strong>Claude Desktop</strong>.</p><p>In either app, start a new chat and send <strong>Open tsoup!</strong></p><a href="#install">First time? Install the plugin</a></li>
+<li><span class="step-number" aria-hidden="true">2</span><h3>Choose your game</h3><p>In your browser, select <span class="ui">Play → Create match</span>. Choose a prepared game, enter your name and choose your AI opponents.</p><p>Empty library? <a href="#import">Import a .tsoup game</a> or <a href="#prepare">prepare a game from files</a>.</p><a href="#new-match">Set up a match</a></li>
+<li><span class="step-number" aria-hidden="true">3</span><h3>Connect your controller</h3><p>Put your phone or tablet on the same local network as your computer. Scan the QR code and allow local-network access if asked. Your language and voices were set on the previous Opponent screen.</p><p>Without a webcam, select <span class="ui">Open table using phone photos</span>. Photos are optional. With a webcam, check the fresh snapshot on the computer and select <span class="ui">Next · Open table</span>. Aim it at the table using your controller’s live view.</p><a href="#phone-controller">Connect a phone or tablet</a></li>
 <li><span class="step-number" aria-hidden="true">4</span><h3>Set the table. Play.</h3><p>Follow the game's setup instructions. Tell the AI about any choices or changes it needs to know. When everyone is ready, select <span class="ui">Start playing</span>.</p><p>Describe your move on the controller, check the text and send it. Carry out the AI's moves on the board.</p><a href="#turns">Your turn and the AI's turn</a></li>
 </ol>
-<p class="flow-note">Use your default browser for match setup and game imports; to <a href="#prepare">create or update rules</a>, return to the tsoup! plugin inside the desktop app.</p>
-<p class="flow-note">Already installed? You only need step 1 to open tsoup again. Installation and account sign-in are not part of every game.</p>
-<div class="pause-note"><p><strong>Keep the computer awake and the desktop app running.</strong> The game window may be in your browser, but the computer still runs the table. Before leaving, save any match you want to continue and use <span class="ui">Close table</span> at the bottom.</p></div>
+<p class="flow-note">The chat opens tsoup! and reports whether it loaded. Use the external browser for the library and table. Use your controller for moves.</p>
+<p class="flow-note">Already installed? Repeat step 1 to open tsoup! again. See <a href="#update-plugin">how to update your plugin</a> when a new version is available.</p>
+<div class="pause-note"><p><strong>Keep the computer awake, the desktop app running and the browser window open.</strong> Leave the launch chat in place while you play or prepare rules. Before leaving, save any match you want to continue and use <span class="ui">Close table</span>.</p></div>
 </section>
-<section class="setup" id="requirements" aria-labelledby="need-title"><h2 id="need-title">Have these ready</h2><div class="setup-grid"><div class="setup-block"><h3>On the computer</h3><p>The tsoup plugin for your Windows desktop app, your ChatGPT or Claude account, and a prepared game. Internet access is needed for the AI.</p></div><div class="setup-block"><h3>At the board</h3><p>Your physical game and a phone or tablet with a browser. Use the same local network as the computer. We strongly recommend a camera above the board: it helps the AI check positions and prevents many misunderstandings. If you cannot use one, you can still describe moves and send controller photos when needed.</p></div></div><p class="setup-note">The controls below use their English names. The interface also offers Spanish, German and French. The plugin is called <strong>tsoup!</strong> in both ChatGPT and Claude.</p></section>
+<section class="setup" id="requirements" aria-labelledby="need-title"><h2 id="need-title">Have these ready</h2><div class="setup-grid"><div class="setup-block"><h3>On the computer</h3><p>The tsoup plugin for your Windows desktop app, your ChatGPT or Claude account, and a prepared game. Internet access is needed for the AI.</p></div><div class="setup-block"><h3>At the board</h3><p>Your physical game and a phone or tablet with a browser. Use the same local network as the computer. In many games, you can play the whole match by describing each move. An overhead camera is strongly recommended for checking complex positions.</p></div></div><p class="setup-note">The controls below use their English names. The interface also offers Spanish, German and French. The plugin is called <strong>tsoup!</strong> in both ChatGPT and Claude.</p></section>
 <details class="advanced" id="reference">
 <summary><div><h2>More detail, when you need it.</h2><p>Installation, rules, playing, sound and help with connections.</p></div><span class="disclosure-mark" aria-hidden="true">+</span></summary>
 <div class="reference-content">
 <div class="reference-tools"><div class="detail-search"><label for="guideSearch">Find help</label><div class="search-row"><input id="guideSearch" type="search" placeholder="Try camera, voice or saved match" autocomplete="off"><button id="clearSearch" type="button" hidden>Clear</button></div><span id="searchStatus" class="search-status" role="status" aria-live="polite"></span></div><button class="print-all" data-print="all" type="button">Print full guide</button></div>
 <section class="topic-group" aria-label="Getting ready"><h3 class="group-label">Getting ready</h3>
 <details class="topic" id="install"><summary><span class="topic-title">Install once. Open whenever you want.</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
-<p>Choose the package for the desktop app you use. There is nothing to install on your phone or tablet: the QR code opens its controller in the browser.</p>
+<p>Choose the instructions for the file you received. Use the ChatGPT <strong>.zip</strong> or the Claude <strong>.mcpb</strong> on your Windows computer. A <strong>.tsoup</strong> file contains a game for your <a href="#import">Library</a>. Your phone or tablet opens the controller from a QR code.</p>
 <h4 id="install-chatgpt">ChatGPT</h4>
-<ol><li>Download the ChatGPT plugin folder supplied by tsoup. If it is compressed, extract it first and keep the extracted folder.</li><li>Open <span class="ui">Settings → Plugins → Add → Add a marketplace</span>. In <span class="ui">Source</span>, enter the location of that folder, then add it. Use the marketplace folder supplied with the download, not a folder inside it.</li><li>Open the added marketplace, select the <strong>tsoup!</strong> plugin and install or enable it.</li><li>Choose <span class="ui">Codex</span>, with <span class="ui">This computer</span> selected. Start a new chat, type <strong>@</strong>, choose the <strong>tsoup!</strong> entry and send the selection. The table window opens.</li></ol>
-<p class="note"><strong>Use Codex + This computer.</strong> This local plugin needs that combination in ChatGPT. An ordinary chat or a cloud computer is not the starting point for this setup.</p>
-<p>You do not need to type “open” or a tool name when sending the selected <strong>@</strong> entry. If it is missing, check that the plugin is enabled in Settings, then start a new local Codex chat.</p>
-<p class="path">About plugin selection: <a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI's plugin help</a>.</p>
+<h5>Install from a ZIP file</h5>
+<ol><li>Keep the tsoup! ZIP intact. Sign in to <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">Plugins on ChatGPT web</a> with the account and workspace you use on this computer.</li><li>Select <span class="ui">Add ZIP file</span>. Some layouts show <span class="ui">Add → Upload plugin archive</span>. Select the ZIP, review the details and confirm <span class="ui">Add plugin</span> if prompted. Availability depends on your workspace permissions.</li><li>Open ChatGPT Desktop with the same account and workspace. Install or enable <strong>tsoup!</strong> if prompted. Select <span class="ui">Codex → This computer</span>, start a new chat and send <strong>Open tsoup!</strong></li></ol>
+<p class="note">The ZIP adds a copy to your account. The desktop app starts the local service. You can skip the marketplace setup if you used the ZIP.</p>
+<h5>Install from a local marketplace folder</h5>
+<p>Use this route only if you received the complete marketplace folder. Keep it in a permanent location. Open <span class="ui">Settings → Plugins → Add → Add a marketplace</span>. Select the top-level marketplace folder as the source, then install or enable <strong>tsoup!</strong> from that marketplace. Open it from a new local Codex chat as above.</p>
+<p>Both methods include the local connection. You can skip <span class="ui">Add MCP server</span>.</p>
+<p>If tsoup! doesn’t open, check that the plugin is enabled in Settings and try again in a new local Codex chat.</p>
+<p class="path">Check <a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI’s plugin and ZIP instructions</a> for upload permissions and menu variations.</p>
 <h4 id="install-claude">Claude Desktop</h4>
-<ol><li>Download the tsoup <strong>.mcpb</strong> file for Claude.</li><li>In Claude Desktop, open <span class="ui">Settings → Desktop app</span>, then <span class="ui">Manage</span> beside Extensions. In some layouts, go directly to <span class="ui">Settings → Extensions</span>.</li><li>Choose <span class="ui">Advanced settings → Install Extension</span>, select the downloaded file and confirm installation.</li><li>Start a new chat and send <strong>“Open tsoup!”</strong> If needed, use <span class="ui">+ → Connectors</span> to check that the installed <strong>tsoup!</strong> extension is available.</li></ol>
-<p>The connector menu makes the tools available; opening the table is a separate request. You do not need to remember a technical tool name.</p>
-<p class="path">Menu names and installation: <a href="https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop" target="_blank" rel="noopener noreferrer">Claude's desktop extension help</a>.</p>
+<ol><li>Download the tsoup <strong>.mcpb</strong> file for Claude.</li><li>In Claude Desktop, open <span class="ui">Settings → Desktop app</span>, then <span class="ui">Manage</span> beside Extensions. In some layouts, go directly to <span class="ui">Settings → Extensions</span>.</li><li>Choose <span class="ui">Advanced settings → Install Extension</span>, select the downloaded file and confirm installation.</li><li>Start a new chat and send <strong>Open tsoup!</strong> to open the app in your browser. If needed, use <span class="ui">+ → Connectors</span> to check that the installed <strong>tsoup!</strong> extension is available.</li></ol>
+
+<p class="path">See <a href="https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop" target="_blank" rel="noopener noreferrer">Claude’s desktop extension instructions</a> for other settings layouts.</p>
 <h4 id="ai">The first AI connection</h4>
 <p><strong>ChatGPT:</strong> tsoup uses the local OpenAI client supplied with the desktop app. Keep the app signed in. If the connection needs attention, use the reconnect control shown in tsoup.</p>
 <p><strong>Claude:</strong> independent opponents also need the official <strong>Claude Code</strong> client on the computer and access through your Claude plan. The desktop extension alone does not include that client. If tsoup says it is missing, follow <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">Anthropic's installation instructions</a> once. Then reopen tsoup. When <span class="ui">Sign in to Claude</span> appears, select it and complete the sign-in page that opens. You normally only repeat sign-in if it expires.</p>
 <p>Use your provider's account and available allowance. This plugin does not switch to separately billed API access if the account connection is unavailable.</p>
-<h4>Updating the plugin</h4><p>Save your match and close the table first. For ChatGPT, keep the same marketplace source folder: replace its contents with the supplied update and refresh/update the existing marketplace. Do not add the same marketplace again from a different folder. For Claude, install the new <strong>.mcpb</strong> file as an update. Reopen tsoup in a new chat and scan the current QR. Do not delete your library to update the plugin.</p>
+<h4 id="update-plugin">Updating the plugin</h4>
+<p>Let rule preparation finish. Save any match you want to keep, close the table and close old tsoup! tabs. Use the same method you used for installation.</p>
+<ul><li><strong>ChatGPT ZIP.</strong> Open your existing tsoup! entry in Plugins on the web. Choose <span class="ui">Upload new version</span> and select the new ZIP. In some layouts, open <span class="ui">More actions → Edit → More actions</span> to find it. If the option is missing, check the workspace, your editing permissions and how the plugin was installed. An imported ZIP copy does not receive automatic updates from its creator.</li>
+<li><strong>Local marketplace.</strong> Replace the contents of the original source folder with the new marketplace contents. Refresh that marketplace and update the existing plugin.</li>
+<li><strong>Claude Desktop.</strong> Use <span class="ui">Install Extension</span> again with the newer <strong>.mcpb</strong> file.</li></ul>
+<p>Restart the desktop app, send <strong>Open tsoup!</strong> in a new chat and check the version at the bottom of the newly opened browser page. Scan the current QR code to refresh your controller. Keep your library and saved games in place.</p>
 </div></details>
 <details class="topic" id="basics"><summary><span class="topic-title">The computer, the chat and the controller</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
-<p>The computer window is for your library, match setup, cameras and saved games. The phone or tablet is your controller during play. Opening the table in your default browser does not move the game off your computer.</p>
-<div class="table-wrap"><table><thead><tr><th>What you are doing</th><th>Where to do it</th></tr></thead><tbody><tr><td>Choose a game or open a table</td><td>The computer window, in the browser or the plugin panel.</td></tr><tr><td>Prepare or update game rules</td><td>The plugin panel in the desktop chat. Keep that chat selected while preparation runs so it can use the chat's research tools.</td></tr><tr><td>Play or talk to an opponent</td><td>The phone or tablet controller. Each AI has an independent session; you do not open or switch chats for each opponent.</td></tr></tbody></table></div>
-<p>You may minimise the desktop app during play; keep it running and keep the computer awake. When the table is closed, use <span class="ui">Reopen tsoup</span> in the browser or open the plugin again from a new chat. Load a saved match if you want to continue one.</p>
+<p>The desktop app runs the local service. The launch chat reports whether the browser page loaded. Open the library, configure the table and manage saved games in that browser window. During play, the controller sends your moves and shows the replies.</p>
+<div class="table-wrap"><table><thead><tr><th>What you are doing</th><th>Where to do it</th></tr></thead><tbody><tr><td>Choose a game or open a table</td><td>Your computer’s default browser.</td></tr><tr><td>Prepare or update game rules</td><td>The browser. Keep the desktop app running and the browser window open.</td></tr><tr><td>Play or talk to an opponent</td><td>The phone or tablet controller. Each AI has an independent session; you do not open or switch chats for each opponent.</td></tr></tbody></table></div>
+<p>You can switch conversations or minimise the desktop app. Keep the launch chat available until you finish. Closing the local connection can interrupt the table. If you lose the connection, send <strong>Open tsoup!</strong> in a new local chat. Check <span class="ui">Library</span> for saved preparation or <span class="ui">Play</span> for a saved match.</p>
 </div></details>
 <details class="topic" id="new-match"><summary><span class="topic-title">Create a match</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
-<ol><li>Choose <span class="ui">Play → Create match</span> and select a prepared game from your library.</li><li>Enter your name. Choose the AI opponents, their names or characters, colours, models and thinking levels.</li><li>Connect your phone or tablet using the QR code.</li><li>Choose any computer cameras you want to use, then press <span class="ui">Enable cameras</span>. Check the preview and what each camera is assigned to. If you are using only controller photos, select <span class="ui">Open table using phone photos</span> instead.</li><li>With computer cameras ready, press <span class="ui">Open table</span>. The controller changes from its waiting screen to the table.</li></ol>
+<ol><li>Choose <span class="ui">Play → Create match</span> and select a prepared game from your library.</li><li>Enter your name. Choose the AI opponents, their names or characters, colours, models and thinking levels.</li><li>Connect your phone or tablet using the QR code.</li><li><strong>Without a webcam,</strong> select <span class="ui">Open table using phone photos</span>. You can play without sending any photos if you describe the position and each change.</li><li><strong>With webcams,</strong> check the fresh snapshots and assign each camera to the right area. Select <span class="ui">Next · Open table</span>. This uses the checks already completed on entry. At the table, use the live view on your controller to adjust each camera’s angle.</li></ol>
 <h4 id="table-setup">Before the first turn</h4><p>The AI uses the saved rules to help prepare the game. Tell it your faction, scenario, expansions in use, agreed options and any setup information it cannot know. A photo is useful when something needs checking; you do not have to photograph a standard setup already fully described in the rules.</p>
 <p>If you have a setup message or photos to send, use <span class="ui">Send setup before starting</span>. Check the reply and resolve any questions, then select <span class="ui">Start playing</span>.</p>
+<p>If you already made an opening move, describe exactly what you did and send it during setup. Check that the AI understood who plays next. Correct any mistake before pressing <span class="ui">Start playing</span>. The next AI opponent starts thinking automatically. If you are next, wait for <span class="ui">Your turn</span> and enter your move. Report a completed move only once.</p>
 <p>When the game defines a fixed starting order, follow that order. Where the players can decide, agree it before starting and use the order selection when shown.</p>
 </div></details>
 <details class="topic" id="phone-controller"><summary><span class="topic-title">Connect your phone or tablet</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
-<ol><li>Connect the computer and controller to the same local network. The computer may use a cable to the same router.</li><li>Open the current QR code on the computer and scan it with the phone or tablet.</li><li>If the browser asks for <strong>local-network access</strong>, allow it so the controller can reach this computer.</li><li>Wait for the connected message. Complete setup on the computer and press <span class="ui">Open table</span>.</li></ol>
+<ol><li>Connect the computer and controller to the same local network. The computer may use a cable to the same router.</li><li>Open the current QR code on the computer and scan it with the phone or tablet.</li><li>If the browser asks for <strong>local-network access</strong>, allow it so the controller can reach this computer.</li><li>Wait for the connected message. Finish setup on the computer. Choose <span class="ui">Next · Open table</span> for a new game or <span class="ui">Next · Continue match</span> to resume. If you have no webcam, choose the phone photos option.</li></ol>
 <p>If <span class="ui">Allow controller connection</span> appears on the computer, select it and approve the Windows prompt. This grants access for the controller on a private local network; it does not require turning off the firewall.</p>
 <p>The controller page does not require a separate ChatGPT login. Signing in to the same Google account on both devices does not pair them; the QR code does.</p>
-<p>The secure web page supplies the controller interface. Your controller exchanges game messages and photos with the computer over the local network. AI requests still use your AI provider over the internet.</p>
+<p>The QR code loads the controller interface from a secure website. It exchanges moves and photos with the computer over the local network. AI requests still use your provider over the internet. The controller page and desktop plugin can be updated separately. If a control is missing after an update, finish sending drafts and scan the current QR code again.</p>
 <p>Keep the controller visible while playing. If its screen sleeps, wake it, return to the page and let it reconnect. Use the computer's current QR if you need to connect again.</p>
 <p><a href="#connection-help">If it stays on Connecting or shows a network timeout</a></p>
 </div></details>
@@ -289,17 +322,47 @@ footer{font-size:8pt;padding:15pt 0 0}
 <section class="topic-group" aria-label="Games and rules"><h3 class="group-label">Games &amp; rules</h3>
 <details class="topic" id="import"><summary><span class="topic-title">Add, import and share games</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
 <p>For a ready-made game, choose <span class="ui">Library → Import package</span>, select its <strong>.tsoup</strong> file, choose the games to include and press <span class="ui">Import / update games</span>. Wait for confirmation before starting a match.</p>
-<p>You can import from the external browser window or the plugin panel. Importing an existing package does not require the chat's research tools. Creating or updating rules with AI does: use the plugin panel inside the desktop chat.</p>
-<p>Importing a game already in the library replaces its prepared rules and materials. An active match keeps its own copy.</p>
-<h4 id="export">Share a prepared game</h4><p>Select <span class="ui">Export games</span>, choose the games and save the package. This transfers prepared games, not the progress of a played match.</p>
-<p>ChatGPT and Claude share one tsoup! game library on the same Windows computer and Windows user account. Import or prepare a game once; it is available in both. Matches and AI sign-ins remain separate. Use export and import to transfer games to another computer.</p>
-<p>To make a new library entry, use <span class="ui">Add New Board Game</span> and follow <a href="#prepare">Prepare the rules</a>.</p>
+<p>For a rulebook PDF, pictures or notes, choose <a href="#prepare">Add New Board Game</a> instead. The package importer accepts prepared game packages.</p>
+<p>Importing the same game replaces its library entry, including any local preparation materials. An active match keeps its own rules. Keep your original files separately.</p>
+<h4 id="export">Share a prepared game</h4><p>When the game is ready, use <span class="ui">Export this game</span> or select several ready games with <span class="ui">Export games</span>. The .tsoup package contains prepared text only. It includes the rules, rulings, board connections, component data, vocabulary, player notes and any current prepared strategy. Check this text before sharing. The recipient can play without your files.</p>
+<p>PDFs, board images, original documents, instructions, answer attachments and strategy files stay out of the package. Earlier packages may still contain files. Export again with version 0.85.19 or later and use a compatible version to import. To keep a position in a match, use <a href="#save">Save match</a>.</p>
+<p>ChatGPT and Claude share one tsoup! library under the same Windows user account. Prepare or import a game once. If the other desktop app is updating the library, let it finish before you make changes. Both plugins also share your most recent match and saved matches. Each app keeps its own AI sign-in. Use export and import to transfer games to another computer.</p>
+
 </div></details>
 <details class="topic" id="prepare"><summary><span class="topic-title">Prepare or update the rules</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
-<p>Do this in the plugin panel inside the desktop chat. Keep that chat selected until preparation finishes. The research uses the model and thinking level selected in that chat, with its available web and document tools.</p>
-<ol><li>In <span class="ui">Library</span>, add or open the game. Check its title, edition and expansions.</li><li id="materials">Add the rulebook and any relevant reference material. Use readable files and identify which edition they belong to. Include agreed house rules or clarifications where appropriate.</li><li>Select <span class="ui">Prepare</span>. Answer any questions about the game and let preparation finish. Research may consult the web to complete or verify the rules.</li><li>Review the result and resolve missing information. Use the game for a match when it is marked ready.</li></ol>
-<p>If preparation asks a question, use <span class="ui">Answer now</span>, provide your answer and any supporting file, choose your certainty and confirm. <span class="ui">Ask in game</span> leaves that point open until play needs it. Return to the entry and continue preparation when ready.</p>
-<h4 id="clarifications">Correct a rule or add a clarification</h4><p>Open the library entry and supply the correction or additional material. Use the preparation or update controls there to incorporate it. A question asked during a match does not automatically rewrite the library rules.</p>
+<p><strong>No one needs to program an opponent for your game.</strong> You supply the rules. On each turn, the AI uses the prepared rules and the current position to work out its options, choose a move and adapt its strategy as you play. Strategy notes are optional.</p>
+<p><strong>Planning to play today?</strong> If a ready <strong>.tsoup</strong> package covers your edition and expansions, import it to save your AI allowance for the match. Otherwise, prepare the rules ahead of time.</p>
+<p>Use <span class="ui">Library → Add New Board Game</span> in the browser. Rule preparation runs in its own AI session. You can switch conversations while it runs. Keep the desktop app running and the browser window open.</p>
+<ol><li>Enter the title and check the edition. A BoardGameGeek link or ID helps identify the game. Supply the actual rules as well. Use <span class="ui">Add expansion</span> for each expansion you want to include.</li>
+<li id="materials">Open <span class="ui">Materials &amp; notes</span>. Use <span class="ui">Choose files</span> or <span class="ui">Choose folder and subfolders</span>. Check the list and any skipped files. Identical files are skipped even when selected from different folders.</li>
+<li>Put house rules and clarifications under <span class="ui">Rules or instructions for the AI</span>. Use <span class="ui">Notes for the player</span> for reminders shown when choosing the game. Keep optional advice in <a href="#strategy">Strategy</a>.</li>
+<li>Check the <a href="#model-choices">preparation model and thinking level</a>, then select <span class="ui">Prepare game with AI</span>. This saves your files and instructions together and starts analysis. The AI may check online sources during preparation.</li>
+<li>Review any questions and the finished guide. When the game is ready, select it under <span class="ui">Play → Create match</span>.</li></ol>
+<p class="note"><strong>Before you press Prepare or Update</strong>, selected files are drafts in this browser tab. Closing or reloading it clears unsaved selections. Use × to remove a selection or <span class="ui">Discard changes</span> to clear pending edits. Completed materials disappear from the list. To correct a rule later, add an instruction or new evidence and update the game.</p>
+<h4 id="file-limits">Choosing useful files</h4>
+<p>Use readable PDFs, JPG or PNG images, UTF-8 text, HTML or supported Office documents up to 40 MB each. JSON files can be up to 4 MB each. Each batch allows up to 140 MB and 1,000 items. An AI instruction counts as one item. Split larger sets across updates.</p>
+<p>The browser reads PDF text and renders page images. For a closer check it can render a page at higher resolution or examine overlapping sections of a large image. If a detail is blurry, add a clear close-up. Office documents supply text and saved cell values. Use PDF for diagrams.</p>
+<p>Preparation builds a vocabulary for distinctive names and game terms where useful. Preparation and updates write rule explanations in English regardless of the source language. Printed titles, game terms, symbols and card IDs stay recognizable. Ask by title or describe a visible feature. A card number helps when readable, but is optional. If two versions have different effects, one clue such as a symbol, cost or deck can tell them apart. Prepared cards use short effects or defined symbols and keep the conditions needed for play. A saved table ruling applies only to the situation it covers. During play, the AI uses these terms and the game context to interpret dictation. Check names, quantities and destinations before sending.</p>
+<h4 id="prepare-questions">Answering rule questions</h4>
+<p>Choose <span class="ui">Answer now</span>, add your answer and supporting files, set your confidence and press <span class="ui">OK</span>. Choose <span class="ui">Ask in game</span> to defer a question until it matters. Use <span class="ui">Continue preparation</span> to apply saved answers.</p>
+<h5 id="answer-connection">If saving is interrupted</h5>
+<p>Keep this tab open. When the connection returns, tsoup! checks the saved answer before retrying a text save. Check the attachments separately. If the warning persists, reopen tsoup! from the desktop app in the same browser profile. Open the game in <span class="ui">Library</span> and look for <span class="ui">Draft saved</span>. Review the text and press <span class="ui">OK</span> to confirm it. If the draft is missing, copy the text from the original tab before closing it. Recovery depends on browser storage and the local address remaining available.</p>
+<h5 id="proposal-strength">Use all suggestions</h5>
+<p>Choose <span class="ui">Use all suggestions</span> to save a choice for every blank question at once. The app preserves your answers, draft text, selected confidence levels and attached files. Check the choices and use <span class="ui">Edit answer</span> to change any of them before <span class="ui">Continue preparation</span>.</p>
+<div class="table-wrap"><table><thead><tr><th>Proposal strength</th><th>How to read it</th><th>Choice saved for you</th></tr></thead><tbody>
+<tr><td>3/3 · Strong</td><td>The final review found strong support across multiple sites for this game and edition.</td><td>I am sure</td></tr>
+<tr><td>2/3 · Moderate</td><td>Some evidence supports this interpretation. It remains provisional.</td><td>I am not sure</td></tr>
+<tr><td>1/3 · Weak</td><td>There is little evidence or the final answer could not be verified.</td><td>Ask in game</td></tr>
+<tr><td>No suggestion</td><td>The app has no usable ruling to propose.</td><td>Ask in game</td></tr>
+</tbody></table></div>
+<p>The score describes the evidence for a suggestion. It does not give a probability or establish an official rule. <span class="ui">Ask in game</span> leaves a question open until a move depends on it. To use a weak proposal now, choose <span class="ui">Use suggested ruling</span>, review its wording and confidence, then press <span class="ui">OK</span>.</p>
+<h4 id="resume-preparation">If you see “Preparation could not finish”</h4>
+<p>Read the highlighted message in the game entry. It tells you what was saved.</p>
+<ul><li><strong>Your materials are saved.</strong> Check the saved file list. Add only missing files.</li>
+<li><strong>Your completed analysis is saved.</strong> The app can reuse completed work for unchanged materials.</li>
+<li><strong>Your game guide is saved.</strong> The existing guide is still available. The latest changes may need another attempt.</li></ul>
+<p>Follow any sign-in or connection instructions, then choose <span class="ui">Continue preparation</span> on the same entry. The interrupted step may run again. If no saved work is shown, check the materials first.</p>
+<h4 id="clarifications">Correct a rule or add an expansion</h4><p>Open the ready game and expand <span class="ui">Materials &amp; notes</span>. Each new update starts a fresh timer. Continuing an unfinished update keeps its elapsed time. Add the correction, expansion or files and choose <span class="ui">Update game rules</span>. Asking a rules question during a match leaves your library entry unchanged.</p>
 <h4 id="updates">Which matches receive the update?</h4><p>New matches use the updated prepared rules. Existing matches keep their own rules snapshot, so a library update does not silently change a game already in progress.</p>
 <p class="note"><strong>During play, the AI uses the saved rules, conversation and supplied game information. It does not browse the web.</strong> Prepare the right edition and expansions before starting.</p>
 </div></details>
@@ -308,62 +371,107 @@ footer{font-size:8pt;padding:15pt 0 0}
 <details class="topic" id="turns"><summary><span class="topic-title">Your turn and the AI's turn</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
 <p>In portrait view, each player has a coloured tab. Select your tab to enter a move; select an opponent's tab to read their response. An incoming reply takes you to the speaking opponent. The <span class="ui">Your turn</span> strip and flashing tab show when it is your turn.</p>
 <p>On a wide tablet in landscape, the opponent appears on the left and your controls on the right. Turn the tablet upright to return to tabs.</p>
-<h4>Your move</h4><p>Type or use <span class="ui">Dictate</span> on the controller. Check the recognised text, add any relevant photos, then choose the action that matches what you are doing.</p>
-<div class="table-wrap" id="action-reference"><table><thead><tr><th>Control</th><th>Use it to…</th></tr></thead><tbody><tr><td>Send moves</td><td>Report part of your turn without ending it.</td></tr><tr><td>Send moves &amp; end turn</td><td>Send your completed turn and let the game proceed.</td></tr><tr><td>React</td><td>Make a legal reaction when the game offers one.</td></tr><tr><td>No reaction — continue</td><td>Decline that reaction opportunity.</td></tr><tr><td>Reply to AI</td><td>Answer a question or provide a result, such as a card or die roll.</td></tr><tr><td>Done — continue</td><td>Confirm that you carried out the requested physical step.</td></tr><tr><td>Chat</td><td>Discuss the game without ending your turn.</td></tr></tbody></table></div>
-<p>Only controls relevant to the current situation appear. When an answer offers <span class="ui">Yes</span> and <span class="ui">No</span> buttons, tap one to send that answer directly.</p>
-<h4 id="steps">The AI's move</h4><p>Read or listen to the instruction and move the physical pieces yourself. For a multi-step move, carry out each part and use <span class="ui">Next step</span> to continue. <span class="ui">Previous</span> revisits a step; <span class="ui">Whole move</span> shows the complete instruction.</p>
-<p>Use <span class="ui">Recent AI moves</span> and your previous-move information to check what happened and how the AI understood your move.</p>
+<h4>Your move</h4><p>Type or use <span class="ui">Dictate</span> on the controller. Check the text, then choose the row for your action. Tap one icon in that row to send. <a href="#capture-buttons">See the four send icons</a>.</p>
+<div class="table-wrap" id="action-reference"><table><thead><tr><th>Control</th><th>Use it to…</th></tr></thead><tbody><tr><td>Send &amp; keep playing</td><td>Report part of your turn without ending it.</td></tr><tr><td>Send &amp; end turn</td><td>Send your completed turn and let the game proceed.</td></tr><tr><td>Next · opponent</td><td>The pulsing <span class="ui">Next</span> label names the opponent who plays next. After carrying out the current move, tap one of the orange icons below the name to pass play to that opponent.</td></tr><tr><td>React</td><td>Respond to the current opponent before passing play, including when they are waiting for information. The game rules determine which reactions are legal.</td></tr><tr><td>No reaction — continue</td><td>Decline that reaction opportunity.</td></tr><tr><td>Reply to <em>name</em></td><td>Answer a question or provide a result, such as a card or die roll.</td></tr><tr><td>Done — continue</td><td>Confirm that you carried out the requested physical step.</td></tr><tr><td>Chat</td><td>Discuss the game without ending your turn.</td></tr></tbody></table></div>
+<h4 id="reply-choices">Answer a question during play</h4>
+<p>Tap <span class="ui">Yes</span>, <span class="ui">No</span> or one of the named choices under the question, even during your turn. If nothing fits, choose <span class="ui">None of these</span> and explain what you meant. A button sends only that answer. Your draft text and queued photos stay on the controller. Check them before sending your next move.</p>
+<h4 id="steps">The AI's move</h4><p>Read or listen to the instruction and move the physical pieces yourself. For a multi-step move, carry out each part and use <span class="ui">Next step</span> to continue. <span class="ui">Previous</span> revisits a step. <span class="ui">Whole move</span> shows the complete instruction.</p>
+<p>With a downloaded voice and automatic speech on, your controller starts the current step as soon as the first clip is ready. It prepares audio for the next two steps in the background. Long steps may still need time. The controller clears temporary audio when you leave the move. Match history keeps the text.</p>
+<h4 id="physical-results">When to report a draw or roll</h4>
+<p>Carry out routine handling as part of the move. For instance, if the AI takes a visible card and plays it immediately, follow both instructions without sending a separate confirmation.</p>
+<p>If <span class="ui">Your turn</span> appears after a final draw or roll, resolve the physical effect and play. You can include the result with your next message. Keep private cards addressed to their owner. If the result could change the next decision or trigger a reaction, the AI may pause. Report the actual result or answer the reaction before continuing.</p>
+<h4 id="match-details">Check what happened</h4>
+<p>Open <span class="ui">Match details</span> below the reply for public notes. Player entries use the player’s name and assigned colour. Shared notes appear separately. Check <span class="ui">Recent AI moves</span> or open <span class="ui">Your previous move → What you sent</span> to compare your message with the AI’s interpretation.</p>
 <h4 id="errors-in-play">If something was misunderstood</h4><p>Use <span class="ui">Correction</span> under the additional actions and describe exactly what should be different. Check the reply before continuing. Correcting a message does not physically put pieces back on your board.</p>
-<p class="note">After sending a move, wait for the response. A delivered message and a finished AI answer are different stages; sending the same move again while the AI is thinking can confuse the game.</p>
+<p><strong>If the AI reply stops,</strong> look for <span class="ui">Retry</span> next to <span class="ui">Cancel and correct</span>. With alerts on, the active controller plays three descending tones. Retry uses the same message and photos. If the photo source was wrong, cancel and check your photos before sending again.</p>
+<p class="note">Wait for the reply after sending a move. If the message shows as delivered, give the AI time to answer. Use <span class="ui">Cancel and correct</span> if available to stop a pending request and edit the message.</p>
 </div></details>
 <details class="topic" id="photos"><summary><span class="topic-title">Photos and private cards</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
+<h4 id="capture-buttons">Choose what to send</h4>
+<p>Every icon sends your message. The page sends text only. The grid sends one board photo to all opponents. The cards take a photo of each assigned hand and send it only to its owner. The last icon does both.</p>
+<figure class="send-key" aria-label="The four send icons in controller order">
+<figcaption><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h5l2-3h6l2 3h5v14H2zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Fresh photos</figcaption>
+<div data-capture="none"><span class="send-sample"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2.5h11l4 4V21.5H5zM15 3v5h5M8.5 11h8M8.5 14.5h8M8.5 18h5"/></svg></span><span class="send-label">Text <span>only</span></span></div>
+<div data-capture="table"><span class="send-sample"><svg aria-hidden="true" viewBox="0 0 54 24"><path d="M5 2.5h11l4 4V21.5H5zM15 3v5h5M8.5 11h8M8.5 14.5h8M8.5 18h5M23 12h6M26 9v6"/><path transform="translate(30 0)" d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/><path transform="translate(30 0)" d="M3 3h6v6H3zM15 3h6v6h-6zM9 9h6v6H9zM3 15h6v6H3zM15 15h6v6h-6z" fill="currentColor" stroke="none" opacity=".42"/></svg></span><span class="send-label">Text <span>+ board</span></span></div>
+<div data-capture="hand"><span class="send-sample"><svg aria-hidden="true" viewBox="0 0 54 24"><path d="M5 2.5h11l4 4V21.5H5zM15 3v5h5M8.5 11h8M8.5 14.5h8M8.5 18h5M23 12h6M26 9v6"/><path transform="translate(30 0)" d="M3 7h12v15H3zM6 4l12-2 3 15-3 .5M9 10.5l2.5 4-2.5 4-2.5-4z"/></svg></span><span class="send-label">Text <span>+ hands</span></span></div>
+<div data-capture="all"><span class="send-sample"><svg aria-hidden="true" viewBox="0 0 78 24"><path d="M5 2.5h11l4 4V21.5H5zM15 3v5h5M8.5 11h8M8.5 14.5h8M8.5 18h5M23 12h6M26 9v6"/><path transform="translate(30 0)" d="M2 3h18v18H2zM8 3v18M14 3v18M2 9h18M2 15h18M23.5 12h5M26 9.5v5M33 8h9v13h-9zM35 5l8-2 3 12M37.5 12l1.5 2.5-1.5 2.5-1.5-2.5z"/><path transform="translate(30 0)" d="M2 3h6v6H2zM14 3h6v6h-6zM8 9h6v6H8zM2 15h6v6H2zM14 15h6v6h-6z" fill="currentColor" stroke="none" opacity=".42"/></svg></span><span class="send-label">Text <span>+ both</span></span></div>
+</figure>
+<p>Tap once to send. The camera symbol groups the photo options. The computer takes one photo at a time. Keep the board and cards still until the last photo is taken. Each opponent who receives a photo reads it separately, using some of your AI allowance.</p>
+<p>With one assigned camera, you see text only and one photo option. Without a camera assigned to that action, you see just the page. A disconnected camera disables the options that need it until it reconnects.</p>
+<h4>Which row should I use?</h4>
+<p>Use <span class="ui">Dictate</span> or type your move. <span class="ui">Clear text</span> clears the draft. On your turn, the orange row ends your turn and the teal row lets you keep playing.</p>
+<p>Between AI turns, orange <span class="ui">Next</span> passes play to the named opponent. Teal <span class="ui">React</span> responds to the opponent who just played. You can also react when that opponent asks for information. Wait for the current response to finish before sending. Both rows use the same icons. Only the named opponent responds. The others silently record the board or their own cards when you include those views. Private replies stay with the opponent you address.</p>
+<p><span class="ui">Reply to</span>, <span class="ui">Done — continue</span> and <span class="ui">No reaction — continue</span> use the same four choices. To pass play without adding a message or photo, leave the text box empty and tap the page under <span class="ui">Next</span>.</p>
+<p>When an opponent is waiting for information, look for their name beside <span class="ui">Chat</span>. Chat addresses that opponent without advancing play. Use <span class="ui">Reply to</span> or <span class="ui">Done — continue</span> to continue the turn. Otherwise, Chat is a public discussion.</p>
+<h4>Send a close-up from your phone or tablet</h4>
+<p>Tap <span class="ui">Take a photo on this device</span> below Chat. Check the preview and choose <span class="ui">Reply to</span> or <span class="ui">Send to</span> beside the right name. This sends the photos with your text. Use the bin to discard a batch. The four icons above never attach photos waiting below Chat.</p>
 <p>Use photos when the AI needs to see a changed position, card or detail. Keep the board readable, avoid glare and include the area relevant to your message.</p>
-<p>Use <span class="ui">Capture</span> with an enabled computer camera, or add a photo from your phone or tablet's camera or file picker. Check the queued image before sending.</p>
-<div class="note"><p><strong>A camera above the board is strongly recommended.</strong> It gives the AI a visual check of the position, helps catch missed changes and reduces misunderstandings and lengthy explanations. Camera-free play is a useful alternative when you cannot use one, not an equally effortless replacement.</p></div>
-<h4>When you cannot use an overhead camera</h4><p>Preparing the rules builds a detailed game reference for the AI. You can play without a fixed overhead camera when you describe the moves and supply the information the AI needs. This can suit many games, but it depends on the game and how clearly its changing position can be described. The AI cannot see an unreported change.</p><p>A camera remains very useful for checking positions, reading components and avoiding lengthy descriptions. If something is unclear, send a controller photo or answer the AI's question before continuing.</p>
-<h4 id="capture-buttons">With or without a new photo</h4><p>A photo action requests a fresh image from the configured computer cameras. Its <span class="ui">No new photo</span> alternative skips that capture. Photos already queued still go with your message; remove them first if you want to send text alone.</p>
-<h4 id="private-cards">Choose who may see it</h4><p>Use <span class="ui">Table</span> for public board information. For an AI's private hand, select that opponent as the owner. Check camera assignments and photo ownership before sending hidden information.</p>
-<p id="register-hand">If the game asks you to register cards, follow the prompts and keep their assigned numbers or references with the physical cards. Tell the AI about draws, discards and other changes it cannot see. Report actual random results rather than asking it to invent them.</p>
+<p>After revealing or turning a tile, keep it in place and clear your hands from the board before taking a photo. If an opponent misreads a space, identify it by a nearby city or landmark and describe the correct terrain. Check any resources already collected before continuing.</p>
+<h4>Playing by voice alone</h4><p>In many games, you can play from the first move to the last without a single photo. This works especially well in wargames and other games with named areas. Start with the initial position, then say what changed. For example, “I moved two pieces from Paris to Lyon and left one in Paris.”</p>
+<p>Include any changes the AI can’t infer, such as a newly revealed card. An overhead camera is strongly recommended, especially on a busy table. The AI can compare what you said with the position on the board, point out a mistake in your move and explain the rule. If several cards turn up and your opponent needs to choose one, a single clear snapshot can save you reading them all aloud. The AI receives snapshots, never a live video feed.</p>
+<h4>When the AI needs a photo</h4>
+<p>Under a blocking question, <span class="ui">Send photo</span> takes and sends the requested view from the assigned camera. Alternatively, tap <span class="ui">Take a photo on this device</span>, check the preview and confirm the named recipient. These shortcuts leave your unsent draft and separate photo batch alone. The same opponent continues when the evidence is sufficient.</p>
+<h4>Choose who may see it</h4><p>With two opponents, the board and cards icon takes three photos if both have a hand camera. Each opponent sees the same board and only their own hand. Keep private cards out of the board view. Photos taken below Chat go to the opponent you select, with your text. Choosing the waiting opponent replies to their question. Choosing someone else starts a private discussion with them.</p>
+<p><strong>Small print?</strong> For a face-up card or private hand, show the printed title if you can. A title alone can identify a saved effect. When two cards share a name but work differently, describe a distinctive symbol, cost, picture or deck. A number is optional.</p><p>During play, each opponent can search the rulebook saved with the match, including card references, even after a restore or a long discussion. Try the card title or a rule heading. If a number is visible, you can use it too. If the saved text leaves an issue unresolved, the opponent may still ask for clarification.</p>
+<div class="note"><p><strong>Card stand getting full?</strong> Keep the AI’s hand in a card stand facing its private camera, outside the shared camera’s view. Leave the cards there as long as they fit. When you need room, you can lay some or all of the cards the AI has already recognised flat on the table, even in a stack. They stay in its hand.</p>
+<p>For example, overlap cards 1–4 in order on the table and leave cards 5–7 upright in the stand. Send the new cards to their owner using the private camera. They can stay in the stand until you need more space.</p></div>
+<p>Keep the cards in acquisition order. Count the stack first, oldest card first, then the cards in the stand from left to right. The numbers are positions. After a card leaves the hand, count again. Tell the opponent about any rearrangement, play or discard.</p>
 </div></details>
 <details class="topic" id="discussion"><summary><span class="topic-title">Talk, ask about rules or get help</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
 <p id="ask-as-you-play"><span class="ui">Chat</span> is for talking to the opponent without advancing the turn. Use it for discussion; use the move controls when you want to change the game state.</p>
-<p>For a rules question, use the rules help for the selected game. It reads the saved game rules. Asking a question does not update those rules.</p>
+<p>Open <span class="ui">Rulebook</span> on the controller to ask about the saved rules for this game. The answer leaves the library and current position unchanged.</p>
 <h4 id="ask-tsoup">Ask tsoup!</h4><p>Use <span class="ui">Ask tsoup!</span> for questions about operating the app. It has a separate help conversation, so you do not need to type into the desktop chat. Use <span class="ui">Close</span> to leave the help window; closing it also cancels a pending help request.</p>
-<p><span class="ui">User guide</span> opens the shared guide separately. With an internet connection, tsoup! checks for the current published guide; if it is unavailable, the included copy remains available. You can search the detailed topics here without covering the table.</p>
+<p><span class="ui">Quick help</span> gives tips for the current screen. On the controller, expand it below your move controls. Select <span class="ui">User guide</span> to open the full guide separately. If the published guide is unavailable, the plugin includes an offline copy.</p>
 <h4 id="contact">Contact</h4><p>If you need to report a problem, use <span class="ui">Contact</span>. Include the message shown, which desktop app and controller browser you used, and the step you were taking. Only include photos or account details you intend to share; never include passwords.</p>
 </div></details>
 <details class="topic" id="save"><summary><span class="topic-title">Save, finish and close</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
-<p>Use <span class="ui">Save match</span> to keep a checkpoint you can return to. Save before ending the game or closing the table if you want to continue it later.</p>
-<h4 id="recovery">Continue a saved game</h4><p>Select <span class="ui">Play → Load saved match</span>, choose the save and follow the resume steps. Reconnect your controller and enable any cameras you need. Check that the real board matches the saved position before you continue.</p>
-<div class="table-wrap"><table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody><tr><td>End match</td><td>Ends the current game and stops its activity. Saved matches are kept.</td></tr><tr><td>Close table</td><td>Closes table activity, cameras and audio on connected devices. Saved matches are kept.</td></tr></tbody></table></div>
-<p>Both buttons are at the bottom of the table or controller. Use them before closing the browser window. To play again, reopen tsoup and create a match or load a save.</p>
+<p>Use <span class="ui">Save match</span> on the computer or at the bottom of the controller to keep a checkpoint. Submit any drafts and wait for the reply before saving. If the button is unavailable, finish the current request or resolve an interrupted move. Look for <span class="ui">Match saved.</span> before leaving.</p>
+<h4 id="recovery">Continue a saved game</h4>
+<p><strong>Switching between ChatGPT and Claude</strong></p>
+<p>On the same Windows account, both plugins use the same most recent match and saved matches from version 0.85.33. Wait for the reply, choose <span class="ui">Save match</span> and check the confirmation. On the computer, choose <span class="ui">Close table</span>. Use <span class="ui">End match</span> only when you want to finish the game. Only one app can play or change the table at a time.</p>
+<p>Open tsoup! in the other desktop app. Your opponents, turn and saved position carry over. The new app uses its own AI account and an available model. When you continue playing, the new provider can receive relevant game history and photos. The original named save stays available.</p>
+<p>In <span class="ui">Play</span>, choose <span class="ui">Most recent match</span> or open a save with <span class="ui">Load saved match</span>. Check the physical board against the saved position. Reconnect your controller and finish camera setup on the computer. Your phone or tablet stays on the waiting screen until you press <span class="ui">Continue match</span> on the computer. The match then appears automatically.</p>
+<div class="table-wrap"><table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody><tr><td>Save match</td><td>Stores the submitted position on this computer and lets you keep playing.</td></tr><tr><td>End match</td><td>Ends the current game and closes the table. Saved matches are kept.</td></tr><tr><td>Close table</td><td>Stops table activity, cameras and audio on connected devices. Saved matches are kept.</td></tr></tbody></table></div>
+<p>To play again, open tsoup! from the desktop app and create a match or load a save.</p>
 </div></details>
 </section>
 <section class="topic-group" aria-label="Equipment and preferences"><h3 class="group-label">Equipment &amp; preferences</h3>
 <details class="topic" id="cameras"><summary><span class="topic-title">Cameras</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
-<p>The computer's camera setup shows the cameras it detects. Check each selection and its assignment to the table or an opponent's private area, then select <span class="ui">Enable cameras</span>. Allow camera access if the browser asks.</p>
-<p>Use the live preview to frame the board. <span class="ui">Stop preview</span> freezes the last image so you can check the framing; that still image is not a live feed. Saved camera choices are reused where available, but you should check them when devices change.</p>
+<p><strong>On your computer,</strong> allow camera access if asked. When you open Cameras, tsoup! takes one fresh snapshot per selected camera, one camera at a time. These checks stay on your computer. The camera closes after each snapshot. When sending photos with multiple computer cameras, tsoup! requests up to 4K for the table and up to 720p for each private hand. Use <span class="ui">Open live view</span> only if you want to see movement.</p>
+<p><strong>Check privacy before you play.</strong> Match each snapshot to its camera number. tsoup! restores saved roles for recognised cameras. On first setup, the first camera covers the table and the second covers an AI opponent’s private hand. Table photos are public. Set each private hand to AI cards and choose its owner. Untick any camera you do not want to use. Select <span class="ui">Next · Open table</span> or <span class="ui">Next · Continue match</span>. If a camera has no image, check its connection and select <span class="ui">Refresh cameras</span> or deselect it. In Settings, use <span class="ui">Enable cameras</span> to reconnect outside setup.</p>
+<p>If a camera is unavailable, check the connection on the computer. You can also take a photo on the controller and select the recipient below the preview.</p>
+<p>Computer cameras open one at a time, even after reconnecting. When sending several photos, hold the board and cards still until the last photo is taken. Only the selected preview is live. The other views show their last still image.</p>
+<p><strong>At the table,</strong> adjust each camera while watching its live view on your phone or tablet. <span class="ui">Stop preview</span> freezes the last image. Saved camera choices are reused where available, but you should check them when devices change.</p>
 <p>Opening the camera on your phone opens the phone's camera. It does not select the webcam connected to the computer.</p>
-<p>If a camera is busy, stop previews or close tables in other windows and close any other app using that camera. Return to tsoup and enable it again. Use <span class="ui">Close table</span> when you finish to release the table's cameras.</p>
+<p>If several cameras disappear together, try connecting one directly to a separate USB port on the computer. If a camera is busy, stop previews or close tables in other windows and close any other app using that camera. Select <span class="ui">Refresh cameras</span> for a new check. If a snapshot fails, tsoup! clears the image and shows a message. It does not keep retrying. Use <span class="ui">Close table</span> when you finish to release the table's cameras.</p>
 </div></details>
 <details class="topic" id="microphones"><summary><span class="topic-title">Dictate on your phone or tablet</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
-<p>Tap <span class="ui">Dictate</span> and allow microphone access when asked. Speak into the phone or tablet, stop dictation and check the text before sending. Game names and unusual terms may need a small correction.</p>
+<p>Before you open the table, choose <span class="ui">AI language</span> at the top of the Opponent screen on your computer. The list starts with your Windows languages. This choice controls dictation and the AI’s written and spoken replies for everyone at the table. The interface language stays independent.</p>
+<p>Choose and <a href="#voices">test voices</a> here too. Once you open the table, the language and voices are locked for this match. Reconnecting a phone or tablet keeps the same choices. You can change them when you set up the next match.</p>
+<p><span class="ui">Dictate</span> uses browser speech recognition in one language at a time. The browser cannot start your keyboard’s microphone. <strong>Prefer keyboard dictation?</strong> Tap the text box on your controller, then tap the microphone on your keyboard. You can also type or edit the text there.</p>
+<p>Check the language code next to <span class="ui">Listening…</span>. For a language outside the list, on the computer select <span class="ui">Other language…</span> and enter its language code. Speech recognition support depends on your device and browser.</p>
+<p>Tap <span class="ui">Dictate</span> once and allow microphone access if asked. Speak at your own pace. The controller requests continuous recognition in the selected language. A short pause between phrases is fine while <span class="ui">Listening…</span> is visible. The controller stops after about 15 seconds of silence. Some browsers may stop sooner. If listening stops, tap <span class="ui">Dictate</span> again to add to your draft.</p>
+<p>Tap <span class="ui">Stop dictation</span> to review the text. Other buttons also stop listening. Sending waits for the final words. If the browser cannot finish, check the text and send again. <span class="ui">Clear text</span> stops listening and empties the box.</p>
+<p>When you send a message, tsoup! uses the game’s vocabulary and the current position to interpret misheard terms across languages, including their English equivalents. It preserves printed names and leaves your draft as you wrote it. Check names, quantities and destinations before sending. If two meanings are possible, you may see <a href="#reply-choices">a question with choices</a>.</p>
 <p>If the browser reports that dictation is unavailable or not supported, type normally or use your keyboard's microphone button. If it reports permission denied, allow microphone access in that site's browser permissions and try again.</p>
 <p>The first use may need permission and a short start-up. Recognition availability and its internet requirements depend on the browser and device.</p>
 </div></details>
 <details class="topic" id="voices"><summary><span class="topic-title">Voices and reading speed</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
-<ol><li>On the controller, open <span class="ui">Sound and voice</span>.</li><li>Choose a voice and select <span class="ui">Test voice</span>.</li><li>Beside it, select <span class="ui">1×</span> for normal speed or <span class="ui">0.85×</span> for slightly slower speech. The active choice stays highlighted; normal speed is the starting setting.</li><li>Keep read-aloud enabled to hear replies automatically. Use the reply's listen or stop control when you want to replay or stop it.</li></ol>
-<p>Device voices come from your phone or tablet and vary between browsers. Extra voices are also available for English, Spanish, German and French. Choose a voice that matches your selected language.</p>
-<p class="note"><strong>The first extra voice takes longer.</strong> Its selected language pack downloads into this browser. Watch the progress bar and wait for the ready message. Later visits can still need a short load before the first sentence.</p>
-<p>Speech plays in smaller sections. A speed change during speech takes effect from the next sentence. If you hear nothing, keep the page visible, check device volume and tap <span class="ui">Test voice</span> to allow playback.</p>
-<p><span class="ui">Remove extra voices</span> removes the downloaded packs from this browser. It does not remove games or the device's built-in voices. Selecting an extra voice later downloads its pack again. Generated speech is temporary in memory, not a collection of saved audio files.</p>
-<p>Voice information and acknowledgements are available under <span class="ui">Extra voice credits</span>.</p>
+<ol><li>On the computer, choose <span class="ui">AI language</span> at the top of the Opponent screen. Each opponent has a separate card with Voice at the top, then Character, Customize character, AI model and Thinking level.</li><li>Choose a numbered voice at the top of each card, then select <span class="ui">Download</span>. To use your controller’s default voice in that language, choose <span class="ui">System voice</span>. The button shows the voice pack size. The first download of each type also installs its engine on the computer. Allow 2.5 GB of free space for the first large language pack, 1.2 GB for the optional Japanese dictionary pack, or 550 MB for a standard pack. The compact multilingual pack uses a shared 108 MB model on the computer. Later downloads reuse the engine. A shared pack unlocks all its numbered voices for every opponent in that language.</li><li>Wait for <span class="ui">Installed</span>. The computer checks the files and tests speech before the voices become available.</li><li>Check each opponent’s suggested voice after changing their character. Choose <span class="ui">0.85×</span>, <span class="ui">1×</span> or <span class="ui">1.15×</span> on each card. Use <span class="ui">Test voice</span> to listen at that speed on the computer. The first preview may take a little longer while the voice loads. If several voices are available, choose the one you prefer. Your choice is saved automatically.</li></ol>
+<p>Computer voices are available in English, Greek, Spanish, French, German, Dutch, Italian, Portuguese, Polish, Ukrainian, Russian, Lithuanian, Japanese, Serbian, Croatian, Czech, Hungarian, Hindi, Danish, Swedish, Norwegian Bokmål and Finnish. Each number identifies a speaker within a language and voice type. tsoup! matches voices to characters when possible. Every listed language offers male and female choices. Serbian includes one native voice and options marked Croatian accent. Greek Female voice 1 and Japanese Male voice 1 and Female voice 1 are for non-commercial use only. Check Voice terms before downloading. The compact multilingual pack is shared across its supported languages.</p>
+<p>The computer may need a little time to load a voice before the first reply. Test each voice during setup. A check mark means that its pack is installed. Downloading voices does not change the interface language. Without a download, reading aloud depends on a matching system voice on the controller.</p>
+<p>When you open the table, voice choices stay on the computer. The plugin generates speech locally and sends short audio clips to your controller. No voice pack is downloaded to the phone or tablet.</p>
+<p>When you open the table, each character keeps the voice you selected. The first spoken reply can take a little longer while the computer loads the voice. Choose <span class="ui">Listen</span> beside a message to replay it in the same voice. On your controller, open <span class="ui">Sound and voice</span> to turn reading and chimes on or off. Choose <span class="ui">0.85×</span> for slower speech, <span class="ui">1×</span> for normal speed or <span class="ui">1.15×</span> for faster speech. Each opponent starts at the speed set on the computer. You can change their speed on your own controller during play. The change applies from the next sentence and survives a reload in this match. The character, voice and AI language stay locked. Use <span class="ui">Listen again</span> to replay the current reply.</p>
+<p>If you hear nothing, keep the page visible, check device volume, and tap <span class="ui">Listen again</span>. Keep the computer and the plugin running.</p>
+
+
 </div></details>
 <details class="topic" id="models"><summary><span class="topic-title">Language, opponents and models</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
-<h4 id="characters">Language and character</h4><p>Choose the interface language in <span class="ui">Settings → Language</span>: English, Spanish, German or French. On the controller, check your voice selection after changing language.</p><p>Choose a character and speaking style for each opponent. Voice playback is selected on the controller.</p>
+<h4 id="characters">Language and character</h4><p>Use <span class="ui">Settings → Interface language</span> to change the menus and controls. Choose English, Spanish, German or French. <a href="#microphones">AI language</a> is independent of this setting. Choose a character and speaking style for each opponent.</p>
 <h4 id="multiple">More than one AI</h4><p>You can choose up to three AI opponents. Each has a separate session, name and player colour. You use the same controller for all of them. There is no need to create a chat for each player.</p>
-<h4>Model and thinking level</h4><p>Choose an opponent's model and thinking level in its setup, or through <span class="ui">Match menu → Opponent</span> where available. Options depend on the connected provider and your account. More thinking can mean a longer response.</p>
-<p>The desktop chat's model is used for library preparation; it is not automatically the model of every opponent.</p>
+<h4 id="model-choices">Model and thinking level</h4><p>ChatGPT offers only the latest Astra and Sol available to your account. Astra is the default when available. You can try Sol for rule preparation or for an individual opponent. Random difficulty uses the same model list. Each model offers its own thinking levels. Claude prefers Opus when available.</p>
+<p>Rule preparation starts with <span class="ui">High</span> when available. Choose a different model or level in the game entry before preparing. Opponents start with <span class="ui">Medium</span> where supported, unless you saved different defaults. Higher levels may increase the wait.</p>
+<p>Opening the table locks your choice of opponents for this match. Start a new match to change them. Use the controller and camera links below the handoff message to reconnect or check the view. You can also find these under <span class="ui">Settings → Connections</span>.</p>
 <h4 id="strategy">Strategy material</h4><p>If you add strategy material to a library game, keep it distinct from the rules and appropriate to that edition. Strategy guidance does not change legal moves or agreed house rules.</p>
 </div></details>
 </section>
@@ -371,17 +479,21 @@ footer{font-size:8pt;padding:15pt 0 0}
 <details class="topic" id="connection-help"><summary><span class="topic-title">The controller is not connecting</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
 <p>If you see <strong>Connecting</strong>, <strong>Network request timeout</strong> or automatic retry messages:</p>
 <ol><li>Check that tsoup is still open on the computer, the desktop app is running and the computer is awake.</li><li>Check that both devices use the same local network. A guest Wi-Fi network or VPN may prevent them from reaching each other.</li><li>Allow local-network access for the controller in the phone or tablet browser. On the computer, use <span class="ui">Allow controller connection</span> if tsoup offers it.</li><li>Return to the controller and let it retry. If necessary, use its retry control or scan the computer's current QR again.</li></ol>
-<p>If the controller says it is connected and waiting, finish setup and press <span class="ui">Open table</span> on the computer. That is a waiting state, not a failed connection.</p>
+<p>If the controller says it is connected and waiting, finish the last step on the computer. Choose <span class="ui">Next · Open table</span> for a new game or <span class="ui">Next · Continue match</span> to resume. The controller displays the match automatically.</p>
 <p>After the phone wakes from sleep, wait for the page to reconnect before sending another move. A Wi-Fi or internet interruption may also delay an AI answer.</p>
 </div></details>
 <details class="topic" id="troubleshooting"><summary><span class="topic-title">A message needs your attention</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
 <div class="table-wrap"><table class="diagnostics"><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
-<tr><td>Plugin or tools unavailable</td><td>Check that it is installed and enabled. In ChatGPT, use Codex with This computer selected. Start a new chat after installation; restart the desktop app if the tools still do not appear.</td></tr>
+<tr><td>Plugin or tools unavailable</td><td>Check the plugin is enabled for your account and workspace. In ChatGPT, use Codex with This computer selected. Restart the desktop app and try a new chat.</td></tr>
+<tr><td>tsoup! could not confirm that the browser loaded</td><td>Check the external browser for the tsoup! window before launching again. If it is missing, check your default browser and reopen tsoup! from the desktop app.</td></tr>
+<tr><td>Reconnecting to tsoup! or Lost connection to tsoup!</td><td>Leave the page open for a few seconds. If it stays disconnected, send <strong>Open tsoup!</strong> in the same desktop app, either in the current chat or a new one. You can keep the earlier chat. Use the newly opened window and check your match or Library before repeating an action. Unsaved file selections stay in the original tab.</td></tr>
+<tr><td>Preparation could not finish</td><td>Check the saved work in the same game entry. See <a href="#resume-preparation">Continue preparation</a>.</td></tr>
+<tr><td>Duplicates skipped</td><td>The file contents match material already saved or selected. Check the file list before adding anything else.</td></tr>
 <tr><td>OpenAI client not found</td><td>Open or update the ChatGPT desktop app, sign in and reopen tsoup.</td></tr>
 <tr><td>Claude client missing / sign-in required</td><td>Complete the one-time Claude Code setup or use Sign in to Claude. See <a href="#ai">The first AI connection</a>.</td></tr>
 <tr><td>Camera already in use</td><td>Close the other app or table using it, then enable the camera again. Check other browser windows as well as camera apps.</td></tr>
 <tr><td>Microphone not allowed / unavailable</td><td>Check the site's microphone permission. If the browser does not support dictation, use typing or keyboard dictation.</td></tr>
-<tr><td>Voice loading or downloading</td><td>Wait for the progress indicator to finish. If loading fails, try again with internet available or select a device voice.</td></tr>
+<tr><td>Voice download interrupted</td><td>Check the computer’s internet connection and free space. Select Retry on the computer and wait for Installed.</td></tr>
 <tr><td>Package could not be transferred</td><td>Check that tsoup is connected, select the .tsoup game package again and retry the import. Keep the original file if the message continues.</td></tr>
 <tr><td>Move delivered; AI still thinking</td><td>Wait for the answer and check the computer's connection status. Do not send the move again merely because the answer has not arrived.</td></tr>
 <tr><td>AI connection or account limit message</td><td>Follow the reconnect or sign-in control shown. If your provider reports a usage limit, wait until access is available again.</td></tr>
@@ -389,26 +501,34 @@ footer{font-size:8pt;padding:15pt 0 0}
 <p>If the interface is unresponsive, note the message before reloading. Reopen tsoup and use your saved match if recovery is needed. Avoid starting a second copy of the same turn while a request is still in progress.</p>
 </div></details>
 <details class="topic" id="usage"><summary><span class="topic-title">Account usage and internet access</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
-<p>Rule preparation, opponents and AI help use your connected provider account and its allowance. Photos, long conversations and higher thinking levels can take more processing and time.</p><p>Your computer needs internet access to contact the AI. The controller also needs internet to load its secure page and download an extra voice for the first time. Keeping the controller page open does not make the AI available offline.</p><p>The controller's website supplies the interface; it is not where your match library is stored. The messages and photos needed for an AI answer are sent to the connected AI provider.</p>
+<p>Rule preparation, opponents and AI help use your connected provider account and its allowance. During play, usage depends on the model, thinking level, number of opponents and <a href="#capture-buttons">photos you send</a>. On an entry-level paid plan, a long game may need a pause until the five-hour window resets.</p><p><strong>Hearing your opponent talk through a move is part of the fun.</strong> Dictating a move and hearing the reply use no extra ChatGPT or Claude allowance. Your phone or tablet handles dictation through its browser or keyboard. Downloaded voices run locally on your PC, or you can use the controller’s system voice. Your AI plan covers the text exchange and any photos you send. There’s no ongoing AI voice call.</p><p><strong>Preparing rules also counts.</strong> In one test on Claude’s entry-level paid plan, adding <em>Invaders from Afar</em> to an already prepared copy of <em>Scythe</em> used the entire five-hour allowance. The five hours refer to the usage window. Actual preparation time and usage vary by game, model and plan.</p><p>Your computer needs internet access to contact the AI. The controller also needs internet to load its secure page while the computer downloads optional voices separately. Keeping the controller page open does not make the AI available offline.</p><p>The controller's website supplies the interface; it is not where your match library is stored. The messages and photos needed for an AI answer are sent to the connected AI provider.</p>
 </div></details>
 <details class="topic" id="data"><summary><span class="topic-title">Your games, saves and downloaded voices</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
-<p>Your library and saved matches are held on the computer. Use <span class="ui">Open match files</span> when you need the files for a match, and <span class="ui">Export games</span> to keep or share prepared library games.</p><p>ChatGPT and Claude have separate local libraries. Keep your exported game packages if you want to add them to another installation. A game package is not a saved-match backup.</p><p>Extra voice packs belong to the controller browser in which they were downloaded. Clearing that browser's stored site data can remove them and reset local voice preferences. Use <span class="ui">Remove extra voices</span> if you only want to remove the packs.</p>
+<p>Your library and saved matches are held on the computer. Use <span class="ui">Open match files</span> when you need the files for a match, and <span class="ui">Export games</span> to keep or share prepared library games.</p><p>ChatGPT and Claude share the library, the most recent match and saved matches under the same Windows account. Export game packages to copy them to another computer. A game package is not a saved-match backup.</p><p>Downloaded voices and the speech engine stay on the computer and are shared between the two plugins under your Windows account. They are separate from game exports and saved matches.</p>
 </div></details>
 </section>
 </div></details>
 </main>
-<footer><p>tsoup! · 0.85 · Plugin &amp; controller guide · Reviewed 9 December 2026</p><button data-print="quick" type="button">Print quick guide</button></footer>
+<footer><p>tsoup! · 0.85.44 · Plugin &amp; controller guide · Reviewed 15 December 2026</p><button data-print="quick" type="button">Print quick guide</button></footer>
 </div>
 
 <script type="application/json" id="tsoup-help-data">
 {
   "version": "plugin-guide-1",
-  "reviewed": "2026-12-09",
+  "reviewed": "2026-12-15",
   "guide": {
     "home": [
       [
+        "Use the browser for the library and table. Keep the desktop app running and the browser open.",
+        "Χρησιμοποίησε τον browser για τη βιβλιοθήκη και το τραπέζι. Κράτησε ανοιχτά την εφαρμογή υπολογιστή και τον browser."
+      ],
+      [
         "Create match starts with fresh choices. Most recent match returns to your unfinished game.",
         "Η Δημιουργία παρτίδας ξεκινά με νέες επιλογές. Η Πιο πρόσφατη παρτίδα επιστρέφει στην παρτίδα που άφησες."
+      ],
+      [
+        "To switch between ChatGPT and Claude, save the match and choose Close table on the computer. Open the match in the other app. Its AI will use the saved game history.",
+        "Για να αλλάξεις μεταξύ ChatGPT και Claude, αποθήκευσε την παρτίδα και πάτησε «Κλείσιμο τραπεζιού» στον υπολογιστή. Άνοιξε την παρτίδα στην άλλη εφαρμογή. Το AI της θα χρησιμοποιήσει το αποθηκευμένο ιστορικό."
       ],
       [
         "Load saved match opens a position you saved earlier.",
@@ -417,8 +537,12 @@ footer{font-size:8pt;padding:15pt 0 0}
     ],
     "saved": [
       [
-        "Choose a saved position, check its photos, then reconnect the devices you will use.",
-        "Διάλεξε αποθηκευμένη θέση, έλεγξε τις φωτογραφίες και σύνδεσε τις συσκευές που θα χρησιμοποιήσεις."
+        "To switch between ChatGPT and Claude, save the match and choose Close table on the computer. Open the match in the other app. Its AI will use the saved game history.",
+        "Για να αλλάξεις μεταξύ ChatGPT και Claude, αποθήκευσε την παρτίδα και πάτησε «Κλείσιμο τραπεζιού» στον υπολογιστή. Άνοιξε την παρτίδα στην άλλη εφαρμογή. Το AI της θα χρησιμοποιήσει το αποθηκευμένο ιστορικό."
+      ],
+      [
+        "Check the saved position and reconnect your devices. The controller waits until you press Continue match on the computer.",
+        "Έλεγξε την αποθηκευμένη θέση και σύνδεσε τις συσκευές σου. Το χειριστήριο περιμένει μέχρι να πατήσεις Συνέχεια παρτίδας στον υπολογιστή."
       ]
     ],
     "saved-detail": [
@@ -433,8 +557,8 @@ footer{font-size:8pt;padding:15pt 0 0}
         "Διάλεξε έτοιμο παιχνίδι από τη Βιβλιοθήκη ή εισήγαγε ένα έτοιμο πακέτο που έχεις. Αν το παιχνίδι σου δεν είναι ακόμη έτοιμο, πρόσθεσε τους κανόνες του και προετοίμασέ το πρώτα."
       ],
       [
-        "Choose one, two or three AI opponents. Declare the turn order later with the initial table setup from the controller.",
-        "Επίλεξε έναν, δύο ή τρεις AI αντιπάλους. Τη σειρά θα τη δηλώσεις αργότερα, μαζί με το αρχικό στήσιμο από το χειριστήριο."
+        "Choose up to three AI opponents. Confirm the starting order on the controller when the rules leave it open.",
+        "Διάλεξε έως τρεις αντιπάλους AI. Επιβεβαίωσε τη σειρά στο χειριστήριο αν δεν την ορίζουν οι κανόνες."
       ],
       [
         "Select the optional strategy only if you want the AI opponents to use the prepared advice in this match.",
@@ -443,26 +567,38 @@ footer{font-size:8pt;padding:15pt 0 0}
     ],
     "match": [
       [
-        "Send moves reports part of your turn without ending it. Send moves & end turn sends all described moves and ends your turn. Chat is discussion only.",
-        "Η Δήλωση κίνησης στέλνει ένα ενδιάμεσο τμήμα. Η Ολοκλήρωση σειράς δίνει τη σειρά στον επόμενο. Το Chat είναι μόνο συζήτηση."
+        "Already played your opening move? Report it once during setup. Check who is next, then tap Start playing. An AI starts automatically if it is next.",
+        "Έχεις κάνει την πρώτη κίνηση; Δήλωσέ τη μία φορά στο στήσιμο. Έλεγξε ποιος παίζει μετά και πάτησε Start playing. Αν είναι η σειρά AI, ξεκινά αυτόματα."
       ],
       [
-        "Next step advances the spoken instructions. Reactions and new cards pause the same AI turn until you respond.",
-        "Το Επόμενο βήμα προχωρά την εκφώνηση. Η αντίδραση και η νέα κάρτα διακόπτουν προσωρινά την ίδια σειρά του AI."
+        "Send & keep playing reports an intermediate move. Send & end turn passes play on. Chat keeps the turn open.",
+        "Η πράσινη σειρά στέλνει ενδιάμεση κίνηση. Η πορτοκαλί ολοκληρώνει τη σειρά σου. Το Chat αφήνει τη σειρά ανοιχτή."
       ],
       [
-        "Photos let the AI also check the visible board, which can make replies slower. When the position is already clear and no visual check is needed, describe the changes and choose No new photo. Photos already queued will still be sent.",
-        "Οι φωτογραφίες επιτρέπουν στο AI να ελέγχει και το ορατό ταμπλό, οπότε η απάντηση μπορεί να αργεί περισσότερο. Όταν η θέση είναι ήδη σαφής και δεν χρειάζεται οπτικός έλεγχος, περιέγραψε τις αλλαγές και επίλεξε Χωρίς νέα φωτογραφία. Φωτογραφίες που υπάρχουν ήδη στην ουρά θα σταλούν."
+        "Use Next step for a move with several parts. If Your turn appears after a roll or draw, play and report the result with your move. If the AI pauses for it, reply first.",
+        "Πάτησε Next step για κίνηση με πολλά βήματα. Αν δεις Your turn μετά από ζάρι ή τράβηγμα κάρτας, παίξε και πες το αποτέλεσμα μαζί με την κίνησή σου. Αν το AI περιμένει, απάντησε πρώτα."
+      ],
+      [
+        "Under a question, send the requested camera view or take and confirm a photo on this device. Your draft stays here.",
+        "Κάτω από την ερώτηση, στείλε την εικόνα της κάμερας ή τράβηξε και επιβεβαίωσε μια φωτογραφία με αυτή τη συσκευή. Το πρόχειρό σου μένει εδώ."
+      ],
+      [
+        "Match details groups public notes by player and colour. Check Your previous move to compare what you sent with what the AI understood.",
+        "Το Match details χωρίζει τις δημόσιες σημειώσεις ανά παίκτη και χρώμα. Στο Your previous move σύγκρινε τι έστειλες με όσα κατάλαβε το AI."
+      ],
+      [
+        "Wait for the reply, then use Save match at the bottom. Check for the save confirmation before End match or Close table.",
+        "Περίμενε την απάντηση και πάτησε Save match στο κάτω μέρος. Έλεγξε την επιβεβαίωση αποθήκευσης πριν πατήσεις End match ή Close table."
       ]
     ],
     "match-menu": [
       [
-        "Change cameras or opponent options without a new match. Restart returns to a new setup.",
-        "Άλλαξε κάμερες ή επιλογές αντιπάλου χωρίς νέα παρτίδα. Η επανεκκίνηση επιστρέφει σε νέο στήσιμο."
+        "Reconnect the controller or adjust cameras at any time. Choose different opponents when you start a new match.",
+        "Μπορείς να επανασυνδέσεις το χειριστήριο ή να ρυθμίσεις τις κάμερες ανά πάσα στιγμή. Άλλαξε αντιπάλους ξεκινώντας νέα παρτίδα."
       ],
       [
-        "Use Save match for a checkpoint. End match ends the game. Close table stops cameras, audio and game activity on connected devices. Both buttons are at the bottom.",
-        "Πάτησε Save match για αποθήκευση. Το End match τερματίζει την παρτίδα. Το Close table σταματά κάμερες, ήχο και δραστηριότητα στις συνδεδεμένες συσκευές. Και τα δύο κουμπιά βρίσκονται κάτω."
+        "Wait for the reply, then use Save match at the bottom. Check for the save confirmation before End match or Close table.",
+        "Περίμενε την απάντηση και πάτησε Save match στο κάτω μέρος. Έλεγξε την επιβεβαίωση αποθήκευσης πριν πατήσεις End match ή Close table."
       ]
     ],
     "usage": [
@@ -477,12 +613,16 @@ footer{font-size:8pt;padding:15pt 0 0}
     ],
     "library": [
       [
-        "Choose a ready game or import a prepared package here. To create rules, use Add New Board Game inside the desktop app chat.",
-        "Διάλεξε έτοιμο παιχνίδι ή εισήγαγε ένα έτοιμο πακέτο. Αν χρειάζεται να προετοιμάσεις το δικό σου, η Προσθήκη νέου επιτραπέζιου αποθηκεύει κανόνες και υλικό για επόμενες παρτίδες."
+        "Choose Import package for a .tsoup game. For a PDF, images or notes, choose Add New Board Game.",
+        "Για παιχνίδι .tsoup επίλεξε Import package. Για PDF, εικόνες ή σημειώσεις επίλεξε Add New Board Game."
       ],
       [
-        "Export games transfers prepared rules. Import package replaces the rules of the same game; it does not load a match.",
-        "Η Εξαγωγή μεταφέρει έτοιμους κανόνες. Η Εισαγωγή αντικαθιστά τους κανόνες του ίδιου παιχνιδιού· δεν φορτώνει παρτίδα."
+        "ChatGPT and Claude share the library, the most recent match and saved matches under the same Windows account.",
+        "Στον ίδιο λογαριασμό Windows, το ChatGPT και το Claude μοιράζονται τη βιβλιοθήκη, την πιο πρόσφατη παρτίδα και τις αποθηκευμένες παρτίδες."
+      ],
+      [
+        "Export games shares prepared text only. Original files and board images stay out. Importing the same game replaces its library entry.",
+        "Το Export games μεταφέρει μόνο το έτοιμο κείμενο, χωρίς αρχεία ή εικόνες ταμπλό. Η εισαγωγή του ίδιου παιχνιδιού αντικαθιστά την καταχώρισή του."
       ],
       [
         "The delete icon asks for confirmation. Deleting Library rules does not delete saved matches. The preparation model is shown beside each game when recorded.",
@@ -491,28 +631,40 @@ footer{font-size:8pt;padding:15pt 0 0}
     ],
     "game": [
       [
-        "Add files and instructions, then Prepare or Update saves and applies them together. Discard changes cancels your pending edits.",
-        "Πρόσθεσε αρχεία και οδηγίες. Η Προετοιμασία ή Ενημέρωση τα αποθηκεύει και τα εφαρμόζει μαζί. Η Απόρριψη αλλαγών ακυρώνει τις εκκρεμείς αλλαγές."
+        "Choose files or a folder with subfolders. Identical files are skipped. Use a PDF or a clear photo for diagrams.",
+        "Διάλεξε αρχεία ή φάκελο με υποφακέλους. Τα ίδια αρχεία παραλείπονται. Για διαγράμματα βάλε PDF ή καθαρή φωτογραφία."
       ],
       [
-        "Answer now opens one question. Add its answer and any files, choose how certain you are, then press OK. Your progress stays in Library.",
-        "Το Απάντησε τώρα ανοίγει μία ερώτηση. Πρόσθεσε απάντηση και τυχόν αρχεία, επίλεξε πόσο σίγουρος είσαι και πάτησε ΟΚ. Η πρόοδός σου μένει στη Βιβλιοθήκη."
+        "Put house rules in Rules or instructions for the AI. Notes for the player appear when choosing the game.",
+        "Βάλε τις αλλαγές κανόνων στο Rules or instructions for the AI. Οι σημειώσεις στο Notes for the player εμφανίζονται κατά την επιλογή παιχνιδιού."
       ],
       [
-        "Ask in game leaves that rule open until a move actually needs it. Saved answers can be changed later.",
-        "Το Ρώτησε στην παρτίδα αφήνει τον κανόνα ανοιχτό μέχρι να τον χρειαστεί κάποια κίνηση. Οι αποθηκευμένες απαντήσεις αλλάζουν και αργότερα."
+        "Prepare game with AI or Update game rules saves and processes your changes together. Reloading clears unsaved selections.",
+        "Το Prepare game with AI ή το Update game rules αποθηκεύει και επεξεργάζεται μαζί τις αλλαγές. Η ανανέωση της σελίδας σβήνει τις μη αποθηκευμένες επιλογές."
       ],
       [
-        "Strategy stores optional advice, your notes and online sources. Export this game includes them with its rules.",
-        "Η Στρατηγική κρατά προαιρετικές συμβουλές, σημειώσεις και online πηγές. Η Εξαγωγή αυτού του παιχνιδιού τις μεταφέρει μαζί με τους κανόνες."
+        "If preparation stops, check what was saved. Select Continue preparation in this entry. The last step may run again.",
+        "Αν διακοπεί η προετοιμασία, δες τι αποθηκεύτηκε. Πάτησε Continue preparation εδώ. Το τελευταίο βήμα μπορεί να επαναληφθεί."
       ],
       [
-        "Keep the setup chat selected while preparing or updating Library rules. Its model handles this preparation. Saved answers are applied when you continue preparation.",
-        "Κράτησε επιλεγμένο το chat προετοιμασίας όσο προετοιμάζονται ή ενημερώνονται κανόνες Βιβλιοθήκης. Χρησιμοποιείται το μοντέλο του. Οι αποθηκευμένες απαντήσεις εφαρμόζονται όταν συνεχίσεις την προετοιμασία."
+        "Choose Answer now, set your confidence and press OK. Ask in game defers the question. Select Continue preparation to apply saved answers.",
+        "Πάτησε Answer now, επίλεξε πόσο σίγουρος είσαι και πάτησε OK. Το Ask in game αφήνει την ερώτηση για την παρτίδα. Εφάρμοσε τις απαντήσεις με Continue preparation."
       ],
       [
-        "Select several files together, or choose a folder including subfolders. Check the pending list and skipped files. Office documents supply text and saved cell values; use PDF for diagrams.",
-        "Επίλεξε πολλά αρχεία μαζί ή φάκελο με υποφακέλους. Έλεγξε την εκκρεμή λίστα και όσα παραλείφθηκαν. Τα αρχεία Office δίνουν κείμενο και αποθηκευμένες τιμές κελιών· για διαγράμματα χρησιμοποίησε PDF."
+        "If saving is interrupted, keep the tab open. Check the saved status after reconnecting. Press OK to confirm any recovered drafts.",
+        "Αν διακοπεί η αποθήκευση, κράτησε ανοιχτή την καρτέλα. Μόλις επανέλθει η σύνδεση, έλεγξε τι αποθηκεύτηκε και πάτησε OK στα πρόχειρα που ανακτήθηκαν."
+      ],
+      [
+        "Use all suggestions fills blank answers. 3/3 selects I am sure, 2/3 selects I am not sure, and 1/3 or no proposal selects Ask in game. Review before continuing.",
+        "Το Use all suggestions συμπληρώνει τις κενές απαντήσεις. Στο 3/3 επιλέγει I am sure, στο 2/3 I am not sure και στο 1/3 ή χωρίς πρόταση Ask in game. Έλεγξέ τες πριν συνεχίσεις."
+      ],
+      [
+        "Rules use a separate AI session, initially on High when available. Keep the browser and desktop app open. Match settings stay separate.",
+        "Οι κανόνες ετοιμάζονται σε χωριστή συνεδρία AI, αρχικά σε High όπου διατίθεται. Κράτησε ανοιχτά τον browser και την εφαρμογή. Οι ρυθμίσεις παρτίδας παραμένουν ανεξάρτητες."
+      ],
+      [
+        "Export this game shares prepared rules and current strategy text. Files disappear from the list after preparation. Add a correction to update the rules.",
+        "Το Export this game μεταφέρει τους έτοιμους κανόνες και το κείμενο της ενημερωμένης στρατηγικής. Μετά την προετοιμασία τα αρχεία φεύγουν από τη λίστα. Για αλλαγές πρόσθεσε μια διόρθωση."
       ]
     ],
     "add": [
@@ -521,20 +673,36 @@ footer{font-size:8pt;padding:15pt 0 0}
         "Γράψε τον επίσημο τίτλο. Επίλεξε εγγραφή BGG αν διατίθεται αναζήτηση· το link ή ID του BGG είναι προαιρετικό και δεν αντικαθιστά τους κανόνες."
       ],
       [
-        "Start with the rulebook. Add other references or photos only for useful gaps.",
-        "Ξεκίνα με το rulebook. Πρόσθεσε άλλες αναφορές ή φωτογραφίες μόνο για ό,τι χρειάζεται συμπλήρωση."
+        "Check the edition and expansions. A BoardGameGeek link identifies the game. Add the rulebook in Materials & notes.",
+        "Έλεγξε έκδοση και επεκτάσεις. Ο σύνδεσμος BoardGameGeek προσδιορίζει το παιχνίδι. Βάλε το εγχειρίδιο στο Materials & notes."
+      ],
+      [
+        "Choose files or a folder with subfolders. Identical files are skipped. Use a PDF or a clear photo for diagrams.",
+        "Διάλεξε αρχεία ή φάκελο με υποφακέλους. Τα ίδια αρχεία παραλείπονται. Για διαγράμματα βάλε PDF ή καθαρή φωτογραφία."
+      ],
+      [
+        "Rules use a separate AI session, initially on High when available. Keep the browser and desktop app open. Match settings stay separate.",
+        "Οι κανόνες ετοιμάζονται σε χωριστή συνεδρία AI, αρχικά σε High όπου διατίθεται. Κράτησε ανοιχτά τον browser και την εφαρμογή. Οι ρυθμίσεις παρτίδας παραμένουν ανεξάρτητες."
       ]
     ],
     "settings": [
       [
-        "Language, AI defaults and computer camera settings are here. Dictation uses the phone or tablet microphone. Read aloud and voices are controlled on the phone or tablet.",
-        "Εδώ βρίσκονται γλώσσα, προεπιλογές AI και κάμερες υπολογιστή. Η υπαγόρευση χρησιμοποιεί το μικρόφωνο κινητού ή tablet. Η εκφώνηση και οι φωνές ρυθμίζονται στο κινητό ή tablet."
+        "Set AI language on the Opponent screen. Choose and test the voice at the top of each opponent’s card. Read aloud and chimes are on the controller.",
+        "Επίλεξε γλώσσα AI και φωνές στην κορυφή της οθόνης αντιπάλου στον υπολογιστή. Η εκφώνηση και οι ειδοποιήσεις ρυθμίζονται στο κινητό."
+      ],
+      [
+        "Choose AI language on the computer at the top of Opponent before opening the table. It sets dictation and all AI replies for this match. Reconnecting keeps the same language and voices.",
+        "Διάλεξε τη γλώσσα AI στον υπολογιστή πριν ανοίξεις το τραπέζι. Η υπαγόρευση και οι απαντήσεις του AI ακολουθούν αυτή τη γλώσσα σε όλη την παρτίδα, ακόμη και μετά από επανασύνδεση."
       ]
     ],
     "language": [
       [
-        "Changes the interface and the language requested from the AI. Voices are selected separately for this language.",
-        "Αλλάζει το περιβάλλον και τη γλώσσα που ζητάμε από το AI. Οι φωνές επιλέγονται χωριστά για αυτή τη γλώσσα."
+        "Interface language changes menus and controls only. It leaves your AI language unchanged.",
+        "Η γλώσσα περιβάλλοντος αλλάζει μόνο τα μενού και τα χειριστήρια. Η γλώσσα του AI παραμένει ίδια."
+      ],
+      [
+        "Choose AI language on the computer at the top of Opponent before opening the table. It sets dictation and all AI replies for this match. Reconnecting keeps the same language and voices.",
+        "Διάλεξε τη γλώσσα AI στον υπολογιστή πριν ανοίξεις το τραπέζι. Η υπαγόρευση και οι απαντήσεις του AI ακολουθούν αυτή τη γλώσσα σε όλη την παρτίδα, ακόμη και μετά από επανασύνδεση."
       ]
     ],
     "opponent": [
@@ -543,32 +711,41 @@ footer{font-size:8pt;padding:15pt 0 0}
         "Διάλεξε χαρακτήρα, μοντέλο και επίπεδο σκέψης για κάθε αντίπαλο. Κάθε αντίπαλος έχει ξεχωριστή συνεδρία. Οι αλλαγές ισχύουν για τις επόμενες απαντήσεις."
       ],
       [
-        "Choose a voice under Sound and voice on this phone or tablet. Test voice plays the current selection. Beside Test voice, choose 1× for normal speed or 0.85× for slower speech. The selected speed stays highlighted. Changes apply from the next sentence. Device voices depend on the browser and operating system.",
-        "Διάλεξε φωνή στο Sound and voice του κινητού ή tablet. Το Test voice δοκιμάζει την τρέχουσα επιλογή. Δίπλα στο Test voice, διάλεξε 1× για κανονική ή 0.85× για πιο αργή ομιλία. Η επιλεγμένη ταχύτητα παραμένει φωτισμένη. Η αλλαγή ισχύει από την επόμενη πρόταση. Οι φωνές συσκευής εξαρτώνται από τον browser και το λειτουργικό."
+        "The list shows the latest available model in each family. Opponents start on Medium when available unless you saved another default.",
+        "Η λίστα δείχνει το τελευταίο διαθέσιμο μοντέλο κάθε οικογένειας. Οι αντίπαλοι ξεκινούν σε Medium όπου διατίθεται, εκτός αν όρισες άλλη προεπιλογή."
+      ],
+      [
+        "Choose a voice on each opponent’s card. Select Download, wait for Installed, then try Test voice at 0.85×, 1× or 1.15×. Each opponent keeps their own speed.",
+        "Στον υπολογιστή πάτησε Download στην κάρτα κάθε αντιπάλου. Μόλις εμφανιστεί Installed, δοκίμασε τη φωνή κάθε αντιπάλου σε 0,85×, 1× ή 1,15×. Οι επιλογές αποθηκεύονται αυτόματα και κλειδώνουν όταν ανοίξεις το τραπέζι."
       ]
     ],
     "voices": [
       [
-        "Choose a voice under Sound and voice on this phone or tablet. Test voice plays the current selection. Beside Test voice, choose 1× for normal speed or 0.85× for slower speech. The selected speed stays highlighted. Changes apply from the next sentence. Device voices depend on the browser and operating system.",
-        "Διάλεξε φωνή στο Sound and voice του κινητού ή tablet. Το Test voice δοκιμάζει την τρέχουσα επιλογή. Δίπλα στο Test voice, διάλεξε 1× για κανονική ή 0.85× για πιο αργή ομιλία. Η επιλεγμένη ταχύτητα παραμένει φωτισμένη. Η αλλαγή ισχύει από την επόμενη πρόταση. Οι φωνές συσκευής εξαρτώνται από τον browser και το λειτουργικό."
+        "On the computer, choose Download beside a voice pack. Wait for Installed, then use Test voice for each opponent. Selections are saved automatically and locked when you open the table.",
+        "Στον υπολογιστή πάτησε Download στην κάρτα κάθε αντιπάλου. Μόλις εμφανιστεί Installed, δοκίμασε τη φωνή κάθε αντιπάλου. Οι επιλογές αποθηκεύονται αυτόματα και κλειδώνουν όταν ανοίξεις το τραπέζι."
       ],
       [
-        "Extra voices use language packs saved in this browser. Only the pack you select is downloaded. First use may take longer; later sessions may still need a short load into memory. A progress bar shows downloading; a completion message confirms readiness. Generated speech stays temporarily in memory, not in saved audio files.",
-        "Οι πρόσθετες φωνές χρησιμοποιούν πακέτα γλώσσας αποθηκευμένα στον browser. Κατεβαίνει μόνο το πακέτο που επιλέγεις. Η πρώτη χρήση μπορεί να αργήσει· αργότερα ίσως χρειαστεί λίγη φόρτωση στη μνήμη. Η μπάρα δείχνει τη λήψη και εμφανίζεται μήνυμα ολοκλήρωσης. Η εκφώνηση μένει προσωρινά στη μνήμη, όχι σε αποθηκευμένα αρχεία ήχου."
+        "The first download installs a shared speech engine on the computer. No voice files are installed on the controller.",
+        "Η πρώτη λήψη εγκαθιστά κοινή μηχανή φωνής στον υπολογιστή. Δεν εγκαθίστανται φωνές στο κινητό."
       ],
       [
-        "Remove extra voices deletes all downloaded extra voice packs from this browser. Device voices and saved games remain. Selecting an extra voice again downloads the pack again.",
-        "Το Remove extra voices διαγράφει όλα τα πρόσθετα πακέτα φωνών από αυτόν τον browser. Οι φωνές συσκευής και οι αποθηκευμένες παρτίδες μένουν. Αν επιλέξεις ξανά πρόσθετη φωνή, το πακέτο θα κατέβει ξανά."
+        "If there is no download for your language, playback depends on a matching system voice.",
+        "Αν δεν υπάρχει διαθέσιμο πακέτο για τη γλώσσα σου, η εκφώνηση εξαρτάται από τη διαθεσιμότητα αντίστοιχης φωνής στη συσκευή."
       ]
     ],
     "cameras": [
+      ["Check the fresh snapshots. Live view is optional. Table photos are public. Assign each private hand to its owner.", "Έλεγξε τις νέες φωτογραφίες. Η ζωντανή προβολή είναι προαιρετική. Οι φωτογραφίες του τραπεζιού είναι δημόσιες. Αντιστοίχισε κάθε ιδιωτικό χέρι στον κάτοχό του."],
       [
-        "Each detected computer camera has a row. Choose Table or Private AI hand and its owner. Previous assignments are remembered for available cameras.",
-        "Κάθε εντοπισμένη κάμερα έχει δική της γραμμή. Διάλεξε τραπέζι ή ιδιωτικές κάρτες και τον κάτοχό τους. Οι προηγούμενες επιλογές θυμούνται για τις διαθέσιμες κάμερες."
+        "Computer cameras open one at a time, even after reconnecting. When sending several photos, hold the board and cards still until the last photo is taken.",
+        "Οι κάμερες του υπολογιστή ανοίγουν μία μία, ακόμη και μετά την επανασύνδεση. Αν στέλνεις πολλές φωτογραφίες, κράτησε το ταμπλό και τις κάρτες ακίνητα μέχρι να ολοκληρωθεί η τελευταία λήψη."
       ],
       [
-        "Cameras never start automatically in a restored window. Select them and press Enable cameras at the top, then open a preview to position them. If it is busy, close old tsoup tables and other camera apps. Stop preview retains the last still. Open table when ready; the controller can also add its own photos.",
-        "Οι κάμερες δεν ξεκινούν αυτόματα σε επαναφερμένο παράθυρο. Επίλεξέ τες και πάτησε Enable cameras πάνω, έπειτα άνοιξε προεπισκόπηση για τοποθέτηση. Αν είναι δεσμευμένη, κλείσε παλιά τραπέζια tsoup και άλλες εφαρμογές κάμερας. Η διακοπή κρατά το τελευταίο καρέ. Πάτησε Open table όταν είσαι έτοιμος· και το χειριστήριο μπορεί να προσθέτει φωτογραφίες."
+        "Detected cameras are preselected. The first covers the table and the second covers a private AI hand. Saved roles take priority. Check the owner before enabling cameras.",
+        "Οι κάμερες προεπιλέγονται για το τραπέζι και το ιδιωτικό χέρι του AI αντίστοιχα. Προηγούνται οι αποθηκευμένοι ρόλοι. Έλεγξε τον κάτοχο του χεριού πριν ενεργοποιήσεις τις κάμερες."
+      ],
+      [
+        "Check the snapshots and select Next to open or resume the table. Adjust the angle using the live view on your controller. If a preview fails, close other camera apps and select Refresh cameras to try again.",
+        "Έλεγξε τις εικόνες και πάτησε Επόμενο για να ανοίξεις ή να συνεχίσεις την παρτίδα. Ρύθμισε τη γωνία από τη ζωντανή προβολή στο χειριστήριο. Αν αποτύχει η λήψη, κλείσε άλλες εφαρμογές που χρησιμοποιούν την κάμερα και πάτησε Ανανέωση καμερών."
       ]
     ],
     "connections": [
@@ -587,8 +764,8 @@ footer{font-size:8pt;padding:15pt 0 0}
         "Το plugin χρησιμοποιεί την υποστηριζόμενη τοπική σύνδεση AI. Η σύνδεση λογαριασμού γίνεται από τον πάροχο."
       ],
       [
-        "Use Save match for a checkpoint. End match ends the game. Close table stops cameras, audio and game activity on connected devices. Both buttons are at the bottom.",
-        "Πάτησε Save match για αποθήκευση. Το End match τερματίζει την παρτίδα. Το Close table σταματά κάμερες, ήχο και δραστηριότητα στις συνδεδεμένες συσκευές. Και τα δύο κουμπιά βρίσκονται κάτω."
+        "Use the browser for the library and table. Keep the desktop app running and the browser open.",
+        "Χρησιμοποίησε τον browser για τη βιβλιοθήκη και το τραπέζι. Κράτησε ανοιχτά την εφαρμογή υπολογιστή και τον browser."
       ]
     ],
     "phone": [
@@ -597,12 +774,20 @@ footer{font-size:8pt;padding:15pt 0 0}
         "Σκάναρε το τωρινό QR στο κινητό ή tablet, στο ίδιο τοπικό δίκτυο με τον υπολογιστή. Επίτρεψε πρόσβαση στο τοπικό δίκτυο όταν ζητηθεί."
       ],
       [
-        "The connected controller waits until you press Open table on the computer. Keep the desktop host and game service running.",
-        "Το χειριστήριο περιμένει μέχρι να πατήσεις Open table στον υπολογιστή. Κράτησε ανοιχτή την εφαρμογή desktop και την υπηρεσία της παρτίδας."
+        "Finish setup on the computer. Press Open table for a new match or Continue match to resume. The controller opens automatically.",
+        "Ολοκλήρωσε τη ρύθμιση στον υπολογιστή. Πάτησε Άνοιγμα τραπεζιού για νέα παρτίδα ή Συνέχεια παρτίδας για επαναφορά. Το χειριστήριο ανοίγει αυτόματα."
       ],
       [
-        "Allow camera and microphone access when you use them. If dictation is unavailable, type or use keyboard dictation.",
-        "Επίτρεψε κάμερα και μικρόφωνο όταν τα χρησιμοποιήσεις. Αν η υπαγόρευση δεν είναι διαθέσιμη, γράψε ή χρησιμοποίησε την υπαγόρευση πληκτρολογίου."
+        "Allow camera and microphone access when prompted. To use keyboard dictation instead, tap the text box, then the microphone on your keyboard.",
+        "Επίτρεψε την πρόσβαση σε κάμερα και μικρόφωνο όταν ζητηθεί. Για υπαγόρευση με το πληκτρολόγιό σου, πάτησε στο πεδίο κειμένου και μετά στο μικρόφωνο του πληκτρολογίου."
+      ],
+      [
+        "Already played your opening move? Report it once during setup. Check who is next, then tap Start playing. An AI starts automatically if it is next.",
+        "Έχεις κάνει την πρώτη κίνηση; Δήλωσέ τη μία φορά στο στήσιμο. Έλεγξε ποιος παίζει μετά και πάτησε Start playing. Αν είναι η σειρά AI, ξεκινά αυτόματα."
+      ],
+      [
+        "Choose AI language on the computer at the top of Opponent before opening the table. It sets dictation and all AI replies for this match. Reconnecting keeps the same language and voices.",
+        "Διάλεξε τη γλώσσα AI στον υπολογιστή πριν ανοίξεις το τραπέζι. Η υπαγόρευση και οι απαντήσεις του AI ακολουθούν αυτή τη γλώσσα σε όλη την παρτίδα, ακόμη και μετά από επανασύνδεση."
       ]
     ],
     "microphone": [
@@ -611,8 +796,20 @@ footer{font-size:8pt;padding:15pt 0 0}
         "Η υπαγόρευση χρησιμοποιεί το μικρόφωνο αυτού του κινητού ή tablet. Επίτρεψε πρόσβαση όταν ζητηθεί. Δεν χρειάζεται ρύθμιση μικροφώνου υπολογιστή."
       ],
       [
-        "Review the recognised text before sending. Dictation support and available languages vary by device.",
-        "Έλεγξε το αναγνωρισμένο κείμενο πριν το στείλεις. Η υποστήριξη υπαγόρευσης και γλωσσών διαφέρει ανά συσκευή."
+        "Choose AI language on the computer at the top of Opponent before opening the table. It sets dictation and all AI replies for this match. Reconnecting keeps the same language and voices.",
+        "Διάλεξε τη γλώσσα AI στον υπολογιστή πριν ανοίξεις το τραπέζι. Η υπαγόρευση και οι απαντήσεις του AI ακολουθούν αυτή τη γλώσσα σε όλη την παρτίδα, ακόμη και μετά από επανασύνδεση."
+      ],
+      [
+        "Tap Dictate once. Pause briefly between phrases while Listening… is visible. After about 15 seconds of silence or sooner on some devices, tap Dictate again to continue. Stop dictation keeps your text. Clear text erases it.",
+        "Πάτησε Dictate μία φορά. Μπορείς να κάνεις μικρές παύσεις όσο βλέπεις Listening… Η ακρόαση σταματά μετά από περίπου 15 δευτερόλεπτα σιωπής ή νωρίτερα σε ορισμένες συσκευές. Πάτησε ξανά Dictate για να συνεχίσεις. Το Stop dictation κρατά το κείμενο. Το Clear text το σβήνει."
+      ],
+      [
+        "Dictate uses browser recognition. To use your keyboard instead, tap the text box on your controller, then tap the microphone on your keyboard.",
+        "Η υπαγόρευση χρησιμοποιεί την αναγνώριση του browser. Για να χρησιμοποιήσεις το πληκτρολόγιό σου, πάτησε στο πεδίο κειμένου και μετά στο μικρόφωνο του πληκτρολογίου."
+      ],
+      [
+        "tsoup! uses the game’s vocabulary to interpret misheard terms across languages. Check names, numbers and locations before sending.",
+        "Το tsoup! χρησιμοποιεί το λεξικό του παιχνιδιού για να καταλαβαίνει παρακούσματα σε διαφορετικές γλώσσες. Έλεγξε ονόματα, αριθμούς και τοποθεσίες πριν την αποστολή."
       ]
     ],
     "wifi": [
@@ -625,8 +822,8 @@ footer{font-size:8pt;padding:15pt 0 0}
         "Το χειριστήριο περιμένει μέχρι να πατήσεις Open table στον υπολογιστή. Κράτησε ανοιχτή την εφαρμογή desktop και την υπηρεσία της παρτίδας."
       ],
       [
-        "Allow camera and microphone access when you use them. If dictation is unavailable, type or use keyboard dictation.",
-        "Επίτρεψε κάμερα και μικρόφωνο όταν τα χρησιμοποιήσεις. Αν η υπαγόρευση δεν είναι διαθέσιμη, γράψε ή χρησιμοποίησε την υπαγόρευση πληκτρολογίου."
+        "Allow camera and microphone access when prompted. To use keyboard dictation instead, tap the text box, then the microphone on your keyboard.",
+        "Επίτρεψε την πρόσβαση σε κάμερα και μικρόφωνο όταν ζητηθεί. Για υπαγόρευση με το πληκτρολόγιό σου, πάτησε στο πεδίο κειμένου και μετά στο μικρόφωνο του πληκτρολογίου."
       ]
     ],
     "resume-ready": [
@@ -637,41 +834,68 @@ footer{font-size:8pt;padding:15pt 0 0}
     ],
     "help": [
       [
-        "Ask tsoup answers app and saved-rule questions in a separate help session. Close cancels a pending question. User guide opens as a separate document.",
-        "Το Ask tsoup απαντά για την εφαρμογή και τους αποθηκευμένους κανόνες σε ξεχωριστή συνεδρία. Το Close ακυρώνει εκκρεμή ερώτηση. Ο οδηγός ανοίγει χωριστά."
+        "Open Rulebook for the saved rules. Ask tsoup! covers app controls. User guide opens the full instructions.",
+        "Άνοιξε το Rulebook για τους αποθηκευμένους κανόνες. Το Ask tsoup! βοηθά με την εφαρμογή. Το User guide ανοίγει τον πλήρη οδηγό."
       ],
       [
-        "Use Save match for a checkpoint. End match ends the game. Close table stops cameras, audio and game activity on connected devices. Both buttons are at the bottom.",
-        "Πάτησε Save match για αποθήκευση. Το End match τερματίζει την παρτίδα. Το Close table σταματά κάμερες, ήχο και δραστηριότητα στις συνδεδεμένες συσκευές. Και τα δύο κουμπιά βρίσκονται κάτω."
+        "Use the browser for the library and table. Keep the desktop app running and the browser open.",
+        "Χρησιμοποίησε τον browser για τη βιβλιοθήκη και το τραπέζι. Κράτησε ανοιχτά την εφαρμογή υπολογιστή και τον browser."
       ]
     ],
     "ai-settings": [
       [
-        "These defaults save automatically for new matches. They do not overwrite an existing match. Change an individual opponent from Match menu → Opponent.",
-        "Οι προεπιλογές αποθηκεύονται αυτόματα για νέες παρτίδες. Δεν αλλάζουν υπάρχουσα παρτίδα. Άλλαξε μεμονωμένο αντίπαλο από Μενού παρτίδας → Αντίπαλος."
+        "These defaults apply to new matches. Opponents are locked when you open the table.",
+        "Οι προεπιλογές ισχύουν για νέες παρτίδες. Οι αντίπαλοι κλειδώνουν μόλις ανοίξεις το τραπέζι."
+      ],
+      [
+        "The list shows the latest available model in each family. Opponents start on Medium when available unless you saved another default.",
+        "Η λίστα δείχνει το τελευταίο διαθέσιμο μοντέλο κάθε οικογένειας. Οι αντίπαλοι ξεκινούν σε Medium όπου διατίθεται, εκτός αν όρισες άλλη προεπιλογή."
       ]
     ]
   },
   "controllerExtra": [
+      ["Move, Reply and Continue can include the board for all opponents, each private hand for its owner, or both.", "Σε Κίνηση, Απάντηση και Συνέχεια μπορείς να στείλεις το ταμπλό σε όλους, κάθε χέρι μόνο στον κάτοχό του ή και τα δύο."],
+      ["Take a photo below Chat, then tap an opponent to send the photos with your text.", "Τράβηξε φωτογραφία κάτω από το Chat και πάτησε το όνομα του αντιπάλου για να στείλεις φωτογραφίες και κείμενο."],
+      ["If a reply stops, three descending tones warn you when alerts are on. Retry sends the same message. Cancel and correct lets you edit it.", "Αν διακοπεί η απάντηση, ακούς τρεις φθίνοντες τόνους όταν οι ειδοποιήσεις είναι ενεργές. Με την επανάληψη στέλνεις το ίδιο μήνυμα. Με την ακύρωση μπορείς να το διορθώσεις."],
+      [
+        "Computer cameras open one at a time, even after reconnecting. When sending several photos, hold the board and cards still until the last photo is taken.",
+        "Οι κάμερες του υπολογιστή ανοίγουν μία μία, ακόμη και μετά την επανασύνδεση. Αν στέλνεις πολλές φωτογραφίες, κράτησε το ταμπλό και τις κάρτες ακίνητα μέχρι να ολοκληρωθεί η τελευταία λήψη."
+      ],
+      [
+        "To switch between ChatGPT and Claude, save the match and choose Close table on the computer. Open the match in the other app. Its AI will use the saved game history.",
+        "Για να αλλάξεις μεταξύ ChatGPT και Claude, αποθήκευσε την παρτίδα και πάτησε «Κλείσιμο τραπεζιού» στον υπολογιστή. Άνοιξε την παρτίδα στην άλλη εφαρμογή. Το AI της θα χρησιμοποιήσει το αποθηκευμένο ιστορικό."
+      ],
     [
       "Use the coloured player tabs. Your turn appears below them; new replies select the speaking opponent. On a landscape tablet, opponents stay on the left and your controls on the right.",
       "Χρησιμοποίησε τις χρωματιστές καρτέλες παικτών. Η ένδειξη σειράς βρίσκεται κάτω από αυτές· νέα απάντηση επιλέγει τον αντίπαλο που μιλά. Σε οριζόντιο tablet οι αντίπαλοι είναι αριστερά και τα χειριστήριά σου δεξιά."
     ],
     [
-      "With photo takes fresh computer-camera photos; No new photo skips capture. Already added photos are sent either way. Chat does not end your turn.",
-      "Το With photo τραβά νέες φωτογραφίες από κάμερες υπολογιστή· το No new photo παραλείπει τη λήψη. Οι ήδη προστεθειμένες φωτογραφίες στέλνονται και στις δύο περιπτώσεις. Το Chat δεν τελειώνει τη σειρά σου."
+        "Choose AI language on the computer at the top of Opponent before opening the table. It sets dictation and all AI replies for this match. Reconnecting keeps the same language and voices.",
+        "Διάλεξε τη γλώσσα AI στον υπολογιστή πριν ανοίξεις το τραπέζι. Η υπαγόρευση και οι απαντήσεις του AI ακολουθούν αυτή τη γλώσσα σε όλη την παρτίδα, ακόμη και μετά από επανασύνδεση."
     ],
     [
-      "Extra voices use language packs saved in this browser. Only the pack you select is downloaded. First use may take longer; later sessions may still need a short load into memory. A progress bar shows downloading; a completion message confirms readiness. Generated speech stays temporarily in memory, not in saved audio files.",
-      "Οι πρόσθετες φωνές χρησιμοποιούν πακέτα γλώσσας αποθηκευμένα στον browser. Κατεβαίνει μόνο το πακέτο που επιλέγεις. Η πρώτη χρήση μπορεί να αργήσει· αργότερα ίσως χρειαστεί λίγη φόρτωση στη μνήμη. Η μπάρα δείχνει τη λήψη και εμφανίζεται μήνυμα ολοκλήρωσης. Η εκφώνηση μένει προσωρινά στη μνήμη, όχι σε αποθηκευμένα αρχεία ήχου."
+      "Tap Dictate once. Pause briefly between phrases while Listening… is visible. After about 15 seconds of silence or sooner on some devices, tap Dictate again to continue. Stop dictation keeps your text. Clear text erases it.",
+      "Πάτησε Dictate μία φορά. Μπορείς να κάνεις μικρές παύσεις όσο βλέπεις Listening… Η ακρόαση σταματά μετά από περίπου 15 δευτερόλεπτα σιωπής ή νωρίτερα σε ορισμένες συσκευές. Πάτησε ξανά Dictate για να συνεχίσεις. Το Stop dictation κρατά το κείμενο. Το Clear text το σβήνει."
     ],
     [
-      "Remove extra voices deletes all downloaded extra voice packs from this browser. Device voices and saved games remain. Selecting an extra voice again downloads the pack again.",
-      "Το Remove extra voices διαγράφει όλα τα πρόσθετα πακέτα φωνών από αυτόν τον browser. Οι φωνές συσκευής και οι αποθηκευμένες παρτίδες μένουν. Αν επιλέξεις ξανά πρόσθετη φωνή, το πακέτο θα κατέβει ξανά."
+      "Dictate uses browser recognition. To use your keyboard instead, tap the text box on your controller, then tap the microphone on your keyboard.",
+      "Η υπαγόρευση χρησιμοποιεί την αναγνώριση του browser. Για να χρησιμοποιήσεις το πληκτρολόγιό σου, πάτησε στο πεδίο κειμένου και μετά στο μικρόφωνο του πληκτρολογίου."
     ],
     [
-      "Use Save match for a checkpoint. End match ends the game. Close table stops cameras, audio and game activity on connected devices. Both buttons are at the bottom.",
-      "Πάτησε Save match για αποθήκευση. Το End match τερματίζει την παρτίδα. Το Close table σταματά κάμερες, ήχο και δραστηριότητα στις συνδεδεμένες συσκευές. Και τα δύο κουμπιά βρίσκονται κάτω."
+      "tsoup! uses the game’s vocabulary to interpret misheard terms across languages. Check names, numbers and locations before sending.",
+      "Το tsoup! χρησιμοποιεί το λεξικό του παιχνιδιού για να καταλαβαίνει παρακούσματα σε διαφορετικές γλώσσες. Έλεγξε ονόματα, αριθμούς και τοποθεσίες πριν την αποστολή."
+    ],
+    [
+      "Next passes play to the named opponent. React addresses the current opponent. Others silently record the photos they receive.",
+      "Το Next δίνει τη σειρά στον αντίπαλο που αναγράφεται. Με το React απαντάς στον τωρινό αντίπαλο. Οι υπόλοιποι καταγράφουν τις φωτογραφίες τους χωρίς να απαντούν."
+    ],
+    [
+      "The page sends text. The grid shares the board with all opponents. The cards send each hand only to its owner. The last icon does both. You can show just new cards.",
+      "Η σελίδα στέλνει κείμενο. Το πλέγμα στέλνει το ταμπλό σε όλους. Οι κάρτες στέλνουν κάθε χέρι μόνο στον κάτοχό του. Το τελευταίο εικονίδιο κάνει και τα δύο. Αρκεί να δείξεις τις νέες κάρτες."
+    ],
+    [
+        "In Sound and voice, choose 0.85×, 1× or 1.15× for each opponent. Changes start with the next sentence. Use Listen again to replay a reply. The selected voices and AI language stay locked.",
+        "Στο Sound and voice διάλεξε 0,85×, 1× ή 1,15× για κάθε αντίπαλο. Η ταχύτητα αλλάζει από την επόμενη πρόταση. Με το Listen again ακούς ξανά την απάντηση. Η γλώσσα και οι φωνές ορίζονται στον υπολογιστή πριν από την παρτίδα."
     ]
   ],
   "connectionSections": [],
@@ -679,7 +903,7 @@ footer{font-size:8pt;padding:15pt 0 0}
     "For a lighter trial, choose a lower thinking level or a less demanding model. Check the quality of its moves before using it for a full match.",
     "Choose one thinking level for each opponent. A higher level can increase waiting and allowance use; test it in a short familiar game.",
     "Long rules, photos, long conversations and more AI opponents can increase usage. Send a new photo when the AI needs to see a change.",
-    "Check remaining usage in your provider account before a long match. A full match is not guaranteed to fit within one usage window."
+    "On an entry-level paid plan, a long game may need a pause until the five-hour usage window resets."
   ],
   "topics": {
     "home": "quick-start",
@@ -712,8 +936,36 @@ footer{font-size:8pt;padding:15pt 0 0}
       "Σκάναρε το τωρινό QR στο κινητό ή tablet, στο ίδιο τοπικό δίκτυο με τον υπολογιστή. Επίτρεψε πρόσβαση στο τοπικό δίκτυο όταν ζητηθεί."
     ],
     "desktopExitHint": [
-      "Use Save match for a checkpoint. End match ends the game. Close table stops cameras, audio and game activity on connected devices. Both buttons are at the bottom.",
-      "Πάτησε Save match για αποθήκευση. Το End match τερματίζει την παρτίδα. Το Close table σταματά κάμερες, ήχο και δραστηριότητα στις συνδεδεμένες συσκευές. Και τα δύο κουμπιά βρίσκονται κάτω."
+      "Wait for the reply, then use Save match at the bottom. Check for the save confirmation before End match or Close table.",
+      "Περίμενε την απάντηση και πάτησε Save match στο κάτω μέρος. Έλεγξε την επιβεβαίωση αποθήκευσης πριν πατήσεις End match ή Close table."
+    ],
+    "noProposals": [
+      "No suggested rulings are available. Use all suggestions sets unanswered questions to Ask in game. You can also choose Answer now.",
+      "Δεν υπάρχουν προτάσεις. Με το Use all suggestions οι αναπάντητες ερωτήσεις μένουν για την παρτίδα. Μπορείς επίσης να πατήσεις Answer now."
+    ],
+    "noBlankProposals": [
+      "No blank questions remain. Check your answers and press OK on any edits before continuing.",
+      "Δεν υπάρχουν άλλες κενές απαντήσεις. Έλεγξέ τες και πάτησε OK σε τυχόν αλλαγές πριν συνεχίσεις."
+    ],
+    "answerSteps": [
+      "3/3 → I am sure · 2/3 → I am not sure · 1/3 or no suggestion → Ask in game. Your answers stay as entered. You can edit the choices before Continue preparation.",
+      "3/3 → I am sure · 2/3 → I am not sure · 1/3 ή χωρίς πρόταση → Ask in game. Οι δικές σου απαντήσεις διατηρούνται. Μπορείς να κάνεις αλλαγές πριν πατήσεις Continue preparation."
+    ],
+    "unverified": [
+      "The final answer could not be verified. The group action leaves this question for play.",
+      "Η τελική απάντηση δεν επαληθεύτηκε. Η μαζική επιλογή αφήνει την ερώτηση για την παρτίδα."
+    ],
+    "limited": [
+      "The evidence is limited. The group action leaves this question for play.",
+      "Η τεκμηρίωση είναι περιορισμένη. Η μαζική επιλογή αφήνει την ερώτηση για την παρτίδα."
+    ],
+    "partial": [
+      "There is some support for this ruling. The group action saves it as uncertain.",
+      "Η πρόταση έχει μερική τεκμηρίωση. Η μαζική επιλογή την αποθηκεύει ως αβέβαιη."
+    ],
+    "corroborated": [
+      "The final review found support on multiple sites. The group action selects I am sure for this table.",
+      "Ο τελικός έλεγχος βρήκε υποστήριξη σε πολλές ιστοσελίδες. Η μαζική επιλογή βάζει I am sure για το τραπέζι σου."
     ]
   },
   "controllerOrientation": [
@@ -730,8 +982,8 @@ footer{font-size:8pt;padding:15pt 0 0}
       "Το χειριστήριο περιμένει μέχρι να πατήσεις Open table στον υπολογιστή. Κράτησε ανοιχτή την εφαρμογή desktop και την υπηρεσία της παρτίδας."
     ],
     [
-      "Allow camera and microphone access when you use them. If dictation is unavailable, type or use keyboard dictation.",
-      "Επίτρεψε κάμερα και μικρόφωνο όταν τα χρησιμοποιήσεις. Αν η υπαγόρευση δεν είναι διαθέσιμη, γράψε ή χρησιμοποίησε την υπαγόρευση πληκτρολογίου."
+      "Allow camera and microphone access when prompted. To use keyboard dictation instead, tap the text box, then the microphone on your keyboard.",
+      "Επίτρεψε την πρόσβαση σε κάμερα και μικρόφωνο όταν ζητηθεί. Για υπαγόρευση με το πληκτρολόγιό σου, πάτησε στο πεδίο κειμένου και μετά στο μικρόφωνο του πληκτρολογίου."
     ]
   ]
 }

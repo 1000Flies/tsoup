@@ -1,11 +1,63 @@
+// Match saved roles by device, never by enumeration order. A known private
+// camera must not become a public camera when the table camera is unplugged.
+function cameraDefaults(detected,saved,limit=4,current=[]){
+ const available=new Set(detected.filter(d=>d.present!==false&&d.deviceId).map(d=>d.deviceId));
+ const slots=current.filter(s=>available.delete(s.deviceId));
+ const freeId=()=>Array.from({length:limit},(_,i)=>'camera-'+(i+1)).find(id=>!slots.some(s=>s.id===id));
+ // Browser device IDs can change with the origin. A hardware label is
+ // usable only when unique in both inventories and no exact match is lost.
+ const matches=saved.map(slot=>{
+  if(!slot.deviceName||available.has(slot.deviceId)||saved.filter(s=>s.deviceName===slot.deviceName).length!==1)return slot;
+  const found=detected.filter(d=>d.present!==false&&d.label===slot.deviceName);
+  return found.length===1&&!saved.some(s=>s.deviceId===found[0].deviceId)?{...slot,deviceId:found[0].deviceId}:slot;
+ });
+ for(const slot of matches){
+  if(slots.length===limit)break;
+  if(!available.delete(slot.deviceId))continue;
+  const id=slots.some(s=>s.id===slot.id)?freeId():slot.id;
+  slots.push({...slot,id,enabled:true});
+ }
+ for(const deviceId of available){
+  if(slots.length===limit)break;
+  const role=slots.some(s=>s.role==='table')&&!slots.some(s=>s.role==='ai_cards')?'ai_cards':'table';
+  const id=freeId();
+  slots.push({id,deviceId,role,owner:role==='ai_cards'?'ai-1':undefined,label:'',enabled:true});
+ }
+ return slots;
+}
+
 import {cameraLabel} from '/tsoup/camera-label.js';
 import {t} from '/i18n/client.mjs';
 import {wifiCameraSetup} from '/tsoup/wifi-camera-setup.js';
 
 const uuid=()=>crypto.randomUUID().replaceAll('-','');
-const errors={NotAllowedError:'Allow camera access in the browser, then try again.',NotFoundError:'Camera not found. Reconnect it or choose another device.',OverconstrainedError:'Camera not found. Reconnect it or choose another device.',NotReadableError:'Camera is busy or unavailable. Close other camera apps and check its USB connection.'};
+const errors={NotAllowedError:'Allow camera access in the browser, then try again.',NotFoundError:'Camera not found. Reconnect it or choose another device.',OverconstrainedError:'Camera not found. Reconnect it or choose another device.',NotReadableError:'The camera could not start. Check the USB connection and close any other preview before trying again.'};
 const deadline=(promise,ms,message)=>{let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(message)),ms);})]).finally(()=>clearTimeout(timer));};
-const stopStream=s=>s?.getTracks().forEach(track=>track.stop());
+// A UI deadline cannot cancel getUserMedia. Hold the reservation until the
+// browser settles it and close any stream that arrives after cancellation.
+function singleCameraInput({open,valid,releaseDelay=200}){
+ let opening=false,live=null,releasedAt=-Infinity;
+ function stop(stream){
+  if(!stream)return;
+  for(const track of stream.getTracks())track.stop();
+  if(stream===live){live=null;releasedAt=performance.now();}
+ }
+ async function request(serial,constraints){
+  if(opening||live?.getTracks().some(track=>track.readyState==='live'))
+   throw new DOMException('Camera switch in progress','AbortError');
+  opening=true;
+  try{
+   const handover=releaseDelay-(performance.now()-releasedAt);
+   if(handover>0)await new Promise(resolve=>setTimeout(resolve,handover));
+   if(!valid(serial))throw new DOMException('Camera activation cancelled','AbortError');
+   live=await open(constraints);
+   if(!valid(serial)){stop(live);throw new DOMException('Camera activation cancelled','AbortError');}
+   return live;
+  }finally{opening=false;}
+ }
+ return {request,stop};
+}
+
 
 async function previewJpeg(video,track){
   if(track?.readyState!=='live'||track.muted)throw Error('Camera preview stopped. Reconnect the camera and try again.');
@@ -24,7 +76,16 @@ async function previewJpeg(video,track){
 async function jpegFrom(video,track){
   let bitmap;
   try{
-    if(track.readyState!=='live'||track.muted)throw Error('Camera disconnected. Reconnect it and enable cameras again.');
+    if(track.readyState!=='live')throw Error('Camera disconnected. Reconnect it and enable cameras again.');
+    if(track.muted){
+      // A new USB stream can briefly be muted while the driver negotiates its first frame.
+      await new Promise((resolve,reject)=>{
+        const done=()=>{clearTimeout(timer);track.removeEventListener('unmute',done);track.removeEventListener('ended',done);
+          if(track.readyState==='live'&&!track.muted)resolve();else reject(Error('Camera did not deliver a new frame.'));};
+        const timer=setTimeout(done,1500);
+        track.addEventListener('unmute',done);track.addEventListener('ended',done);
+      });
+    }
     if(typeof ImageCapture==='function'){
       try{bitmap=await deadline(new ImageCapture(track).grabFrame(),2500,'Camera did not deliver a new frame.');}catch{}
     }
@@ -56,27 +117,59 @@ export function desktopCameras({post}){
   inventory.id='cameraInventory';inventoryText.id='connectedCameraNames';inventoryText.setAttribute('role','status');refresh.id='cameraRefresh';refresh.type='button';
   inventory.append(inventoryText,refresh);$('cameraSlots').before(inventory);refresh.onclick=()=>discover();
   let config={revision:0,slots:[],preset:{slots:[]}},devices=[],active=false,working=false,epoch=0,timer,polling=false,processing=false,error='',notice='',activity='',liveState,enumeration=0,deviceTimer,accessNeeded=false;
-  let wanted=localStorage.getItem('tsoup-cameras-enabled')==='1',recoveryTimer,permissionBlocked=false;
-  let previewId=null,releasedAt=0,priming=null,warming=false,parallel=false;
+  let wanted=false;
+  const {request:requestCamera,stop:stopStream}=singleCameraInput({releaseDelay:700,valid:serial=>serial===epoch,open:options=>navigator.mediaDevices.getUserMedia(options)});
+  let previewId=null;
   let remotePreview=null,appliedPreview=null,streamingPreview=false,previewTask=null;
   const enabledSlots=()=>config.slots.filter(s=>s.enabled);
-  function recoverSoon(ms=2000){
-    clearTimeout(recoveryTimer);if(!wanted||permissionBlocked)return;
-    recoveryTimer=setTimeout(async()=>{
-      if(!wanted||permissionBlocked)return;
-      if(working||processing||warming){recoverSoon();return;}
-      if(active&&readyIds().length===config.slots.filter(s=>s.enabled).length)return;
+  let inSetup=false,visit=0,probe=null,checking=false;
+  const attempted=new Set(),failedInputs=new Set();
+  function clearImage(row){
+    if(row.previewUrl)URL.revokeObjectURL(row.previewUrl);
+    row.previewUrl=null;row.still.hidden=true;row.still.removeAttribute('src');
+    row.photo=null;row.frameAt=0;row.badge.hidden=true;
+  }
+  function invalidate(row){
+    clearImage(row);row.verified=false;row.verifiedDeviceId=null;
+  }
+  function clearSetup(){
+    for(const row of rows){clearImage(row);row.error='';}
+  }
+  async function setupPhotos(serial,ticket,added=null,wirelessOnly=false){
+    if(serial!==epoch||ticket!==visit||!inSetup)return;
+    const available=new Set(devices.filter(d=>d.present!==false).map(d=>d.deviceId));
+    const slots=selected().filter(s=>available.has(s.deviceId)&&(!wirelessOnly||isWifi(s))&&(!added||added.has(s.deviceId))&&
+      s.enabled&&!attempted.has(s.deviceId));
+    previewId=null;appliedPreview=null;
+    const first=probe?.getVideoTracks()[0]?.getSettings?.().deviceId;
+    const warm=s=>s.deviceId===first||streams.has(s.id);
+    slots.sort((a,b)=>Number(warm(b))-Number(warm(a)));
+    if(probe&&!slots.some(s=>s.deviceId===first)){stopStream(probe);probe=null;}
+    for(const [i,s] of slots.entries()){
+      if(serial!==epoch||ticket!==visit||!inSetup)break;
+      const row=rows.find(r=>r.id===s.id);
+      if(!row||row.device.value!==s.deviceId||attempted.has(s.deviceId))continue;
+      attempted.add(s.deviceId);invalidate(row);row.error='';
+      activity=t('Checking camera')+' '+(i+1)+' / '+slots.length;render();
       try{
-        await enumerate();
-        if(config.slots.some(s=>s.enabled&&devices.some(d=>d.deviceId===s.deviceId&&d.present)))await start(true);
-      }catch{}
-      if(wanted&&(!active||readyIds().length<config.slots.filter(s=>s.enabled).length))recoverSoon(8000);
-    },ms);
+        await takePhoto(s,serial,'setup');
+      }catch(e){
+        if(serial!==epoch||ticket!==visit)break;
+        if(e.name==='NotAllowedError'){accessNeeded=true;error=errors.NotAllowedError;break;}
+      }
+      if(serial!==epoch||ticket!==visit||row.device.value!==s.deviceId){
+        invalidate(row);break;
+      }
+    }
+    if(serial!==epoch||ticket!==visit)return;
+    const failed=rows.filter(r=>r.error&&available.has(r.device.value));
+    if(failed.length&&!error)error=t('Camera check failed. Use Refresh cameras to try again.')+' '+failed.map(r=>r.heading.textContent).join(' · ');
+    if(active){const status=await post('/pc/cameras/poll',pollBody());if(serial===epoch)liveState=status;}
   }
   const label=(tag,text)=>{const e=document.createElement(tag);e.textContent=t(text);return e;};
   let players=null;let wifiDevices=[],wifiSignature='';const isWifi=s=>s?.deviceId?.startsWith('wifi:');
   const wifiUI=wifiCameraSetup({before:$('cameraSlots'),post,onChange:async()=>{await enumerate();render();}});
-  const previewHelp=label('p','Choose Live preview on a camera to position it. Other images are still setup photos. You can also choose a live view on your phone.');previewHelp.className='hint';$('cameraSlots').before(previewHelp);
+  const previewHelp=label('p','A fresh snapshot appears for each selected camera. Live view is optional.');previewHelp.className='hint';$('cameraSlots').before(previewHelp);
   for(let i=1;i<=4;i++){
     const id='camera-'+i,box=document.createElement('article');box.className='camera-slot';box.dataset.camera=id;
     const heading=document.createElement('h2'),enable=document.createElement('input');enable.type='checkbox';enable.checked=false;
@@ -85,7 +178,7 @@ export function desktopCameras({post}){
     handOwner.dataset.field='hand-owner';handOwner.required=true;handOwner.append(new Option(t('Choose an opponent'),''),new Option('AI 1','ai-1'),new Option('AI 2','ai-2'),new Option('AI 3','ai-3'));handOwner.value='';
     const ownerLabel=label('label','Private hand belongs to *');ownerLabel.className='field';ownerLabel.append(handOwner);ownerLabel.hidden=true;
     const video=document.createElement('video');video.autoplay=true;video.muted=true;video.playsInline=true;video.setAttribute('aria-label',t('Camera preview'));
-    const still=document.createElement('img');still.className='camera-still';still.alt=t('Last camera photo');still.hidden=true;
+    const still=document.createElement('img');still.className='camera-still';still.hidden=true;
     const badge=document.createElement('strong');badge.className='camera-live-badge';badge.hidden=true;
     const preview=document.createElement('button');preview.type='button';preview.className='button primary camera-preview';preview.dataset.action='preview';
     const status=document.createElement('p');status.className='hint';status.setAttribute('role','status');
@@ -98,20 +191,40 @@ export function desktopCameras({post}){
     preview.onclick=()=>showPreview(row);
     device.onchange=()=>{releaseStreams();row.enable.checked=!!row.device.value;row.error='';row.verified=false;row.photo=null;if(row.previewUrl)URL.revokeObjectURL(row.previewUrl);row.previewUrl=null;row.still.removeAttribute('src');render();};enable.onchange=render;name.oninput=render;role.onchange=render;handOwner.onchange=render;
   }
-  function selected(){return rows.filter(r=>r.device.value).map(r=>({id:r.id,deviceId:r.device.value,role:r.role.value,...(r.role.value==='ai_cards'?{owner:players?.count>1?r.handOwner.value:'ai-1'}:{}),label:r.name.value.trim(),enabled:r.enable.checked}));}
-  function fillDevices(){
+  function selected(){return rows.filter(r=>r.device.value).map(r=>({id:r.id,deviceId:r.device.value,deviceName:devices.find(d=>d.deviceId===r.device.value)?.label?.slice(0,120)||'',role:r.role.value,...(r.role.value==='ai_cards'?{owner:players?.count>1?r.handOwner.value:'ai-1'}:{}),label:r.name.value.trim(),enabled:r.enable.checked}));}
+  function fillDevices(reset=false){
+    const detected=devices.filter(d=>d.present!==false);
+    const present=id=>detected.some(d=>d.deviceId===id);
+    const saved=config.preset?.slots?.length?config.preset.slots:config.slots;
+    // Keep edits across polling, permission refresh and step navigation.
+    // Reconcile devices when a new setup starts or the inventory changes.
+    const current=reset?[]:selected().filter(s=>present(s.deviceId));
+    const defaults=active||wanted?null:cameraDefaults(detected,saved,rows.length,current);
+    const reserved=new Set(current.map(s=>s.id));
     for(const r of rows){
       const value=r.device.options.length?r.device.value:config.slots.find(s=>s.id===r.id)?.deviceId||'';
       const options=[new Option(t('Not assigned'),'')];for(const [i,d]of devices.entries())options.push(new Option((d.label||t('Camera')+' '+(i+1))+(d.present===false?' · '+t('Not currently detected'):''),d.deviceId));
       if(value&&!devices.some(d=>d.deviceId===value)){const missing=new Option(t('Camera not connected'),value);missing.disabled=true;options.push(missing);}
       r.device.replaceChildren(...options);r.device.value=value;
+      if(defaults&&!reserved.has(r.id)){
+        const slot=defaults.find(s=>s.id===r.id);
+        r.device.value=slot?.deviceId||'';
+        r.role.value=slot?.role||'table';
+        r.handOwner.value=slot?.owner||'ai-1';
+        r.name.value=slot?.label||'';
+        r.enable.checked=!!slot;
+        r.verified=false;r.error='';r.photo=null;r.still.removeAttribute('src');
+        if(r.previewUrl)URL.revokeObjectURL(r.previewUrl);r.previewUrl=null;
+      }
+      r.box.hidden=!present(r.device.value);
     }
   }
   function render(){
+    previewHelp.textContent=t('A fresh snapshot appears for each selected camera. Live view is optional.');
     const connected=devices.filter(d=>d.present!==false&&!d.deviceId.startsWith('wifi:'));
     const caption=document.createElement('span');caption.id='connectedCameraCaption';caption.textContent=t('Connected computer cameras')+': ';
     inventoryText.replaceChildren(caption,document.createTextNode(connected.length?connected.map((d,i)=>d.label||t('Camera')+' '+(i+1)).join(' · '):t('No cameras detected')));
-    refresh.textContent=t('Refresh cameras');refresh.disabled=working||processing||warming;
+    refresh.textContent=t('Refresh cameras');refresh.disabled=working||processing;
     for(const r of rows){
       const present=devices.some(d=>d.deviceId===r.device.value&&d.present!==false);
       if(!present){if(r.enable.checked&&wanted)r.reconnectEnable=true;r.enable.checked=false;}
@@ -121,13 +234,13 @@ export function desktopCameras({post}){
     const missingOwner=selected().some(s=>s.enabled&&s.role==='ai_cards'&&players?.count>1&&!s.owner);
     const selectedCount=selected().filter(s=>s.enabled).length,readyCount=readyIds().length;
     const expectedCount=active?enabledSlots().length:selectedCount;
-    $('cameraDiscover').disabled=working||processing||warming;$('cameraDiscover').hidden=!accessNeeded;$('cameraDiscover').textContent=t('Allow camera access');
-    $('cameraSave').disabled=missingOwner||working||processing||warming||!selectedCount;$('cameraLoad').disabled=locked||processing||warming||!config.preset?.slots.length;
-    $('cameraStart').disabled=missingOwner||working||processing||warming||!selectedCount||!selected().filter(s=>s.enabled).every(s=>devices.some(d=>d.deviceId===s.deviceId))||(active&&readyCount===selectedCount);
+    $('cameraDiscover').disabled=working||processing;$('cameraDiscover').hidden=!accessNeeded;$('cameraDiscover').textContent=t('Allow camera access');
+    $('cameraSave').disabled=missingOwner||working||processing||!selectedCount;$('cameraLoad').disabled=locked||processing||!config.preset?.slots.length;
+    $('cameraStart').disabled=missingOwner||working||processing||!selectedCount||!selected().filter(s=>s.enabled).every(s=>devices.some(d=>d.deviceId===s.deviceId))||(active&&readyCount===selectedCount);
     $('cameraStart').textContent=t(active?'Retry unavailable cameras':'Enable cameras');
     $('cameraStop').disabled=!active&&!working&&!previewId;
-    $('cameraStatus').textContent=missingOwner?t('Choose the owner of each private camera.'):error?t(error):working||processing?t(activity||'Opening cameras…'):active?t(expectedCount>0&&readyCount===expectedCount?(parallel?'Cameras ready. Photos are taken together when you send.':'Cameras ready. Photos are taken one at a time when you send.'):'Some cameras are unavailable. You can continue without these photos.'):t(notice||'Cameras are optional. You can play with photos from your phone.');
-    $('cameraStatus').dataset.error=String(!!error);
+    $('cameraStatus').textContent=missingOwner?t('Choose the owner of each private camera.'):error?t(error):working||processing?t(activity||'Opening cameras…'):active?t(expectedCount>0&&readyCount===expectedCount?'Cameras ready. Photos are taken one at a time when you send.':'Some cameras are unavailable. You can continue without these photos.'):t(notice||'Cameras are optional. You can play with photos from your phone.');
+    $('cameraStatus').dataset.error=String(!!error);$('cameraStatus').setAttribute('role',error?'alert':'status');
     const assigned=rows.filter(r=>devices.some(d=>d.deviceId===r.device.value));
     const spare=devices.filter(d=>!assigned.some(r=>r.device.value===d.deviceId));
     const empty=rows.filter(r=>!assigned.includes(r));
@@ -135,7 +248,7 @@ export function desktopCameras({post}){
       const present=devices.some(d=>d.deviceId===r.device.value&&d.present!==false);
       const available=present||empty.indexOf(r)<spare.length;
       r.box.dataset.available=String(available);r.box.dataset.connected=String(present);
-      r.heading.textContent=cameraLabel({label:r.name.value,role:r.role.value,owner:players?.count>1?r.handOwner.value:'ai-1'},id=>players?.opponents?.find(p=>p.id===id)?.name||id.replace('ai-','AI '));r.device.disabled=locked||!available;
+      r.heading.textContent=t("Camera")+" "+r.id.split("-").pop()+" · "+cameraLabel({label:r.name.value,role:r.role.value,owner:players?.count>1?r.handOwner.value:'ai-1'},id=>players?.opponents?.find(p=>p.id===id)?.name||id.replace('ai-','AI '));r.device.disabled=locked||!available;
       r.role.disabled=r.name.disabled=r.enable.disabled=r.handOwner.disabled=locked||!present;
       if(players?.opponents?.length&&!players.opponents.some(p=>p.id===r.handOwner.value))r.handOwner.value='';
       r.ownerLabel.hidden=r.role.value!=='ai_cards'||!(players?.count>1);
@@ -146,7 +259,7 @@ export function desktopCameras({post}){
       const wireless=r.device.value.startsWith('wifi:'),showing=(!!stream||wireless)&&previewId===r.id,live=showing&&(wireless||track?.readyState==='live'&&!track.muted)&&performance.now()-r.frameAt<1800;
       r.video.hidden=wireless||!showing||!present;r.still.hidden=!present||(!wireless&&previewId===r.id)||!r.photo;r.box.dataset.role=r.role.value;
       r.badge.hidden=!showing&&!r.photo;r.badge.dataset.live=String(live);r.badge.textContent=t(showing?(live?'Live':'Waiting for a fresh camera frame…'):'Still image · not live');
-      r.preview.disabled=working||processing||warming||!r.device.value||!present;
+      r.still.alt=t('Camera snapshot');r.preview.disabled=working||processing||!r.device.value||!present;
       r.preview.textContent=t(previewId===r.id?'Stop preview':'Open live view');
       const dimensions=track?.readyState==='live'?settings:r.photo;
       r.name.placeholder=cameraLabel({role:r.role.value,owner:players?.count>1?r.handOwner.value:'ai-1'},id=>players?.opponents?.find(p=>p.id===id)?.name||id.replace('ai-','AI '));
@@ -162,8 +275,8 @@ export function desktopCameras({post}){
     const wireless=await post('/pc/wifi-cameras/list').then(r=>r.devices).catch(()=>wifiDevices);if(serial!==enumeration)return;
     wifiDevices=wireless;wifiSignature=JSON.stringify(wifiDevices);devices=[...found.map(d=>({deviceId:d.deviceId,label:d.label||'',present:true})),...wifiDevices].slice(0,32);wifiUI.update(wifiDevices);
     if(!devices.length&&!working&&!processing){notice='No cameras connected. Connect a camera or continue with phone photos.';error='';}
-    for(const r of rows)if(r.device.value&&!devices.some(d=>d.deviceId===r.device.value)){
-      r.verified=false;r.photo=null;if(r.previewUrl)URL.revokeObjectURL(r.previewUrl);r.previewUrl=null;r.still.removeAttribute('src');
+    for(const r of rows)if(r.device.value&&!devices.some(d=>d.deviceId===r.device.value&&d.present!==false)){
+      invalidate(r);
       stopStream(streams.get(r.id));streams.delete(r.id);r.video.srcObject=null;if(previewId===r.id)previewId=null;
     }
     fillDevices();
@@ -172,51 +285,62 @@ export function desktopCameras({post}){
     // Local diagnostics contain labels, never images or persistent device IDs.
     void post('/pc/cameras/discovery',{devices:devices.filter(d=>d.present).map(d=>d.label||'Unnamed camera'),error:failure?.name||null}).catch(()=>{});
   }
-  async function discover(){
+  async function discover(added=null){
     if(!navigator.mediaDevices?.getUserMedia){error='Open the desktop page on this computer to use cameras.';render();return;}
-    if(working||processing||warming)return;
-    const serial=epoch;working=true;error='';notice='';activity='Finding cameras…';accessNeeded=false;render();
+    if(working||processing||!inSetup)return;
+    const ticket=visit;
+    if(!added){attempted.clear();failedInputs.clear();clearSetup();for(const r of rows){r.verified=false;r.verifiedDeviceId=null;}}
+    const serial=epoch;working=true;checking=true;error='';notice='';activity='Finding cameras…';accessNeeded=false;render();
     let temporary,failure,probeExpired=false;
     try{
       // Discovery must never depend on opening the browser's default camera.
       // With permission already granted, enumeration is all that is needed.
-      await enumerate();if(serial!==epoch)return;
+      await previewTask;
+      if(serial!==epoch||ticket!==visit)return;
+      if(streams.size)releaseStreams();
+      if(!added)await enumerate();
+      if(serial!==epoch||ticket!==visit)return;
       const local=devices.filter(d=>!d.deviceId.startsWith('wifi:'));
-      if(!active&&(!local.length||!local.some(d=>d.label))){
+      if(!added&&!active&&(!devices.length||local.length&&!local.some(d=>d.label))){
         activity='Allow camera access in the browser…';render();
-        const request=navigator.mediaDevices.getUserMedia({video:true,audio:false});request.then(s=>{if(probeExpired||serial!==epoch)stopStream(s);},()=>{});
+        releaseStreams();const request=requestCamera(serial,{video:{width:{ideal:640},height:{ideal:360},frameRate:{ideal:12}},audio:false});request.then(s=>{if(probeExpired||serial!==epoch)stopStream(s);},()=>{});
         try{temporary=await deadline(request,30000,'Camera permission is still pending. Allow access, then try again.');}
         catch(e){failure=e;}
-        finally{probeExpired=true;stopStream(temporary);}
+        finally{probeExpired=true;}
         // Permission can reveal devices even when the default camera cannot
         // produce a stream. Always refresh the list after success OR failure.
-        if(serial!==epoch)return;await enumerate();
+        if(serial!==epoch||ticket!==visit)return;await enumerate();
       }
-      if(serial!==epoch)return;
+      if(serial!==epoch||ticket!==visit)return;
+      probe=temporary;temporary=null;
       if(devices.length){
-        notice=failure?'Cameras are listed below. Choose the devices to use; they will be checked when enabled.':'Cameras found. Choose each device and its role below.';
+        notice='Cameras found. Choose each device and its role below.';if(failure)error=errors[failure.name]||failure.message;
         if(failure?.name==='NotAllowedError')error=errors.NotAllowedError;
       }else error=failure?.name==='NotAllowedError'?errors.NotAllowedError:'No cameras connected. Connect a camera or continue with phone photos.';
       accessNeeded=failure?.name==='NotAllowedError'||devices.some(d=>!d.label)||!!failure&&!devices.length&&failure.name!=='NotFoundError';
-    }catch(e){failure=e;if(serial===epoch)error=errors[e.name]||e.message;}
-    finally{stopStream(temporary);if(serial===epoch){working=false;activity='';reportDiscovery(failure);render();}}
+      if(devices.length)await setupPhotos(serial,ticket,added,!!failure);
+    }catch(e){failure=e;if(serial===epoch&&ticket===visit)error=errors[e.name]||e.message;}
+    finally{
+      stopStream(temporary);stopStream(probe);probe=null;checking=false;
+      if(serial===epoch){working=false;activity='';reportDiscovery(failure);render();}
+    }
   }
-  async function save(){config=await post('/pc/cameras/configure',{revision:config.revision,slots:selected()});}
+  async function save(){config=await post('/pc/cameras/configure',{revision:config.revision,slots:selected()});config=await post('/pc/cameras/savePreset',{slots:selected()});}
   function releaseStreams(){
-    if(streams.size)releasedAt=performance.now();
+    
     for(const stream of streams.values())stopStream(stream);streams.clear();previewId=null;
     for(const r of rows)r.video.srcObject=null;
   }
   async function stop(remember=true){
-    const serial=++epoch;active=false;parallel=false;working=true;clearTimeout(timer);
+    const serial=++epoch;active=false;working=true;clearTimeout(timer);
     remotePreview=null;appliedPreview=null;
     if(liveState)liveState={...liveState,count:0,cameras:[],online:false,ready:false};
-    if(remember){wanted=false;for(const r of rows)r.reconnectEnable=false;clearTimeout(recoveryTimer);localStorage.removeItem('tsoup-cameras-enabled');error='';notice='Cameras are optional. You can play with photos from your phone.';}
+    if(remember){wanted=false;for(const r of rows)r.reconnectEnable=false;localStorage.removeItem('tsoup-cameras-enabled');error='';notice='Cameras are optional. You can play with photos from your phone.';}
     releaseStreams();for(const r of rows){r.error='';r.verified=false;}
     render();await post('/pc/cameras/stop',{owner}).catch(()=>{});if(serial===epoch)working=false;render();
   }
   function readyIds(){return rows.filter(r=>r.verified&&!r.error&&enabledSlots().some(s=>s.id===r.id&&s.deviceId===r.verifiedDeviceId&&devices.some(d=>d.deviceId===s.deviceId&&d.present))).map(r=>r.id);}
-  const pollBody=()=>({owner,ready:readyIds(),mode:parallel?'parallel':'sequential',previewVersion:remotePreview?.version});
+  const pollBody=()=>({owner,ready:readyIds(),mode:'sequential',previewVersion:remotePreview?.version});
   async function poll(){
     if(!active||polling)return;polling=true;const serial=epoch;
     try{
@@ -225,109 +349,81 @@ export function desktopCameras({post}){
       // only an explicit Stop cameras removes the rig from the controller.
       const result=await post('/pc/cameras/poll',{...pollBody(),wait:true});if(serial!==epoch)return;liveState=result;
       const previousPreview=remotePreview;remotePreview=result.preview||null;
-      if(previousPreview&&!remotePreview&&previewId===previousPreview.cameraId&&!working&&!processing){if(parallel)previewId=null;else releaseStreams();appliedPreview=null;void primeWarm();}
+      if(previousPreview&&!remotePreview&&previewId===previousPreview.cameraId&&!working&&!processing){releaseStreams();appliedPreview=null;}
       if(result.job&&!processing&&!working){
         processing=true;
         // Keep the owner lease alive while four cameras are opened in turn.
         let renewing=false;
         const heartbeat=setInterval(async()=>{if(renewing||serial!==epoch||!active)return;renewing=true;try{await post('/pc/cameras/poll',pollBody());}catch{}finally{renewing=false;}},2000);
         try{
-          await previewTask;await priming;if(serial!==epoch)return;
+          await previewTask;if(serial!==epoch)return;
           previewId=null;appliedPreview=null;
           const photos=[],failed=[];
-          if(parallel&&!result.job.slots.every(s=>isWifi(s)||streams.get(s.id)?.getVideoTracks().some(t=>t.readyState==='live'&&!t.muted))){parallel=false;releaseStreams();}
           // The ready camera is photographed AFTER the request. No cached still
           // is submitted. Reorder only capture; preserve configured order below.
           const ordered=[...result.job.slots].sort((a,b)=>Number(streams.has(b.id))-Number(streams.has(a.id)));
-          if(parallel){
-            activity='Taking camera photos…';render();
-            const batch=await Promise.allSettled(ordered.map(async s=>({cameraId:s.id,...await takePhoto(s,serial,'capture',false,true)})));
-            for(const [index,r]of batch.entries()){if(r.status==='fulfilled')photos.push(r.value);else if(result.job.trigger==='automatic')failed.push(ordered[index].id);else throw r.reason;}
-          }
-          else for(const [index,s]of ordered.entries()){
+          for(const [index,s]of ordered.entries()){
              activity=t('Taking camera photo')+' '+(index+1)+' / '+result.job.slots.length;render();
-             try{photos.push({cameraId:s.id,...await takePhoto(s,serial,'capture',false,ordered.length===1)});}catch(e){if(result.job.trigger!=='automatic')throw e;failed.push(s.id);}
+             try{photos.push({cameraId:s.id,...await takePhoto(s,serial,'capture')});}catch(e){if(result.job.trigger!=='automatic')throw e;failed.push(s.id);}
            }
           photos.sort((a,b)=>result.job.slots.findIndex(s=>s.id===a.cameraId)-result.job.slots.findIndex(s=>s.id===b.cameraId));
           if(serial===epoch)await post('/pc/cameras/complete',{owner,id:result.job.id,photos,failed});
-        }catch(e){if(serial===epoch){parallel=false;releaseStreams();error=e.message;await post('/pc/cameras/complete',{owner,id:result.job.id,error:true}).catch(()=>{});}}
-        finally{clearInterval(heartbeat);processing=false;activity='';if(serial===epoch){if(readyIds().length<enabledSlots().length)recoverSoon();else void primeWarm();}}
+        }catch(e){if(serial===epoch){releaseStreams();error=e.message;await post('/pc/cameras/complete',{owner,id:result.job.id,error:true}).catch(()=>{});}}
+        finally{clearInterval(heartbeat);processing=false;activity='';}
       }
       render();
-    }catch(e){if(serial===epoch&&active){error=e.message;await stop(false);recoverSoon();}}
+    }catch(e){if(serial===epoch&&active){error=e.message;await stop(false);}}
     finally{polling=false;if(active)timer=setTimeout(poll,10);}
   }
-  async function openCamera(s,serial){
-    // MediaStreamTrack.stop() returns before some Windows USB drivers release
-    // their reservation. A short handover avoids opening the next device early.
-    const handover=200-(performance.now()-releasedAt);if(handover>0)await new Promise(resolve=>setTimeout(resolve,handover));
-    // Do not lower resolution to fit simultaneous USB streams. Retain at least
-    // the individually verified dimensions when probing or reopening a device.
-    const row=rows.find(r=>r.id===s.id),baseline=row?.verifiedDeviceId===s.deviceId?row.photo:null;
-    const width={ideal:3840,...(baseline?{min:baseline.width}:{})},height={ideal:2160,...(baseline?{min:baseline.height}:{})};
-    const modes=[{width,height,frameRate:{ideal:30}},{width,height,frameRate:{ideal:15}}];
-    for(const [index,mode]of modes.entries()){
-      if(serial!==epoch)throw new DOMException('Camera activation cancelled','AbortError');
-      let expired=false;
-      const request=navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:s.deviceId},...mode},audio:false});
-      request.then(stream=>{if(expired||serial!==epoch)stopStream(stream);},()=>{});
-      try{return await deadline(request,8000,'Camera did not start. Reconnect it and retry this camera.');}
-      catch(e){
-        expired=true;
-        if(serial!==epoch||index===modes.length-1||!['NotReadableError','OverconstrainedError','AbortError'].includes(e.name))throw e;
-        await new Promise(resolve=>setTimeout(resolve,400));
-      }
+  async function openCamera(s,serial,kind){
+    if(probe){
+      const stream=probe;probe=null;
+      if(stream.getVideoTracks()[0]?.getSettings?.().deviceId===s.deviceId)return stream;
+      stopStream(stream);
     }
+    // Large boards need detail. A close-up of a hand needs less USB bandwidth.
+    const hand=kind==='capture'&&enabledSlots().length>1&&enabledSlots().some(slot=>slot.id===s.id&&slot.role==='ai_cards');
+    const [width,height]=hand?[1280,720]:kind==='capture'?[3840,2160]:kind==='preview'?[960,540]:[640,360];
+    let expired=false;
+    const request=requestCamera(serial,{video:{deviceId:{exact:s.deviceId},width:{ideal:width,...(hand?{max:width}:{})},height:{ideal:height,...(hand?{max:height}:{})},frameRate:{ideal:12}},audio:false});
+    request.then(stream=>{if(expired||serial!==epoch)stopStream(stream);},()=>{});
+    try{return await deadline(request,8000,'Camera did not start. Reconnect it and retry this camera.');}
+    catch(e){expired=true;throw e;}
   }
-  async function ensureStream(s,serial,coexist=false){
+  const openedDevice=new WeakMap();
+  async function ensureStream(s,serial,kind){
     if(serial!==epoch)throw new DOMException('Camera activation cancelled','AbortError');
     const row=rows.find(r=>r.id===s.id),existing=streams.get(s.id);
-    if(existing?.getVideoTracks().some(t=>t.readyState==='live'&&!t.muted))return existing;
-    if(!coexist)releaseStreams();const started=performance.now(),stream=await openCamera(s,serial);
+    if(kind!=='capture'&&existing?.getVideoTracks().some(t=>t.readyState==='live'&&!t.muted)&&openedDevice.get(existing)===s.deviceId)return existing;
+    releaseStreams();const started=performance.now(),stream=await openCamera(s,serial,kind);
     if(serial!==epoch){stopStream(stream);throw new DOMException('Camera activation cancelled','AbortError');}
-    streams.set(s.id,stream);row.video.srcObject=stream;row.error='';row.frameAt=0;row.videoTime=-1;
+    const actual=stream.getVideoTracks()[0]?.getSettings?.().deviceId;
+    if(actual&&actual!==s.deviceId){stopStream(stream);throw Error('Photo source changed. Check the camera and try again.');}
+    openedDevice.set(stream,s.deviceId);streams.set(s.id,stream);row.video.srcObject=stream;row.error='';row.frameAt=0;row.videoTime=-1;
     const track=stream.getVideoTracks()[0];
-    track.onended=()=>{if(streams.get(s.id)!==stream)return;row.error='Camera interrupted. Reconnecting automatically…';row.verified=false;render();recoverSoon();};
+    track.onended=()=>{if(streams.get(s.id)!==stream)return;invalidate(row);
+      streams.delete(s.id);row.video.srcObject=null;if(previewId===s.id)previewId=null;
+      row.error='Camera disconnected. Reconnect it and enable cameras again.';render();};
     try{await deadline(row.video.play(),4000,'Camera did not deliver a new frame.');if(serial!==epoch)throw new DOMException('Camera activation cancelled','AbortError');}
     catch(e){stopStream(stream);if(streams.get(s.id)===stream){streams.delete(s.id);row.video.srcObject=null;}throw e;}
     row.openCost=performance.now()-started;return stream;
   }
-  function primeWarm(){
-    if(priming||parallel||!active||!wanted||working||processing||previewId||remotePreview)return priming;
-    const candidates=enabledSlots().filter(s=>!isWifi(s)&&readyIds().includes(s.id)).sort((a,b)=>(rows.find(r=>r.id===b.id)?.openCost||0)-(rows.find(r=>r.id===a.id)?.openCost||0));
-    const target=candidates[0];if(!target||streams.get(target.id)?.getVideoTracks().some(t=>t.readyState==='live'&&!t.muted))return null;
-    const serial=epoch;warming=true;render();
-    const task=(async()=>{try{await ensureStream(target,serial);}catch(e){if(serial===epoch){const r=rows.find(r=>r.id===target.id);r.error=errors[e.name]||e.message;r.verified=false;recoverSoon();}}finally{warming=false;priming=null;render();}})();
-    priming=task;return task;
-  }
-  async function checkParallel(serial){
-    activity='Checking whether cameras can work together…';render();
-    try{
-      for(const s of enabledSlots().filter(s=>!isWifi(s)))await ensureStream(s,serial,true);
-      // Successful opening alone is not enough: all selected sources must
-      // deliver fresh, full-resolution frames while the others remain open.
-      for(let pass=0;pass<2;pass++){
-        for(const s of enabledSlots().filter(s=>!isWifi(s))){
-          const r=rows.find(r=>r.id===s.id),track=streams.get(s.id).getVideoTracks()[0];
-          const p=await jpegFrom(r.video,track);
-          if(p.width<r.photo.width||p.height<r.photo.height)throw Error('Parallel capture changed resolution');
-        }
-      }
-      if(serial!==epoch)return false;parallel=true;return true;
-    }catch{if(serial===epoch){parallel=false;releaseStreams();}return false;}
-  }
-  async function takePhoto(s,serial,kind,keepPreview=false,keepWarm=false){
+  
+  async function takePhoto(s,serial,kind,keepPreview=false){
     const row=rows.find(r=>r.id===s.id);let stream;
     try{
       if(isWifi(s)){
+        if(streams.size)releaseStreams();
         const photo=await post('/pc/wifi-cameras/capture',{deviceId:s.deviceId,preview:kind==='preview'});
         if(serial!==epoch)throw new DOMException('Camera activation cancelled','AbortError');
         const blob=new Blob([Uint8Array.from(atob(photo.base64),c=>c.charCodeAt(0))],{type:'image/jpeg'});
         if(row.previewUrl)URL.revokeObjectURL(row.previewUrl);row.previewUrl=URL.createObjectURL(blob);row.still.src=row.previewUrl;
+        if(kind!=='preview')await row.still.decode();
+        if(serial!==epoch)throw new DOMException('Camera activation cancelled','AbortError');
         if(kind!=='preview'||!row.photo)row.photo={width:photo.width,height:photo.height,capturedAt:photo.capturedAt,kind};
-        row.frameAt=performance.now();row.verified=true;row.verifiedDeviceId=s.deviceId;row.error='';if(keepPreview)previewId=s.id;return photo;
+        row.frameAt=performance.now();row.verified=true;row.verifiedDeviceId=s.deviceId;row.error='';failedInputs.delete(s.deviceId);if(keepPreview)previewId=s.id;return photo;
       }
-      stream=await ensureStream(s,serial);
+      stream=await ensureStream(s,serial,keepPreview?'preview':kind);
       if(serial!==epoch)throw new DOMException('Camera activation cancelled','AbortError');
       row.error='';render();
       const track=stream.getVideoTracks()[0];
@@ -336,32 +432,37 @@ export function desktopCameras({post}){
       row.photo={width:photo.width,height:photo.height,capturedAt:photo.capturedAt,kind};
       if(row.previewUrl)URL.revokeObjectURL(row.previewUrl);
       row.previewUrl=URL.createObjectURL(blob);row.still.src=row.previewUrl;
-      await row.still.decode().catch(()=>{});
+      await row.still.decode();
       if(serial!==epoch)throw new DOMException('Camera activation cancelled','AbortError');
-      row.verified=true;row.verifiedDeviceId=s.deviceId;row.error='';
+      row.verified=true;row.verifiedDeviceId=s.deviceId;row.error='';failedInputs.delete(s.deviceId);
       if(keepPreview)previewId=s.id;
       return photo;
     }catch(e){
-      if(serial===epoch){row.error=errors[e.name]||e.message;row.verified=false;if(e.name==='NotAllowedError')permissionBlocked=true;}
+      if(serial===epoch){failedInputs.add(s.deviceId);invalidate(row);row.error=errors[e.name]||e.message;}
       throw e;
     }finally{
-      if((!keepWarm&&!keepPreview)||serial!==epoch||row.error){if(stream?.getTracks().some(t=>t.readyState==='live'))releasedAt=performance.now();stopStream(stream);if(streams.get(s.id)===stream){streams.delete(s.id);row.video.srcObject=null;}}
+      if(!keepPreview||serial!==epoch||row.error){stopStream(stream);if(streams.get(s.id)===stream){streams.delete(s.id);row.video.srcObject=null;}}
       render();
     }
   }
   async function showPreview(row,remote=false){
-    if(working||processing||warming||!row.device.value||!devices.some(d=>d.deviceId===row.device.value))return;
+    if(working||processing||!row.device.value||!devices.some(d=>d.deviceId===row.device.value))return;
     const closing=previewId===row.id&&!remote;
     if(!remote&&active&&remotePreview){remotePreview=await post('/pc/cameras/previewSwitch',{owner,cameraId:closing?null:row.id}).catch(()=>null);appliedPreview=null;}
-    if(closing){if(parallel)previewId=null;else releaseStreams();render();void primeWarm();return;}
+    if(closing){
+      working=true;
+      try{await takePhoto(selected().find(s=>s.id===row.id),epoch,'setup',true);}
+      catch{/* takePhoto clears an unavailable image and reports the error. */}
+      finally{working=false;releaseStreams();render();}return;
+    }
     if(previewId===row.id&&(isWifi(selected().find(s=>s.id===row.id))||streams.get(row.id)?.getVideoTracks().some(t=>t.readyState==='live'&&!t.muted)))return;
     const serial=epoch;working=true;error='';activity='Opening camera preview…';render();
     try{await takePhoto(selected().find(s=>s.id===row.id),serial,'setup',true);}
     catch(e){if(serial===epoch)error=errors[e.name]||e.message;}
-    finally{if(serial===epoch){working=false;activity='';render();if(!remote&&!row.video.hidden)row.box.scrollIntoView({block:'start'});}}
+    finally{if(serial===epoch){working=false;activity='';render();if(!remote&&!inSetup)releaseStreams();else if(!remote&&!row.video.hidden)row.box.scrollIntoView({block:'start'});}}
   }
   async function streamPreview(){
-    if(!remotePreview||!active||working||processing||warming||streamingPreview)return;
+    if(!remotePreview||!active||working||processing||streamingPreview)return;
     const command=remotePreview,serial=epoch;streamingPreview=true;
     try{
       const row=rows.find(r=>r.id===command.cameraId);if(!row)throw Error('Choose an enabled camera.');
@@ -375,22 +476,22 @@ export function desktopCameras({post}){
   }
   const previewTimer=setInterval(()=>{
     if(previewId){const row=rows.find(r=>r.id===previewId);if(row.video.currentTime!==row.videoTime&&row.video.readyState>=2){row.videoTime=row.video.currentTime;row.frameAt=performance.now();}render();}
-    if(previewId&&!remotePreview&&!working&&!processing&&!warming&&!streamingPreview){
+    if(previewId&&!remotePreview&&!working&&!processing&&!streamingPreview){
       const slot=selected().find(s=>s.id===previewId);
       if(isWifi(slot)){streamingPreview=true;const task=takePhoto(slot,epoch,'preview',true).catch(e=>{error=e.message;previewId=null;}).finally(()=>{streamingPreview=false;render();});previewTask=task;return;}
     }
     if(!streamingPreview){const task=streamPreview();previewTask=task;void task.finally(()=>{if(previewTask===task)previewTask=null;});}
   },180);
-  async function start(auto=false){
-    if(working||processing||warming)return;
-    if(!auto){wanted=true;permissionBlocked=false;}clearTimeout(recoveryTimer);
+  async function start(auto=false,returned=null,confirmOnly=false){
+    if(working||processing)return;
+    if(!auto){wanted=true;}
     const serial=++epoch;working=true;error='';notice='';activity='';render();
     let openingRow;
     try{
       if(!navigator.mediaDevices?.getUserMedia)throw Error('Open the desktop page on this computer to use cameras.');
-      const testTogether=!active||readyIds().length<enabledSlots().length;
+      
       if(!active){
-        parallel=false;
+        
         if(!auto)await save();
         if(serial!==epoch)return;
         await post('/pc/cameras/claim',{owner,revision:config.revision});
@@ -401,15 +502,15 @@ export function desktopCameras({post}){
       if(serial!==epoch)return;
       releaseStreams();
       for(const [index,s]of enabledSlots().entries()){
-        if(readyIds().includes(s.id))continue;
+        if(confirmOnly||readyIds().includes(s.id)||returned&&!returned.has(s.deviceId))continue;
         const row=rows.find(r=>r.id===s.id);openingRow=row;
         activity=t('Checking camera')+' '+(index+1)+' / '+enabledSlots().length;row.error='';row.verified=false;render();
         try{
-          await takePhoto(s,serial,'setup',false,true);
+          await takePhoto(s,serial,'setup');
           if(serial!==epoch)return;
         }catch(e){
           if(serial!==epoch)return;
-          if(e.name==='NotAllowedError')permissionBlocked=true;
+          
           stopStream(streams.get(s.id));streams.delete(s.id);row.video.srcObject=null;row.error=errors[e.name]||e.message;
         }
         render();
@@ -417,7 +518,7 @@ export function desktopCameras({post}){
       if(serial!==epoch)return;
       const failed=rows.filter(r=>r.error&&config.slots.some(s=>s.id===r.id&&s.enabled));
       if(failed.length)error=failed.map(r=>(r.name.value.trim()||devices.find(d=>d.deviceId===r.device.value)?.label||r.heading.textContent)+': '+t(r.error)).join(' · ');
-      if(!failed.length&&testTogether)await checkParallel(serial);
+      
       if(serial!==epoch)return;
       if(readyIds().length){
         // Publish readiness before the UI invites the handset to send. A previous
@@ -428,19 +529,20 @@ export function desktopCameras({post}){
       }
       else{active=false;clearTimeout(timer);await post('/pc/cameras/stop',{owner}).catch(()=>{});}
     }catch(e){if(serial===epoch){
-      const detail=errors[e.name]||e.message;
+      if(e.name==='NotReadableError'){wanted=false;}const detail=errors[e.name]||e.message;
       error=openingRow?(openingRow.name.value.trim()||devices.find(d=>d.deviceId===openingRow.device.value)?.label||openingRow.heading.textContent)+': '+t(detail):detail;
       await stop(false);if(openingRow)openingRow.error=detail;
     }}
-    finally{if(serial===epoch){working=false;activity='';}render();if(wanted&&readyIds().length<config.slots.filter(s=>s.enabled).length)recoverSoon(8000);else void primeWarm();}
+    finally{if(serial===epoch){working=false;activity='';}render();}
   }
-  $('cameraDiscover').onclick=discover;$('cameraStart').onclick=()=>start();$('cameraStop').onclick=()=>stop();
+  $('cameraDiscover').onclick=()=>discover();$('cameraStart').onclick=()=>start();$('cameraStop').onclick=()=>stop();
   $('cameraSave').onclick=async()=>{working=true;error='';render();try{config=await post('/pc/cameras/savePreset',{slots:selected()});notice='Camera settings saved. Load them when setting up another match.';}catch(e){error=e.message;}finally{working=false;render();}};
   $('cameraLoad').onclick=async()=>{
-    if(working||active||processing||warming)return;working=true;error='';render();
+    if(working||active||processing)return;working=true;error='';render();
     try{config=await post('/pc/cameras/config');await enumerate();applySlots(config.preset?.slots||[],true);const missing=(config.preset?.slots||[]).filter(s=>!devices.some(d=>d.deviceId===s.deviceId)).length;
       notice=missing?'Some saved cameras are not connected. Only connected cameras were selected.':'Saved camera settings loaded. Enable cameras to use them.';
     }catch(e){error=e.message;}finally{working=false;render();}
+    if(!error&&inSetup)await discover();
   };
   function applySlots(slots,onlyPresent=false){
     for(const [index,r]of rows.entries()){
@@ -449,18 +551,46 @@ export function desktopCameras({post}){
       if(r.previewUrl)URL.revokeObjectURL(r.previewUrl);r.previewUrl=null;r.still.removeAttribute('src');
     }
   }
-  async function reset(){await initialized;await stop();config=await post('/pc/cameras/config');config=await post('/pc/cameras/configure',{revision:config.revision,slots:[]});applySlots([]);fillDevices();render();}
-  async function enter(){await initialized;await discover();}
-  navigator.mediaDevices?.addEventListener('devicechange',()=>{clearTimeout(deviceTimer);deviceTimer=setTimeout(()=>enumerate().then(()=>{for(const r of rows)if(!devices.some(d=>d.deviceId===r.verifiedDeviceId&&d.present))r.verified=false;reportDiscovery();render();recoverSoon();}).catch(()=>{}),600);});
-  function resume(){if(!wanted)return;if(active)void poll();recoverSoon(100);}
+  async function reset(){await initialized;await stop();config=await post('/pc/cameras/config');fillDevices(true);render();}
+  async function enter(){
+    if(inSetup)return;
+    inSetup=true;const ticket=++visit;clearSetup();
+    await initialized;
+    // Wait only for an already running operation. Never retry a failed open.
+    while(ticket===visit&&(working||processing||checking))await new Promise(r=>setTimeout(r,60));
+    if(ticket===visit&&inSetup)await discover();
+  }
+  function leave(){
+    if(inSetup){
+      inSetup=false;visit++;
+      if(!remotePreview&&previewId&&!processing)releaseStreams();
+      clearSetup();
+    }
+    wifiUI.leave();
+  }
+  async function changedDevices(){
+    // Opening a USB camera itself may fire devicechange. Only a genuinely
+    // absent device becoming present again warrants another connection.
+    const before=new Set(devices.filter(d=>d.present!==false).map(d=>d.deviceId));
+    if(checking||working||processing){deviceTimer=setTimeout(changedDevices,600);return;}
+    await enumerate();reportDiscovery();render();
+    const added=new Set(devices.filter(d=>d.present!==false&&!before.has(d.deviceId)).map(d=>d.deviceId));
+    if(!added.size)return;
+    for(const id of failedInputs)added.delete(id);
+    if(active&&wanted&&enabledSlots().some(s=>added.has(s.deviceId)))await start(true,added);
+    else if(inSetup&&!active&&[...added].some(id=>!attempted.has(id)))await discover(added);
+  }
+  navigator.mediaDevices?.addEventListener('devicechange',()=>{
+    clearTimeout(deviceTimer);deviceTimer=setTimeout(()=>changedDevices().catch(e=>{error=e.message;render();}),600);
+  });
+  function resume(){if(active)void poll();}
+  
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume();});
   document.addEventListener('resume',resume);window.addEventListener('pageshow',resume);window.addEventListener('focus',resume);
-  window.addEventListener('pagehide',()=>{++epoch;active=false;clearTimeout(timer);clearTimeout(recoveryTimer);clearInterval(previewTimer);remotePreview=null;releaseStreams();for(const r of rows)if(r.previewUrl)URL.revokeObjectURL(r.previewUrl);fetch('/pc/cameras/stop',{method:'POST',headers:{'content-type':'application/json','x-game-desktop':'1'},body:JSON.stringify({owner}),keepalive:true}).catch(()=>{});});
+  window.addEventListener('pagehide',()=>{++epoch;active=false;clearTimeout(timer);clearInterval(previewTimer);remotePreview=null;releaseStreams();for(const r of rows)if(r.previewUrl)URL.revokeObjectURL(r.previewUrl);fetch('/pc/cameras/stop',{method:'POST',headers:{'content-type':'application/json','x-game-desktop':'1'},body:JSON.stringify({owner}),keepalive:true}).catch(()=>{});});
   const initialized=post('/pc/cameras/config').then(async c=>{
     config=c;for(const s of c.slots){const r=rows.find(r=>r.id===s.id);r.role.value=s.role;r.handOwner.value=s.owner||'ai-1';r.name.value=s.label;r.enable.checked=s.enabled;}
-    fillDevices();render();
-    if(localStorage.getItem('tsoup-cameras-enabled')==='1'&&c.slots.some(s=>s.enabled))await start(true);
-    else if(navigator.mediaDevices?.enumerateDevices){
+    if(navigator.mediaDevices?.enumerateDevices){
       // Display already-permitted devices on arrival without opening a stream
       // or prompting for camera access. The Find button handles first permission.
       await enumerate();reportDiscovery();render();
@@ -468,5 +598,7 @@ export function desktopCameras({post}){
   }).catch(e=>{error=e.message;render();});
   return {update(state){liveState=state;players=state?.players||players;
     if(state?.wifiDevices){const signature=JSON.stringify(state.wifiDevices);if(signature!==wifiSignature){wifiSignature=signature;wifiDevices=state.wifiDevices;devices=[...devices.filter(d=>!isWifi(d)),...wifiDevices];fillDevices();wifiUI.update(wifiDevices);}}
-    render();},initialized,stop,reset,enter,leave:()=>wifiUI.leave(),get selection(){const slots=selected().filter(s=>s.enabled);return {count:slots.length,ready:active&&!working&&!processing&&!warming&&slots.length>0&&readyIds().length===slots.length&&!!liveState?.ready};},get busy(){return working||processing||warming;}};
+    render();},initialized,stop,reset,enter,leave,confirmSelection:()=>start(false,null,true),get selection(){const slots=selected().filter(s=>s.enabled);const checked=slots.length>0&&slots.every(s=>rows.some(r=>r.id===s.id&&r.verified&&!r.error&&r.verifiedDeviceId===s.deviceId)&&
+      devices.some(d=>d.present!==false&&d.deviceId===s.deviceId)&&(s.role!=='ai_cards'||!!s.owner));
+    return {checked,count:slots.length,ready:active&&!working&&!processing&&slots.length>0&&readyIds().length===slots.length&&!!liveState?.ready};},get busy(){return working||processing;}};
 }

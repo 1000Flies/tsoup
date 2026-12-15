@@ -13,7 +13,7 @@ export function cameraSlots(value){
     if(!s||!/^camera-[1-4]$/.test(s.id)||typeof s.deviceId!=='string'||!s.deviceId||s.deviceId.length>512||
       !['table','ai_cards'].includes(s.role)||typeof s.label!=='string'||s.label.length>80||typeof s.enabled!=='boolean')throw fail('Check the camera settings.',400);
     if(s.owner!=null&&!['ai-1','ai-2','ai-3'].includes(s.owner))throw fail('Choose the owner of this private hand.',400);
-    return {id:s.id,deviceId:s.deviceId,role:s.role,...(s.role==='ai_cards'?{owner:s.owner||'ai-1'}:{}),label:s.label.trim(),enabled:s.enabled};
+    return {id:s.id,deviceId:s.deviceId,...(typeof s.deviceName==='string'&&s.deviceName?{deviceName:s.deviceName.slice(0,120)}:{}),role:s.role,...(s.role==='ai_cards'?{owner:s.owner||'ai-1'}:{}),label:s.label.trim(),enabled:s.enabled};
   });
   if(new Set(slots.map(s=>s.id)).size!==slots.length||new Set(slots.map(s=>s.deviceId)).size!==slots.length)throw fail('Choose each camera only once.',400);
   return slots;
@@ -32,24 +32,34 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
   const active=()=>config.slots.filter(s=>s.enabled);
   const alive=()=>!!owner&&now()-owner.seen<leaseMs;
   const preview=cameraPreview({now,current,slots:active,online:alive,wake,busy:()=>!!pending});
+  const cameraScope=randomUUID();
+  const describeCamera=({id,deviceId,deviceName,label,role,owner})=>({
+    id,label,role,owner,deviceName,deviceKey:createHash('sha256').update(cameraScope).update(deviceId).digest('hex').slice(0,20)
+  });
   function view(){
     const online=alive(),configured=active(),using=online?configured:[];
     // Remembered assignments are not a request to use cameras. Only a live
     // desktop owner opts in; stopping it or losing its lease restores phone-only play.
-    return {revision:config.revision,configuredCount:configured.length,count:using.length,online,
-      mode:online?owner.mode:'sequential',captureTimeoutMs:online&&owner.mode==='sequential'?Math.max(timeoutMs,5000+using.length*20000):timeoutMs,
+    return {tableOnly:true,handOnly:true,allHands:true,revision:config.revision,configuredCount:configured.length,count:using.length,online,
+      mode:'sequential',captureTimeoutMs:online?Math.max(timeoutMs,5000+using.length*20000):timeoutMs,
       ready:using.length>0&&using.every(s=>owner.ready.includes(s.id)&&(!s.deviceId.startsWith("wifi:")||remoteAvailable(s.deviceId))),
-      missingCameras:configured.filter(s=>!online||!owner.ready.includes(s.id)||(s.deviceId.startsWith('wifi:')&&!remoteAvailable(s.deviceId))).map(({id,label,role,owner})=>({id,label,role,owner})),
-      cameras:using.filter(s=>owner.ready.includes(s.id)&&(!s.deviceId.startsWith("wifi:")||remoteAvailable(s.deviceId))).map(({id,label,role,owner})=>({id,label,role,owner})),configuredCameras:configured.map(({id,label,role,owner})=>({id,label,role,owner}))};
+      missingCameras:configured.filter(s=>!online||!owner.ready.includes(s.id)||(s.deviceId.startsWith('wifi:')&&!remoteAvailable(s.deviceId))).map(describeCamera),
+      cameras:using.filter(s=>owner.ready.includes(s.id)&&(!s.deviceId.startsWith("wifi:")||remoteAvailable(s.deviceId))).map(describeCamera),configuredCameras:configured.map(describeCamera)};
   }
   function checkMatch(d){const s=current();if(d.session!==s.matchId||d.revision!==s.revision)throw fail('STALE');if(s.busy)throw fail('BUSY');if(['lobby','preparing','finished'].includes(s.phase))throw fail('PHASE');}
   function checkOwner(d){if(!alive()||owner.id!==d.owner)throw fail('Camera connection expired. Enable cameras on the computer.');owner.seen=now();}
   function rejectPending(message){if(pending){clearTimeout(pending.timer);pending.reject(fail(message));pending=null;}}
-  function signature(d){return JSON.stringify([d.session,d.revision,d.trigger,d.cameraId||null,d.audience||null,d.kind||null]);}
+  function signature(d){return JSON.stringify([d.session,d.revision,d.trigger,d.cameraId||null,d.audience||null,d.kind||null,d.tableOnly===true,d.handOnly===true,d.requestEvent||null]);}
   function known(d){const previous=completed.get(d.id);if(previous&&previous.key!==signature(d))throw fail('CAPTURE_CHANGED');return previous?.result;}
   const pollResult=()=>({job:pending&&!pending.processing?{id:pending.id,trigger:pending.trigger,slots:pending.slots}:null,preview:preview.command(),...view()});
   return {
-    view,config:()=>structuredClone({...config,preset}),
+    view(){
+      const status=view();
+      if(status.count&&status.configuredCameras.some(c=>c.role==='ai_cards')){
+        const game=current?.()||{};status.moveRecipient=actorFor(game,{kind:game.phase==='input'?'info':'finish'});
+      }
+      return status;
+    },config:()=>structuredClone({...config,preset}),
     cancelCapture(d){if(pending&&pending.id===d.captureId&&pending.session===d.session)rejectPending('CANCELLED');return {ok:true};},
     previewStart:d=>preview.start(d),previewRead:d=>preview.read(d),previewStop:d=>preview.stop(d),
     previewFrame(d){checkOwner(d);return preview.publish(d);},
@@ -78,14 +88,14 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
       if(closed||saving||!idPattern.test(d.owner))throw fail('Check the camera settings.',400);
       if(d.revision!==config.revision)throw fail('Camera settings changed. Reload this page.');
       if(alive()&&owner.id!==d.owner)throw fail('Cameras are already open in another tab.');
-      rejectPending('Camera connection changed. Try sending again.');owner={id:d.owner,seen:now(),ready:[],mode:'parallel'};wake();return this.config();
+      rejectPending('Camera connection changed. Try sending again.');owner={id:d.owner,seen:now(),ready:[]};wake();return this.config();
     },
     poll(d){
       // A throttled or resumed tab may renew its own expired lease, but can
       // never take it away from another tab which has since claimed the rig.
       if(!closed&&owner?.id===d.owner)owner.seen=now();
       checkOwner(d);owner.ready=Array.isArray(d.ready)?d.ready.filter(id=>active().some(s=>s.id===id)):[];
-      if(['parallel','sequential'].includes(d.mode))owner.mode=d.mode;
+      
       return pollResult();
     },
     async wait(d){
@@ -96,6 +106,10 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
     stop(d){if(owner?.id===d.owner){owner=null;preview.stop();rejectPending('Cameras stopped. Send the message again.');wake();}return {ok:true};},
     async capture(d){
       if(!d||!idPattern.test(d.id)||!['automatic','extra'].includes(d.trigger))throw fail('BAD_CAPTURE',400);
+      if((d.cameraRevision!=null&&d.cameraRevision!==config.revision)||(d.deviceKey!=null&&!active().some(s=>s.id===d.cameraId&&describeCamera(s).deviceKey===d.deviceKey)))throw fail('Photo source changed. Check the camera and try again.');
+      if(d.tableOnly!==undefined||d.handOnly!==undefined){
+        if((d.tableOnly!==undefined&&d.handOnly!==undefined)||!(d.tableOnly===true||d.handOnly===true)||d.trigger!=='automatic'||!['finish','declare','next','react','info','continue','decline'].includes(d.kind))throw fail('BAD_CAPTURE',400);
+      }
       if(d.cameraId!=null&&(d.trigger!=='extra'||!active().some(s=>s.id===d.cameraId&&(s.role==='table'||d.audience===(s.owner||'ai-1')))||!['public',...(current().players?.opponents?.map(p=>p.id)||['ai-1'])].includes(d.audience)))throw fail('BAD_CAPTURE',400);
       if(d.audience!=null&&!d.cameraId&&(d.trigger!=='automatic'||!['public',...(current().players?.opponents?.map(p=>p.id)||['ai-1'])].includes(d.audience)))throw fail('BAD_CAPTURE',400);
       const old=known(d);if(old)return old;
@@ -106,13 +120,31 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
       if(d.kind!=null&&!['setup','prepare','declare','react','finish','continue','info','next','decline','correct'].includes(d.kind))throw fail('BAD_CAPTURE',400);
       const state=current(),setup=tableSetupActive(state);
       const recipient=setup?(d.audience||'public'):actorFor(state,{kind:d.kind||(state.phase==='handover'?'next':'finish')});
-      const requested=d.cameraId?active().filter(s=>s.id===d.cameraId):active().filter(s=>s.role==='table'||(setup&&recipient==='public')||(s.owner||'ai-1')===recipient);
+      if(d.requestEvent!==undefined){
+        const role=state.reply?.photoRequest;
+        const seat=actorFor(state,{kind:'info'});
+        const slot=active().find(s=>s.id===d.cameraId);
+        if(!slot||setup||d.trigger!=='extra'||state.phase!=='input'||state.turnFlow?.owner!=='ai'||
+           !state.lastEventId||d.requestEvent!==state.lastEventId||state.speakerId!==seat||
+           !(role==='table'&&slot.role==='table'&&d.audience==='public'||
+             role==='hand'&&slot.role==='ai_cards'&&slot.owner===seat&&d.audience===seat))throw fail('STALE');
+      }
+      const sharedAction=!setup&&d.trigger==='automatic'&&['finish','declare','next','react','info','continue','decline'].includes(d.kind)?d.kind:null;
+      const seats=state.players?.opponents?.map(p=>p.id)||['ai-1'];
+      const requested=active().filter(s=>{
+        if(d.cameraId)return s.id===d.cameraId;
+        if(s.role==='table')return !d.handOnly;
+        if(d.tableOnly)return false;
+        if(sharedAction)return s.role==='ai_cards'&&seats.includes(s.owner||'ai-1');
+        return (!d.handOnly&&setup&&recipient==='public')||(s.owner||'ai-1')===recipient;
+      });
       const available=s=>owner.ready.includes(s.id)&&(!s.deviceId.startsWith('wifi:')||remoteAvailable(s.deviceId));
       const slots=d.trigger==='automatic'?requested.filter(available):requested;
+      if(sharedAction&&slots.length!==requested.length)throw fail('Check the camera connection.');
       if(!slots.length)return {photos:[],trigger:d.trigger};
       if(!slots.every(s=>owner.ready.includes(s.id)&&(!s.deviceId.startsWith('wifi:')||remoteAvailable(s.deviceId))))throw fail('Cameras are not ready. Enable them on the computer.');
       let resolve,reject;const promise=new Promise((yes,no)=>{resolve=yes;reject=no;});
-      const job={...d,slots,key:signature(d),promise,resolve,reject,started:now(),processing:false};
+      const job={...d,sharedAction,slots,key:signature(d),promise,resolve,reject,started:now(),processing:false};
       job.timer=setTimeout(()=>{if(pending===job)rejectPending('Camera capture timed out. Keep the desktop page open and try again.');},view().captureTimeoutMs);
       pending=job;wake();return promise;
     },
@@ -124,6 +156,7 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
       if(d.error){rejectPending('A camera could not take a photo. Check the cameras on the computer.');return {ok:false};}
       const failed=d.failed||[];
       if(!Array.isArray(failed)||new Set(failed).size!==failed.length||failed.some(id=>!job.slots.some(s=>s.id===id))||failed.length&&job.trigger!=='automatic')throw fail('Incomplete camera capture.',400);
+      if(job.sharedAction&&failed.length){rejectPending('A camera could not take a photo. Check the cameras on the computer.');return {ok:false};}
       const slots=job.slots.filter(s=>!failed.includes(s.id));
       if(!Array.isArray(d.photos)||d.photos.length!==slots.length||new Set(d.photos.map(p=>p.cameraId)).size!==slots.length)throw fail('Incomplete camera capture.',400);
       // Validate every image before persisting any of the batch.
@@ -140,12 +173,13 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
         for(const {slot,bytes,capturedAt}of images.sort((a,b)=>slots.indexOf(a.slot)-slots.indexOf(b.slot))){
           const id=createHash('sha256').update(job.id+':'+slot.id).digest('hex').slice(0,32);
           const source={source:'camera',cameraId:slot.id,label:slot.label,role:slot.role,...(slot.role==='ai_cards'?{owner:slot.owner||'ai-1'}:{}),trigger:job.trigger,captureId:job.id,capturedAt,session:job.session,revision:job.revision};
+          if(job.sharedAction)source.sharedAction=job.sharedAction;
           if(job.trigger==='extra')source.manual=true;
           if(job.cameraId)Object.assign(source,{manual:true,audience:job.audience,handCandidate:slot.role==='table'&&job.audience!=='public'});
           const receipt=await savePhoto(id,bytes,source);photos.push({id,receipt});
         }
         checkMatch(job);if(pending!==job)throw fail('CAPTURE_EXPIRED');
-        const result={photos,trigger:job.trigger,...(failed.length?{skipped:job.slots.filter(s=>failed.includes(s.id)).map(({id,label,role,owner})=>({id,label,role,owner}))}:{})};completed.set(job.id,{key:job.key,result});if(completed.size>100)completed.delete(completed.keys().next().value);
+        const result={photos,trigger:job.trigger,...(failed.length?{skipped:job.slots.filter(s=>failed.includes(s.id)).map(describeCamera)}:{})};completed.set(job.id,{key:job.key,result});if(completed.size>100)completed.delete(completed.keys().next().value);
         clearTimeout(job.timer);pending=null;job.resolve(result);return {ok:true};
       }catch(e){if(pending===job)rejectPending(e.status?e.message:'Photos could not be saved. Try again.');throw e;}
     },

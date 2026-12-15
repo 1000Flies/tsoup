@@ -1,14 +1,31 @@
 # tsoup! for ChatGPT Desktop on Windows
 
-Open **Codex → This computer** and paste one message below. Allow the requested download and installation. You don't need a GitHub account or a separate Git installation. If your desktop app asks for a restart, reopen it and select **@tsoup!** in a new chat.
+## Install the ZIP
 
-## Install
+1. [Download the ChatGPT ZIP](https://github.com/1000Flies/tsoup/releases/latest) under **Assets**. Keep it zipped.
+2. Open [Plugins in ChatGPT](https://chatgpt.com/plugins) on the web. Choose **Add ZIP file** or **Add → Upload plugin archive**. Select the ZIP and confirm.
+3. In ChatGPT Desktop, sign in to the same account and workspace. Install or enable **tsoup!** if prompted.
+4. Choose **Codex → This computer**. In a new chat, send **Open tsoup!**
+
+[Get a prepared game](https://github.com/1000Flies/tsoup-games/releases/tag/prepared-games-tsoup%21) and import it in **Library**. You can also start from your own rules.
+
+## Update the ZIP
+
+Save your match and close the table. Download the current ZIP. In Plugins on the web, open the existing plugin and choose **Edit → Upload new version** if available. Restart Desktop and use a new chat. Check the version in the browser footer.
+
+## Alternative installation via the GitHub marketplace
+
+Use this method only if you prefer a marketplace installation. Keep using the same method for updates.
+
+Open **Codex → This computer** and paste one message below. Allow the requested download and installation. You don't need a GitHub account or a separate Git installation. If your desktop app asks for a restart, reopen it and send **Open tsoup!** in a new chat.
+
+### Marketplace install
 
 ```text
 Install tsoup! for me on this Windows PC. Follow the Install procedure at https://raw.githubusercontent.com/1000Flies/tsoup/main/CHATGPT-INSTALL.md using the official 1000Flies/tsoup repository. Handle the files and commands for me. If Git is missing, use the ZIP method. Confirm the installed version.
 ```
 
-## Update
+### Marketplace update
 
 Save and close your table first.
 
@@ -38,4 +55,4 @@ For a new install, put the staged folder at the managed source path above, only 
 
 ### Complete installation
 
-Run `codex plugin add tsoup-workbench-lab@tsoup-workbench-lab --json`. Check command results, installedPath and version against the downloaded manifest. Report an unchanged version as already current. Distinguish installed files from a running plugin. If tools are available, verify tool discovery and a harmless manual_url call. Otherwise explain how to open a fresh Codex chat and select @tsoup!. Do not start a match.
+Run `codex plugin add tsoup-workbench-lab@tsoup-workbench-lab --json`. Check command results, installedPath and version against the downloaded manifest. Report an unchanged version as already current. Distinguish installed files from a running plugin. If tools are available, verify tool discovery and a harmless manual_url call. Otherwise explain how to open a fresh Codex chat and send **Open tsoup!**. Do not start a match.
