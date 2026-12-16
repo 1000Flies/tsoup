@@ -9,7 +9,13 @@
 
 ## Updating
 
-Save your match and close the table. Install the latest .mcpb over the existing extension. Restart Claude, open a fresh chat and check the version in the browser footer. Keep your library and settings in place.
+Finish your turn, save your match and close the table.
+
+1. Download the [latest Claude .mcpb](https://github.com/1000Flies/tsoup/releases/latest).
+2. Open **Settings → Desktop app → Extensions → Manage** or, in older layouts, **Settings → Extensions**.
+3. Choose **Advanced settings → Install Extension**, select the new file and confirm the update over the existing extension. Restart Claude Desktop.
+
+In a new Claude Desktop chat, send **Open tsoup!** and check the version in the browser footer.
 
 ## Optional help from Claude
 

@@ -11,7 +11,16 @@
 
 ## Update the ZIP
 
-Save your match and close the table. Download the current ZIP. In Plugins on the web, open the existing plugin and choose **Edit → Upload new version** if available. Restart Desktop and use a new chat. Check the version in the browser footer.
+Finish your turn, save your match and close the table.
+
+1. Download the [latest ChatGPT ZIP](https://github.com/1000Flies/tsoup/releases/latest) and keep it zipped.
+2. Open [Plugins on the ChatGPT website](https://chatgpt.com/plugins) with the same account and workspace you use on desktop. Select your existing **tsoup!** plugin.
+3. Choose **Upload new version**. If it’s hidden, open **••• → Edit**, then open **•••** again in the editor and select **Upload new version**.
+4. Select the new ZIP, review the changes and confirm the update. Restart ChatGPT Desktop.
+
+If you can’t find **Upload new version**, check your workspace and editing permissions. For a marketplace installation, follow [Marketplace update](#marketplace-update).
+
+Choose **Codex → This computer**. In a new chat, send **Open tsoup!** and check the version in the browser footer.
 
 ## Alternative installation via the GitHub marketplace
 
