@@ -20656,8 +20656,8 @@ var require_ed25519 = __commonJS({
     ed25519.privateKeyFromAsn1 = function(obj) {
       var capture = {};
       var errors = [];
-      var valid2 = forge2.asn1.validate(obj, privateKeyValidator, capture, errors);
-      if (!valid2) {
+      var valid3 = forge2.asn1.validate(obj, privateKeyValidator, capture, errors);
+      if (!valid3) {
         var error62 = new Error("Invalid Key.");
         error62.errors = errors;
         throw error62;
@@ -20677,8 +20677,8 @@ var require_ed25519 = __commonJS({
     ed25519.publicKeyFromAsn1 = function(obj) {
       var capture = {};
       var errors = [];
-      var valid2 = forge2.asn1.validate(obj, publicKeyValidator, capture, errors);
-      if (!valid2) {
+      var valid3 = forge2.asn1.validate(obj, publicKeyValidator, capture, errors);
+      if (!valid3) {
         var error62 = new Error("Invalid Key.");
         error62.errors = errors;
         throw error62;
@@ -58473,12 +58473,12 @@ var require_boolSchema = /* @__PURE__ */ __commonJSMin(((exports) => {
     }
   }
   exports.topBoolOrEmptySchema = topBoolOrEmptySchema;
-  function boolOrEmptySchema(it, valid2) {
+  function boolOrEmptySchema(it, valid3) {
     const { gen, schema: schema3 } = it;
     if (schema3 === false) {
-      gen.var(valid2, false);
+      gen.var(valid3, false);
       falseSchemaError(it);
-    } else gen.var(valid2, true);
+    } else gen.var(valid3, true);
   }
   exports.boolOrEmptySchema = boolOrEmptySchema;
   function falseSchemaError(it, overrideAllErrors) {
@@ -58839,15 +58839,15 @@ var require_code = /* @__PURE__ */ __commonJSMin(((exports) => {
   exports.usePattern = usePattern;
   function validateArray(cxt) {
     const { gen, data, keyword, it } = cxt;
-    const valid2 = gen.name("valid");
+    const valid3 = gen.name("valid");
     if (it.allErrors) {
       const validArr = gen.let("valid", true);
       validateItems(() => gen.assign(validArr, false));
       return validArr;
     }
-    gen.var(valid2, true);
+    gen.var(valid3, true);
     validateItems(() => gen.break());
-    return valid2;
+    return valid3;
     function validateItems(notValid) {
       const len = gen.const("len", (0, codegen_1._)`${data}.length`);
       gen.forRange("i", 0, len, (i) => {
@@ -58855,8 +58855,8 @@ var require_code = /* @__PURE__ */ __commonJSMin(((exports) => {
           keyword,
           dataProp: i,
           dataPropType: util_1.Type.Num
-        }, valid2);
-        gen.if((0, codegen_1.not)(valid2), notValid);
+        }, valid3);
+        gen.if((0, codegen_1.not)(valid3), notValid);
       });
     }
   }
@@ -58865,7 +58865,7 @@ var require_code = /* @__PURE__ */ __commonJSMin(((exports) => {
     const { gen, schema: schema3, keyword, it } = cxt;
     if (!Array.isArray(schema3)) throw new Error("ajv implementation error");
     if (schema3.some((sch) => (0, util_1.alwaysValidSchema)(it, sch)) && !it.opts.unevaluated) return;
-    const valid2 = gen.let("valid", false);
+    const valid3 = gen.let("valid", false);
     const schValid = gen.name("_valid");
     gen.block(() => schema3.forEach((_sch, i) => {
       const schCxt = cxt.subschema({
@@ -58873,10 +58873,10 @@ var require_code = /* @__PURE__ */ __commonJSMin(((exports) => {
         schemaProp: i,
         compositeRule: true
       }, schValid);
-      gen.assign(valid2, (0, codegen_1._)`${valid2} || ${schValid}`);
-      if (!cxt.mergeValidEvaluated(schCxt, schValid)) gen.if((0, codegen_1.not)(valid2));
+      gen.assign(valid3, (0, codegen_1._)`${valid3} || ${schValid}`);
+      if (!cxt.mergeValidEvaluated(schCxt, schValid)) gen.if((0, codegen_1.not)(valid3));
     }));
-    cxt.result(valid2, () => cxt.reset(), () => cxt.error(true));
+    cxt.result(valid3, () => cxt.reset(), () => cxt.error(true));
   }
   exports.validateUnion = validateUnion;
 }));
@@ -58892,15 +58892,15 @@ var require_keyword = /* @__PURE__ */ __commonJSMin(((exports) => {
     const macroSchema = def.macro.call(it.self, schema3, parentSchema, it);
     const schemaRef = useKeyword(gen, keyword, macroSchema);
     if (it.opts.validateSchema !== false) it.self.validateSchema(macroSchema, true);
-    const valid2 = gen.name("valid");
+    const valid3 = gen.name("valid");
     cxt.subschema({
       schema: macroSchema,
       schemaPath: codegen_1.nil,
       errSchemaPath: `${it.errSchemaPath}/${keyword}`,
       topSchemaRef: schemaRef,
       compositeRule: true
-    }, valid2);
-    cxt.pass(valid2, () => cxt.error(true));
+    }, valid3);
+    cxt.pass(valid3, () => cxt.error(true));
   }
   exports.macroKeywordCode = macroKeywordCode;
   function funcKeywordCode(cxt, def) {
@@ -58908,9 +58908,9 @@ var require_keyword = /* @__PURE__ */ __commonJSMin(((exports) => {
     const { gen, keyword, schema: schema3, parentSchema, $data, it } = cxt;
     checkAsyncKeyword(it, def);
     const validateRef = useKeyword(gen, keyword, !$data && def.compile ? def.compile.call(it.self, schema3, parentSchema, it) : def.validate);
-    const valid2 = gen.let("valid");
-    cxt.block$data(valid2, validateKeyword);
-    cxt.ok((_a4 = def.valid) !== null && _a4 !== void 0 ? _a4 : valid2);
+    const valid3 = gen.let("valid");
+    cxt.block$data(valid3, validateKeyword);
+    cxt.ok((_a4 = def.valid) !== null && _a4 !== void 0 ? _a4 : valid3);
     function validateKeyword() {
       if (def.errors === false) {
         assignValid();
@@ -58924,7 +58924,7 @@ var require_keyword = /* @__PURE__ */ __commonJSMin(((exports) => {
     }
     function validateAsync3() {
       const ruleErrs = gen.let("ruleErrs", null);
-      gen.try(() => assignValid((0, codegen_1._)`await `), (e) => gen.assign(valid2, false).if((0, codegen_1._)`${e} instanceof ${it.ValidationError}`, () => gen.assign(ruleErrs, (0, codegen_1._)`${e}.errors`), () => gen.throw(e)));
+      gen.try(() => assignValid((0, codegen_1._)`await `), (e) => gen.assign(valid3, false).if((0, codegen_1._)`${e} instanceof ${it.ValidationError}`, () => gen.assign(ruleErrs, (0, codegen_1._)`${e}.errors`), () => gen.throw(e)));
       return ruleErrs;
     }
     function validateSync() {
@@ -58936,11 +58936,11 @@ var require_keyword = /* @__PURE__ */ __commonJSMin(((exports) => {
     function assignValid(_await = def.async ? (0, codegen_1._)`await ` : codegen_1.nil) {
       const passCxt = it.opts.passContext ? names_1.default.this : names_1.default.self;
       const passSchema = !("compile" in def && !$data || def.schema === false);
-      gen.assign(valid2, (0, codegen_1._)`${_await}${(0, code_1.callValidateCode)(cxt, validateRef, passCxt, passSchema)}`, def.modifying);
+      gen.assign(valid3, (0, codegen_1._)`${_await}${(0, code_1.callValidateCode)(cxt, validateRef, passCxt, passSchema)}`, def.modifying);
     }
     function reportErrs(errors) {
       var _a$1;
-      gen.if((0, codegen_1.not)((_a$1 = def.valid) !== null && _a$1 !== void 0 ? _a$1 : valid2), errors);
+      gen.if((0, codegen_1.not)((_a$1 = def.valid) !== null && _a$1 !== void 0 ? _a$1 : valid3), errors);
     }
   }
   exports.funcKeywordCode = funcKeywordCode;
@@ -59350,15 +59350,15 @@ var require_validate = /* @__PURE__ */ __commonJSMin(((exports) => {
     const schId = typeof schema3 == "object" && schema3[opts.schemaId];
     return schId && (opts.code.source || opts.code.process) ? (0, codegen_1._)`/*# sourceURL=${schId} */` : codegen_1.nil;
   }
-  function subschemaCode(it, valid2) {
+  function subschemaCode(it, valid3) {
     if (isSchemaObj(it)) {
       checkKeywords(it);
       if (schemaCxtHasRules(it)) {
-        subSchemaObjCode(it, valid2);
+        subSchemaObjCode(it, valid3);
         return;
       }
     }
-    (0, boolSchema_1.boolOrEmptySchema)(it, valid2);
+    (0, boolSchema_1.boolOrEmptySchema)(it, valid3);
   }
   function schemaCxtHasRules({ schema: schema3, self: self2 }) {
     if (typeof schema3 == "boolean") return !schema3;
@@ -59368,14 +59368,14 @@ var require_validate = /* @__PURE__ */ __commonJSMin(((exports) => {
   function isSchemaObj(it) {
     return typeof it.schema != "boolean";
   }
-  function subSchemaObjCode(it, valid2) {
+  function subSchemaObjCode(it, valid3) {
     const { schema: schema3, gen, opts } = it;
     if (opts.$comment && schema3.$comment) commentKeyword(it);
     updateContext(it);
     checkAsyncSchema(it);
     const errsCount = gen.const("_errs", names_1.default.errors);
     typeAndKeywords(it, errsCount);
-    gen.var(valid2, (0, codegen_1._)`${errsCount} === ${names_1.default.errors}`);
+    gen.var(valid3, (0, codegen_1._)`${errsCount} === ${names_1.default.errors}`);
   }
   function checkKeywords(it) {
     (0, util_1.checkUnknownRules)(it);
@@ -59584,21 +59584,21 @@ var require_validate = /* @__PURE__ */ __commonJSMin(((exports) => {
       if (assign) Object.assign(this.params, obj);
       else this.params = obj;
     }
-    block$data(valid2, codeBlock, $dataValid = codegen_1.nil) {
+    block$data(valid3, codeBlock, $dataValid = codegen_1.nil) {
       this.gen.block(() => {
-        this.check$data(valid2, $dataValid);
+        this.check$data(valid3, $dataValid);
         codeBlock();
       });
     }
-    check$data(valid2 = codegen_1.nil, $dataValid = codegen_1.nil) {
+    check$data(valid3 = codegen_1.nil, $dataValid = codegen_1.nil) {
       if (!this.$data) return;
       const { gen, schemaCode, schemaType, def } = this;
       gen.if((0, codegen_1.or)((0, codegen_1._)`${schemaCode} === undefined`, $dataValid));
-      if (valid2 !== codegen_1.nil) gen.assign(valid2, true);
+      if (valid3 !== codegen_1.nil) gen.assign(valid3, true);
       if (schemaType.length || def.validateSchema) {
         gen.elseIf(this.invalid$data());
         this.$dataError();
-        if (valid2 !== codegen_1.nil) gen.assign(valid2, false);
+        if (valid3 !== codegen_1.nil) gen.assign(valid3, false);
       }
       gen.else();
     }
@@ -59621,7 +59621,7 @@ var require_validate = /* @__PURE__ */ __commonJSMin(((exports) => {
         return codegen_1.nil;
       }
     }
-    subschema(appl, valid2) {
+    subschema(appl, valid3) {
       const subschema = (0, subschema_1.getSubschema)(this.it, appl);
       (0, subschema_1.extendSubschemaData)(subschema, this.it, appl);
       (0, subschema_1.extendSubschemaMode)(subschema, appl);
@@ -59631,7 +59631,7 @@ var require_validate = /* @__PURE__ */ __commonJSMin(((exports) => {
         items: void 0,
         props: void 0
       };
-      subschemaCode(nextContext, valid2);
+      subschemaCode(nextContext, valid3);
       return nextContext;
     }
     mergeEvaluated(schemaCxt, toName) {
@@ -59640,10 +59640,10 @@ var require_validate = /* @__PURE__ */ __commonJSMin(((exports) => {
       if (it.props !== true && schemaCxt.props !== void 0) it.props = util_1.mergeEvaluated.props(gen, schemaCxt.props, it.props, toName);
       if (it.items !== true && schemaCxt.items !== void 0) it.items = util_1.mergeEvaluated.items(gen, schemaCxt.items, it.items, toName);
     }
-    mergeValidEvaluated(schemaCxt, valid2) {
+    mergeValidEvaluated(schemaCxt, valid3) {
       const { it, gen } = this;
       if (it.opts.unevaluated && (it.props !== true || it.items !== true)) {
-        gen.if(valid2, () => this.mergeEvaluated(schemaCxt, codegen_1.Name));
+        gen.if(valid3, () => this.mergeEvaluated(schemaCxt, codegen_1.Name));
         return true;
       }
     }
@@ -61047,9 +61047,9 @@ var require_core$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
         v = this.getSchema(schemaKeyRef);
         if (!v) throw new Error(`no schema with key or ref "${schemaKeyRef}"`);
       } else v = this.compile(schemaKeyRef);
-      const valid2 = v(data);
+      const valid3 = v(data);
       if (!("$async" in v)) this.errors = v.errors;
-      return valid2;
+      return valid3;
     }
     compile(schema3, _meta) {
       const sch = this._addSchema(schema3, _meta);
@@ -61126,13 +61126,13 @@ var require_core$3 = /* @__PURE__ */ __commonJSMin(((exports) => {
         this.errors = null;
         return true;
       }
-      const valid2 = this.validate($schema, schema3);
-      if (!valid2 && throwOrLogError) {
+      const valid3 = this.validate($schema, schema3);
+      if (!valid3 && throwOrLogError) {
         const message2 = "schema is invalid: " + this.errorsText();
         if (this.opts.validateSchema === "log") this.logger.error(message2);
         else throw new Error(message2);
       }
-      return valid2;
+      return valid3;
     }
     getSchema(keyRef) {
       let sch;
@@ -61467,16 +61467,16 @@ var require_ref = /* @__PURE__ */ __commonJSMin(((exports) => {
           ref: sch,
           code: (0, codegen_1.stringify)(sch)
         } : { ref: sch });
-        const valid2 = gen.name("valid");
+        const valid3 = gen.name("valid");
         const schCxt = cxt.subschema({
           schema: sch,
           dataTypes: [],
           schemaPath: codegen_1.nil,
           topSchemaRef: schName,
           errSchemaPath: $ref
-        }, valid2);
+        }, valid3);
         cxt.mergeEvaluated(schCxt);
-        cxt.ok(valid2);
+        cxt.ok(valid3);
       }
     }
   };
@@ -61493,17 +61493,17 @@ var require_ref = /* @__PURE__ */ __commonJSMin(((exports) => {
     else callSyncRef();
     function callAsyncRef() {
       if (!env.$async) throw new Error("async schema referenced by sync schema");
-      const valid2 = gen.let("valid");
+      const valid3 = gen.let("valid");
       gen.try(() => {
         gen.code((0, codegen_1._)`await ${(0, code_1.callValidateCode)(cxt, v, passCxt)}`);
         addEvaluatedFrom(v);
-        if (!allErrors) gen.assign(valid2, true);
+        if (!allErrors) gen.assign(valid3, true);
       }, (e) => {
         gen.if((0, codegen_1._)`!(${e} instanceof ${it.ValidationError})`, () => gen.throw(e));
         addErrorsFrom(e);
-        if (!allErrors) gen.assign(valid2, false);
+        if (!allErrors) gen.assign(valid3, false);
       });
-      cxt.ok(valid2);
+      cxt.ok(valid3);
     }
     function callSyncRef() {
       cxt.result((0, code_1.callValidateCode)(cxt, v, passCxt), () => addEvaluatedFrom(v), () => addErrorsFrom(v));
@@ -61680,9 +61680,9 @@ var require_pattern = /* @__PURE__ */ __commonJSMin(((exports) => {
       if ($data) {
         const { regExp } = it.opts.code;
         const regExpCode = regExp.code === "new RegExp" ? (0, codegen_1._)`new RegExp` : (0, util_1.useFunc)(gen, regExp);
-        const valid2 = gen.let("valid");
-        gen.try(() => gen.assign(valid2, (0, codegen_1._)`${regExpCode}(${schemaCode}, ${u}).test(${data})`), () => gen.assign(valid2, false));
-        cxt.fail$data((0, codegen_1._)`!${valid2}`);
+        const valid3 = gen.let("valid");
+        gen.try(() => gen.assign(valid3, (0, codegen_1._)`${regExpCode}(${schemaCode}, ${u}).test(${data})`), () => gen.assign(valid3, false));
+        cxt.fail$data((0, codegen_1._)`!${valid3}`);
       } else {
         const regExp = (0, code_1.usePattern)(cxt, schema3);
         cxt.fail$data((0, codegen_1._)`!${regExp}.test(${data})`);
@@ -61750,9 +61750,9 @@ var require_required = /* @__PURE__ */ __commonJSMin(((exports) => {
       function exitOnErrorMode() {
         const missing = gen.let("missing");
         if (useLoop || $data) {
-          const valid2 = gen.let("valid", true);
-          cxt.block$data(valid2, () => loopUntilMissing(missing, valid2));
-          cxt.ok(valid2);
+          const valid3 = gen.let("valid", true);
+          cxt.block$data(valid3, () => loopUntilMissing(missing, valid3));
+          cxt.ok(valid3);
         } else {
           gen.if((0, code_1.checkMissingProp)(cxt, schema3, missing));
           (0, code_1.reportMissingProp)(cxt, missing);
@@ -61765,11 +61765,11 @@ var require_required = /* @__PURE__ */ __commonJSMin(((exports) => {
           gen.if((0, code_1.noPropertyInData)(gen, data, prop, opts.ownProperties), () => cxt.error());
         });
       }
-      function loopUntilMissing(missing, valid2) {
+      function loopUntilMissing(missing, valid3) {
         cxt.setParams({ missingProperty: missing });
         gen.forOf(missing, schemaCode, () => {
-          gen.assign(valid2, (0, code_1.propertyInData)(gen, data, missing, opts.ownProperties));
-          gen.if((0, codegen_1.not)(valid2), () => {
+          gen.assign(valid3, (0, code_1.propertyInData)(gen, data, missing, opts.ownProperties));
+          gen.if((0, codegen_1.not)(valid3), () => {
             cxt.error();
             gen.break();
           });
@@ -61826,10 +61826,10 @@ var require_uniqueItems = /* @__PURE__ */ __commonJSMin(((exports) => {
     code(cxt) {
       const { gen, data, $data, schema: schema3, parentSchema, schemaCode, it } = cxt;
       if (!$data && !schema3) return;
-      const valid2 = gen.let("valid");
+      const valid3 = gen.let("valid");
       const itemTypes = parentSchema.items ? (0, dataType_1.getSchemaTypes)(parentSchema.items) : [];
-      cxt.block$data(valid2, validateUniqueItems, (0, codegen_1._)`${schemaCode} === false`);
-      cxt.ok(valid2);
+      cxt.block$data(valid3, validateUniqueItems, (0, codegen_1._)`${schemaCode} === false`);
+      cxt.ok(valid3);
       function validateUniqueItems() {
         const i = gen.let("i", (0, codegen_1._)`${data}.length`);
         const j2 = gen.let("j");
@@ -61837,7 +61837,7 @@ var require_uniqueItems = /* @__PURE__ */ __commonJSMin(((exports) => {
           i,
           j: j2
         });
-        gen.assign(valid2, true);
+        gen.assign(valid3, true);
         gen.if((0, codegen_1._)`${i} > 1`, () => (canOptimize() ? loopN : loopN2)(i, j2));
       }
       function canOptimize() {
@@ -61854,7 +61854,7 @@ var require_uniqueItems = /* @__PURE__ */ __commonJSMin(((exports) => {
           gen.if((0, codegen_1._)`typeof ${indices}[${item}] == "number"`, () => {
             gen.assign(j2, (0, codegen_1._)`${indices}[${item}]`);
             cxt.error();
-            gen.assign(valid2, false).break();
+            gen.assign(valid3, false).break();
           }).code((0, codegen_1._)`${indices}[${item}] = ${i}`);
         });
       }
@@ -61863,7 +61863,7 @@ var require_uniqueItems = /* @__PURE__ */ __commonJSMin(((exports) => {
         const outer = gen.name("outer");
         gen.label(outer).for((0, codegen_1._)`;${i}--;`, () => gen.for((0, codegen_1._)`${j2} = ${i}; ${j2}--;`, () => gen.if((0, codegen_1._)`${eql}(${data}[${i}], ${data}[${j2}])`, () => {
           cxt.error();
-          gen.assign(valid2, false).break(outer);
+          gen.assign(valid3, false).break(outer);
         })));
       }
     }
@@ -61909,19 +61909,19 @@ var require_enum = /* @__PURE__ */ __commonJSMin(((exports) => {
       const useLoop = schema3.length >= it.opts.loopEnum;
       let eql;
       const getEql = () => eql !== null && eql !== void 0 ? eql : eql = (0, util_1.useFunc)(gen, equal_1.default);
-      let valid2;
+      let valid3;
       if (useLoop || $data) {
-        valid2 = gen.let("valid");
-        cxt.block$data(valid2, loopEnum);
+        valid3 = gen.let("valid");
+        cxt.block$data(valid3, loopEnum);
       } else {
         if (!Array.isArray(schema3)) throw new Error("ajv implementation error");
         const vSchema = gen.const("vSchema", schemaCode);
-        valid2 = (0, codegen_1.or)(...schema3.map((_x, i) => equalCode(vSchema, i)));
+        valid3 = (0, codegen_1.or)(...schema3.map((_x, i) => equalCode(vSchema, i)));
       }
-      cxt.pass(valid2);
+      cxt.pass(valid3);
       function loopEnum() {
-        gen.assign(valid2, false);
-        gen.forOf("v", schemaCode, (v) => gen.if((0, codegen_1._)`${getEql()}(${data}, ${v})`, () => gen.assign(valid2, true).break()));
+        gen.assign(valid3, false);
+        gen.forOf("v", schemaCode, (v) => gen.if((0, codegen_1._)`${getEql()}(${data}, ${v})`, () => gen.assign(valid3, true).break()));
       }
       function equalCode(vSchema, i) {
         const sch = schema3[i];
@@ -61997,18 +61997,18 @@ var require_additionalItems = /* @__PURE__ */ __commonJSMin(((exports) => {
       cxt.setParams({ len: items.length });
       cxt.pass((0, codegen_1._)`${len} <= ${items.length}`);
     } else if (typeof schema3 == "object" && !(0, util_1.alwaysValidSchema)(it, schema3)) {
-      const valid2 = gen.var("valid", (0, codegen_1._)`${len} <= ${items.length}`);
-      gen.if((0, codegen_1.not)(valid2), () => validateItems(valid2));
-      cxt.ok(valid2);
+      const valid3 = gen.var("valid", (0, codegen_1._)`${len} <= ${items.length}`);
+      gen.if((0, codegen_1.not)(valid3), () => validateItems(valid3));
+      cxt.ok(valid3);
     }
-    function validateItems(valid2) {
+    function validateItems(valid3) {
       gen.forRange("i", items.length, len, (i) => {
         cxt.subschema({
           keyword,
           dataProp: i,
           dataPropType: util_1.Type.Num
-        }, valid2);
-        if (!it.allErrors) gen.if((0, codegen_1.not)(valid2), () => gen.break());
+        }, valid3);
+        if (!it.allErrors) gen.if((0, codegen_1.not)(valid3), () => gen.break());
       });
     }
   }
@@ -62042,7 +62042,7 @@ var require_items = /* @__PURE__ */ __commonJSMin(((exports) => {
     const { gen, parentSchema, data, keyword, it } = cxt;
     checkStrictTuple(parentSchema);
     if (it.opts.unevaluated && schArr.length && it.items !== true) it.items = util_1.mergeEvaluated.items(gen, schArr.length, it.items);
-    const valid2 = gen.name("valid");
+    const valid3 = gen.name("valid");
     const len = gen.const("len", (0, codegen_1._)`${data}.length`);
     schArr.forEach((sch, i) => {
       if ((0, util_1.alwaysValidSchema)(it, sch)) return;
@@ -62050,8 +62050,8 @@ var require_items = /* @__PURE__ */ __commonJSMin(((exports) => {
         keyword,
         schemaProp: i,
         dataProp: i
-      }, valid2));
-      cxt.ok(valid2);
+      }, valid3));
+      cxt.ok(valid3);
     });
     function checkStrictTuple(sch) {
       const { opts, errSchemaPath } = it;
@@ -62148,16 +62148,16 @@ var require_contains = /* @__PURE__ */ __commonJSMin(((exports) => {
         return;
       }
       it.items = true;
-      const valid2 = gen.name("valid");
-      if (max2 === void 0 && min === 1) validateItems(valid2, () => gen.if(valid2, () => gen.break()));
+      const valid3 = gen.name("valid");
+      if (max2 === void 0 && min === 1) validateItems(valid3, () => gen.if(valid3, () => gen.break()));
       else if (min === 0) {
-        gen.let(valid2, true);
+        gen.let(valid3, true);
         if (max2 !== void 0) gen.if((0, codegen_1._)`${data}.length > 0`, validateItemsWithCount);
       } else {
-        gen.let(valid2, false);
+        gen.let(valid3, false);
         validateItemsWithCount();
       }
-      cxt.result(valid2, () => cxt.reset());
+      cxt.result(valid3, () => cxt.reset());
       function validateItemsWithCount() {
         const schValid = gen.name("_valid");
         const count = gen.let("count", 0);
@@ -62176,11 +62176,11 @@ var require_contains = /* @__PURE__ */ __commonJSMin(((exports) => {
       }
       function checkLimits(count) {
         gen.code((0, codegen_1._)`${count}++`);
-        if (max2 === void 0) gen.if((0, codegen_1._)`${count} >= ${min}`, () => gen.assign(valid2, true).break());
+        if (max2 === void 0) gen.if((0, codegen_1._)`${count} >= ${min}`, () => gen.assign(valid3, true).break());
         else {
-          gen.if((0, codegen_1._)`${count} > ${max2}`, () => gen.assign(valid2, false).break());
-          if (min === 1) gen.assign(valid2, true);
-          else gen.if((0, codegen_1._)`${count} >= ${min}`, () => gen.assign(valid2, true));
+          gen.if((0, codegen_1._)`${count} > ${max2}`, () => gen.assign(valid3, false).break());
+          if (min === 1) gen.assign(valid3, true);
+          else gen.if((0, codegen_1._)`${count} >= ${min}`, () => gen.assign(valid3, true));
         }
       }
     }
@@ -62250,17 +62250,17 @@ var require_dependencies = /* @__PURE__ */ __commonJSMin(((exports) => {
   exports.validatePropertyDeps = validatePropertyDeps;
   function validateSchemaDeps(cxt, schemaDeps = cxt.schema) {
     const { gen, data, keyword, it } = cxt;
-    const valid2 = gen.name("valid");
+    const valid3 = gen.name("valid");
     for (const prop in schemaDeps) {
       if ((0, util_1.alwaysValidSchema)(it, schemaDeps[prop])) continue;
       gen.if((0, code_1.propertyInData)(gen, data, prop, it.opts.ownProperties), () => {
         const schCxt = cxt.subschema({
           keyword,
           schemaProp: prop
-        }, valid2);
-        cxt.mergeValidEvaluated(schCxt, valid2);
-      }, () => gen.var(valid2, true));
-      cxt.ok(valid2);
+        }, valid3);
+        cxt.mergeValidEvaluated(schCxt, valid3);
+      }, () => gen.var(valid3, true));
+      cxt.ok(valid3);
     }
   }
   exports.validateSchemaDeps = validateSchemaDeps;
@@ -62281,7 +62281,7 @@ var require_propertyNames = /* @__PURE__ */ __commonJSMin(((exports) => {
     code(cxt) {
       const { gen, schema: schema3, data, it } = cxt;
       if ((0, util_1.alwaysValidSchema)(it, schema3)) return;
-      const valid2 = gen.name("valid");
+      const valid3 = gen.name("valid");
       gen.forIn("key", data, (key3) => {
         cxt.setParams({ propertyName: key3 });
         cxt.subschema({
@@ -62290,13 +62290,13 @@ var require_propertyNames = /* @__PURE__ */ __commonJSMin(((exports) => {
           dataTypes: ["string"],
           propertyName: key3,
           compositeRule: true
-        }, valid2);
-        gen.if((0, codegen_1.not)(valid2), () => {
+        }, valid3);
+        gen.if((0, codegen_1.not)(valid3), () => {
           cxt.error(true);
           if (!it.allErrors) gen.break();
         });
       });
-      cxt.ok(valid2);
+      cxt.ok(valid3);
     }
   };
   exports.default = def;
@@ -62358,20 +62358,20 @@ var require_additionalProperties = /* @__PURE__ */ __commonJSMin(((exports) => {
           return;
         }
         if (typeof schema3 == "object" && !(0, util_1.alwaysValidSchema)(it, schema3)) {
-          const valid2 = gen.name("valid");
+          const valid3 = gen.name("valid");
           if (opts.removeAdditional === "failing") {
-            applyAdditionalSchema(key3, valid2, false);
-            gen.if((0, codegen_1.not)(valid2), () => {
+            applyAdditionalSchema(key3, valid3, false);
+            gen.if((0, codegen_1.not)(valid3), () => {
               cxt.reset();
               deleteAdditional(key3);
             });
           } else {
-            applyAdditionalSchema(key3, valid2);
-            if (!allErrors) gen.if((0, codegen_1.not)(valid2), () => gen.break());
+            applyAdditionalSchema(key3, valid3);
+            if (!allErrors) gen.if((0, codegen_1.not)(valid3), () => gen.break());
           }
         }
       }
-      function applyAdditionalSchema(key3, valid2, errors) {
+      function applyAdditionalSchema(key3, valid3, errors) {
         const subschema = {
           keyword: "additionalProperties",
           dataProp: key3,
@@ -62382,7 +62382,7 @@ var require_additionalProperties = /* @__PURE__ */ __commonJSMin(((exports) => {
           createErrors: false,
           allErrors: false
         });
-        cxt.subschema(subschema, valid2);
+        cxt.subschema(subschema, valid3);
       }
     }
   };
@@ -62406,17 +62406,17 @@ var require_properties = /* @__PURE__ */ __commonJSMin(((exports) => {
       if (it.opts.unevaluated && allProps.length && it.props !== true) it.props = util_1.mergeEvaluated.props(gen, (0, util_1.toHash)(allProps), it.props);
       const properties = allProps.filter((p) => !(0, util_1.alwaysValidSchema)(it, schema3[p]));
       if (properties.length === 0) return;
-      const valid2 = gen.name("valid");
+      const valid3 = gen.name("valid");
       for (const prop of properties) {
         if (hasDefault(prop)) applyPropertySchema(prop);
         else {
           gen.if((0, code_1.propertyInData)(gen, data, prop, it.opts.ownProperties));
           applyPropertySchema(prop);
-          if (!it.allErrors) gen.else().var(valid2, true);
+          if (!it.allErrors) gen.else().var(valid3, true);
           gen.endIf();
         }
         cxt.it.definedProperties.add(prop);
-        cxt.ok(valid2);
+        cxt.ok(valid3);
       }
       function hasDefault(prop) {
         return it.opts.useDefaults && !it.compositeRule && schema3[prop].default !== void 0;
@@ -62426,7 +62426,7 @@ var require_properties = /* @__PURE__ */ __commonJSMin(((exports) => {
           keyword: "properties",
           schemaProp: prop,
           dataProp: prop
-        }, valid2);
+        }, valid3);
       }
     }
   };
@@ -62449,7 +62449,7 @@ var require_patternProperties = /* @__PURE__ */ __commonJSMin(((exports) => {
       const alwaysValidPatterns = patterns.filter((p) => (0, util_1.alwaysValidSchema)(it, schema3[p]));
       if (patterns.length === 0 || alwaysValidPatterns.length === patterns.length && (!it.opts.unevaluated || it.props === true)) return;
       const checkProperties = opts.strictSchema && !opts.allowMatchingProperties && parentSchema.properties;
-      const valid2 = gen.name("valid");
+      const valid3 = gen.name("valid");
       if (it.props !== true && !(it.props instanceof codegen_1.Name)) it.props = (0, util_2.evaluatedPropsToName)(gen, it.props);
       const { props } = it;
       validatePatternProperties();
@@ -62458,9 +62458,9 @@ var require_patternProperties = /* @__PURE__ */ __commonJSMin(((exports) => {
           if (checkProperties) checkMatchingProperties(pat);
           if (it.allErrors) validateProperties(pat);
           else {
-            gen.var(valid2, true);
+            gen.var(valid3, true);
             validateProperties(pat);
-            gen.if(valid2);
+            gen.if(valid3);
           }
         }
       }
@@ -62476,9 +62476,9 @@ var require_patternProperties = /* @__PURE__ */ __commonJSMin(((exports) => {
               schemaProp: pat,
               dataProp: key3,
               dataPropType: util_2.Type.Str
-            }, valid2);
+            }, valid3);
             if (it.opts.unevaluated && props !== true) gen.assign((0, codegen_1._)`${props}[${key3}]`, true);
-            else if (!alwaysValid && !it.allErrors) gen.if((0, codegen_1.not)(valid2), () => gen.break());
+            else if (!alwaysValid && !it.allErrors) gen.if((0, codegen_1.not)(valid3), () => gen.break());
           });
         });
       }
@@ -62499,14 +62499,14 @@ var require_not = /* @__PURE__ */ __commonJSMin(((exports) => {
         cxt.fail();
         return;
       }
-      const valid2 = gen.name("valid");
+      const valid3 = gen.name("valid");
       cxt.subschema({
         keyword: "not",
         compositeRule: true,
         createErrors: false,
         allErrors: false
-      }, valid2);
-      cxt.failResult(valid2, () => cxt.reset(), () => cxt.error());
+      }, valid3);
+      cxt.failResult(valid3, () => cxt.reset(), () => cxt.error());
     },
     error: { message: "must NOT be valid" }
   };
@@ -62540,12 +62540,12 @@ var require_oneOf = /* @__PURE__ */ __commonJSMin(((exports) => {
       if (!Array.isArray(schema3)) throw new Error("ajv implementation error");
       if (it.opts.discriminator && parentSchema.discriminator) return;
       const schArr = schema3;
-      const valid2 = gen.let("valid", false);
+      const valid3 = gen.let("valid", false);
       const passing = gen.let("passing", null);
       const schValid = gen.name("_valid");
       cxt.setParams({ passing });
       gen.block(validateOneOf);
-      cxt.result(valid2, () => cxt.reset(), () => cxt.error(true));
+      cxt.result(valid3, () => cxt.reset(), () => cxt.error(true));
       function validateOneOf() {
         schArr.forEach((sch, i) => {
           let schCxt;
@@ -62555,9 +62555,9 @@ var require_oneOf = /* @__PURE__ */ __commonJSMin(((exports) => {
             schemaProp: i,
             compositeRule: true
           }, schValid);
-          if (i > 0) gen.if((0, codegen_1._)`${schValid} && ${valid2}`).assign(valid2, false).assign(passing, (0, codegen_1._)`[${passing}, ${i}]`).else();
+          if (i > 0) gen.if((0, codegen_1._)`${schValid} && ${valid3}`).assign(valid3, false).assign(passing, (0, codegen_1._)`[${passing}, ${i}]`).else();
           gen.if(schValid, () => {
-            gen.assign(valid2, true);
+            gen.assign(valid3, true);
             gen.assign(passing, i);
             if (schCxt) cxt.mergeEvaluated(schCxt, codegen_1.Name);
           });
@@ -62576,14 +62576,14 @@ var require_allOf = /* @__PURE__ */ __commonJSMin(((exports) => {
     code(cxt) {
       const { gen, schema: schema3, it } = cxt;
       if (!Array.isArray(schema3)) throw new Error("ajv implementation error");
-      const valid2 = gen.name("valid");
+      const valid3 = gen.name("valid");
       schema3.forEach((sch, i) => {
         if ((0, util_1.alwaysValidSchema)(it, sch)) return;
         const schCxt = cxt.subschema({
           keyword: "allOf",
           schemaProp: i
-        }, valid2);
-        cxt.ok(valid2);
+        }, valid3);
+        cxt.ok(valid3);
         cxt.mergeEvaluated(schCxt);
       });
     }
@@ -62608,7 +62608,7 @@ var require_if = /* @__PURE__ */ __commonJSMin(((exports) => {
       const hasThen = hasSchema(it, "then");
       const hasElse = hasSchema(it, "else");
       if (!hasThen && !hasElse) return;
-      const valid2 = gen.let("valid", true);
+      const valid3 = gen.let("valid", true);
       const schValid = gen.name("_valid");
       validateIf();
       cxt.reset();
@@ -62618,7 +62618,7 @@ var require_if = /* @__PURE__ */ __commonJSMin(((exports) => {
         gen.if(schValid, validateClause("then", ifClause), validateClause("else", ifClause));
       } else if (hasThen) gen.if(schValid, validateClause("then"));
       else gen.if((0, codegen_1.not)(schValid), validateClause("else"));
-      cxt.pass(valid2, () => cxt.error(true));
+      cxt.pass(valid3, () => cxt.error(true));
       function validateIf() {
         const schCxt = cxt.subschema({
           keyword: "if",
@@ -62631,8 +62631,8 @@ var require_if = /* @__PURE__ */ __commonJSMin(((exports) => {
       function validateClause(keyword, ifClause) {
         return () => {
           const schCxt = cxt.subschema({ keyword }, schValid);
-          gen.assign(valid2, schValid);
-          cxt.mergeValidEvaluated(schCxt, valid2);
+          gen.assign(valid3, schValid);
+          cxt.mergeValidEvaluated(schCxt, valid3);
           if (ifClause) gen.assign(ifClause, (0, codegen_1._)`${keyword}`);
           else cxt.setParams({ ifClause: keyword });
         };
@@ -62855,20 +62855,20 @@ var require_discriminator = /* @__PURE__ */ __commonJSMin(((exports) => {
       if (typeof tagName != "string") throw new Error("discriminator: requires propertyName");
       if (schema3.mapping) throw new Error("discriminator: mapping is not supported");
       if (!oneOf) throw new Error("discriminator: requires oneOf keyword");
-      const valid2 = gen.let("valid", false);
+      const valid3 = gen.let("valid", false);
       const tag2 = gen.const("tag", (0, codegen_1._)`${data}${(0, codegen_1.getProperty)(tagName)}`);
       gen.if((0, codegen_1._)`typeof ${tag2} == "string"`, () => validateMapping(), () => cxt.error(false, {
         discrError: types_1.DiscrError.Tag,
         tag: tag2,
         tagName
       }));
-      cxt.ok(valid2);
+      cxt.ok(valid3);
       function validateMapping() {
         const mapping = getMapping();
         gen.if(false);
         for (const tagValue in mapping) {
           gen.elseIf((0, codegen_1._)`${tag2} === ${tagValue}`);
-          gen.assign(valid2, applyTagSchema(mapping[tagValue]));
+          gen.assign(valid3, applyTagSchema(mapping[tagValue]));
         }
         gen.else();
         cxt.error(false, {
@@ -63204,20 +63204,20 @@ var require_dynamicRef = /* @__PURE__ */ __commonJSMin(((exports) => {
     const anchor2 = ref.slice(1);
     if (it.allErrors) _dynamicRef();
     else {
-      const valid2 = gen.let("valid", false);
-      _dynamicRef(valid2);
-      cxt.ok(valid2);
+      const valid3 = gen.let("valid", false);
+      _dynamicRef(valid3);
+      cxt.ok(valid3);
     }
-    function _dynamicRef(valid2) {
+    function _dynamicRef(valid3) {
       if (it.schemaEnv.root.dynamicAnchors[anchor2]) {
         const v = gen.let("_v", (0, codegen_1._)`${names_1.default.dynamicAnchors}${(0, codegen_1.getProperty)(anchor2)}`);
-        gen.if(v, _callRef(v, valid2), _callRef(it.validateName, valid2));
-      } else _callRef(it.validateName, valid2)();
+        gen.if(v, _callRef(v, valid3), _callRef(it.validateName, valid3));
+      } else _callRef(it.validateName, valid3)();
     }
-    function _callRef(validate3, valid2) {
-      return valid2 ? () => gen.block(() => {
+    function _callRef(validate3, valid3) {
+      return valid3 ? () => gen.block(() => {
         (0, ref_1.callRef)(cxt, validate3);
-        gen.let(valid2, true);
+        gen.let(valid3, true);
       }) : () => (0, ref_1.callRef)(cxt, validate3);
     }
   }
@@ -63340,13 +63340,13 @@ var require_unevaluatedProperties = /* @__PURE__ */ __commonJSMin(((exports) => 
           return;
         }
         if (!(0, util_1.alwaysValidSchema)(it, schema3)) {
-          const valid2 = gen.name("valid");
+          const valid3 = gen.name("valid");
           cxt.subschema({
             keyword: "unevaluatedProperties",
             dataProp: key3,
             dataPropType: util_1.Type.Str
-          }, valid2);
-          if (!allErrors) gen.if((0, codegen_1.not)(valid2), () => gen.break());
+          }, valid3);
+          if (!allErrors) gen.if((0, codegen_1.not)(valid3), () => gen.break());
         }
       }
       function unevaluatedDynamic(evaluatedProps, key3) {
@@ -63382,19 +63382,19 @@ var require_unevaluatedItems = /* @__PURE__ */ __commonJSMin(((exports) => {
         cxt.setParams({ len: items });
         cxt.fail((0, codegen_1._)`${len} > ${items}`);
       } else if (typeof schema3 == "object" && !(0, util_1.alwaysValidSchema)(it, schema3)) {
-        const valid2 = gen.var("valid", (0, codegen_1._)`${len} <= ${items}`);
-        gen.if((0, codegen_1.not)(valid2), () => validateItems(valid2, items));
-        cxt.ok(valid2);
+        const valid3 = gen.var("valid", (0, codegen_1._)`${len} <= ${items}`);
+        gen.if((0, codegen_1.not)(valid3), () => validateItems(valid3, items));
+        cxt.ok(valid3);
       }
       it.items = true;
-      function validateItems(valid2, from) {
+      function validateItems(valid3, from) {
         gen.forRange("i", from, len, (i) => {
           cxt.subschema({
             keyword: "unevaluatedItems",
             dataProp: i,
             dataPropType: util_1.Type.Num
-          }, valid2);
-          if (!it.allErrors) gen.if((0, codegen_1.not)(valid2), () => gen.break());
+          }, valid3);
+          if (!it.allErrors) gen.if((0, codegen_1.not)(valid3), () => gen.break());
         });
       }
     }
@@ -64341,8 +64341,8 @@ var require_formats = /* @__PURE__ */ __commonJSMin(((exports) => {
     if (!matches3) return false;
     const year = +matches3[1];
     const month = +matches3[2];
-    const day = +matches3[3];
-    return month >= 1 && month <= 12 && day >= 1 && day <= (month === 2 && isLeapYear(year) ? 29 : DAYS[month]);
+    const day2 = +matches3[3];
+    return month >= 1 && month <= 12 && day2 >= 1 && day2 <= (month === 2 && isLeapYear(year) ? 29 : DAYS[month]);
   }
   function compareDate(d1, d2) {
     if (!(d1 && d2)) return void 0;
@@ -73022,12 +73022,12 @@ var require_boolSchema2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
     }
   }
   exports.topBoolOrEmptySchema = topBoolOrEmptySchema;
-  function boolOrEmptySchema(it, valid2) {
+  function boolOrEmptySchema(it, valid3) {
     const { gen, schema: schema3 } = it;
     if (schema3 === false) {
-      gen.var(valid2, false);
+      gen.var(valid3, false);
       falseSchemaError(it);
-    } else gen.var(valid2, true);
+    } else gen.var(valid3, true);
   }
   exports.boolOrEmptySchema = boolOrEmptySchema;
   function falseSchemaError(it, overrideAllErrors) {
@@ -73388,15 +73388,15 @@ var require_code2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
   exports.usePattern = usePattern;
   function validateArray(cxt) {
     const { gen, data, keyword, it } = cxt;
-    const valid2 = gen.name("valid");
+    const valid3 = gen.name("valid");
     if (it.allErrors) {
       const validArr = gen.let("valid", true);
       validateItems(() => gen.assign(validArr, false));
       return validArr;
     }
-    gen.var(valid2, true);
+    gen.var(valid3, true);
     validateItems(() => gen.break());
-    return valid2;
+    return valid3;
     function validateItems(notValid) {
       const len = gen.const("len", (0, codegen_1._)`${data}.length`);
       gen.forRange("i", 0, len, (i) => {
@@ -73404,8 +73404,8 @@ var require_code2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
           keyword,
           dataProp: i,
           dataPropType: util_1.Type.Num
-        }, valid2);
-        gen.if((0, codegen_1.not)(valid2), notValid);
+        }, valid3);
+        gen.if((0, codegen_1.not)(valid3), notValid);
       });
     }
   }
@@ -73414,7 +73414,7 @@ var require_code2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
     const { gen, schema: schema3, keyword, it } = cxt;
     if (!Array.isArray(schema3)) throw new Error("ajv implementation error");
     if (schema3.some((sch) => (0, util_1.alwaysValidSchema)(it, sch)) && !it.opts.unevaluated) return;
-    const valid2 = gen.let("valid", false);
+    const valid3 = gen.let("valid", false);
     const schValid = gen.name("_valid");
     gen.block(() => schema3.forEach((_sch, i) => {
       const schCxt = cxt.subschema({
@@ -73422,10 +73422,10 @@ var require_code2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
         schemaProp: i,
         compositeRule: true
       }, schValid);
-      gen.assign(valid2, (0, codegen_1._)`${valid2} || ${schValid}`);
-      if (!cxt.mergeValidEvaluated(schCxt, schValid)) gen.if((0, codegen_1.not)(valid2));
+      gen.assign(valid3, (0, codegen_1._)`${valid3} || ${schValid}`);
+      if (!cxt.mergeValidEvaluated(schCxt, schValid)) gen.if((0, codegen_1.not)(valid3));
     }));
-    cxt.result(valid2, () => cxt.reset(), () => cxt.error(true));
+    cxt.result(valid3, () => cxt.reset(), () => cxt.error(true));
   }
   exports.validateUnion = validateUnion;
 }));
@@ -73441,15 +73441,15 @@ var require_keyword2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
     const macroSchema = def.macro.call(it.self, schema3, parentSchema, it);
     const schemaRef = useKeyword(gen, keyword, macroSchema);
     if (it.opts.validateSchema !== false) it.self.validateSchema(macroSchema, true);
-    const valid2 = gen.name("valid");
+    const valid3 = gen.name("valid");
     cxt.subschema({
       schema: macroSchema,
       schemaPath: codegen_1.nil,
       errSchemaPath: `${it.errSchemaPath}/${keyword}`,
       topSchemaRef: schemaRef,
       compositeRule: true
-    }, valid2);
-    cxt.pass(valid2, () => cxt.error(true));
+    }, valid3);
+    cxt.pass(valid3, () => cxt.error(true));
   }
   exports.macroKeywordCode = macroKeywordCode;
   function funcKeywordCode(cxt, def) {
@@ -73457,9 +73457,9 @@ var require_keyword2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
     const { gen, keyword, schema: schema3, parentSchema, $data, it } = cxt;
     checkAsyncKeyword(it, def);
     const validateRef = useKeyword(gen, keyword, !$data && def.compile ? def.compile.call(it.self, schema3, parentSchema, it) : def.validate);
-    const valid2 = gen.let("valid");
-    cxt.block$data(valid2, validateKeyword);
-    cxt.ok((_a4 = def.valid) !== null && _a4 !== void 0 ? _a4 : valid2);
+    const valid3 = gen.let("valid");
+    cxt.block$data(valid3, validateKeyword);
+    cxt.ok((_a4 = def.valid) !== null && _a4 !== void 0 ? _a4 : valid3);
     function validateKeyword() {
       if (def.errors === false) {
         assignValid();
@@ -73473,7 +73473,7 @@ var require_keyword2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
     }
     function validateAsync3() {
       const ruleErrs = gen.let("ruleErrs", null);
-      gen.try(() => assignValid((0, codegen_1._)`await `), (e) => gen.assign(valid2, false).if((0, codegen_1._)`${e} instanceof ${it.ValidationError}`, () => gen.assign(ruleErrs, (0, codegen_1._)`${e}.errors`), () => gen.throw(e)));
+      gen.try(() => assignValid((0, codegen_1._)`await `), (e) => gen.assign(valid3, false).if((0, codegen_1._)`${e} instanceof ${it.ValidationError}`, () => gen.assign(ruleErrs, (0, codegen_1._)`${e}.errors`), () => gen.throw(e)));
       return ruleErrs;
     }
     function validateSync() {
@@ -73485,11 +73485,11 @@ var require_keyword2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
     function assignValid(_await = def.async ? (0, codegen_1._)`await ` : codegen_1.nil) {
       const passCxt = it.opts.passContext ? names_1.default.this : names_1.default.self;
       const passSchema = !("compile" in def && !$data || def.schema === false);
-      gen.assign(valid2, (0, codegen_1._)`${_await}${(0, code_1.callValidateCode)(cxt, validateRef, passCxt, passSchema)}`, def.modifying);
+      gen.assign(valid3, (0, codegen_1._)`${_await}${(0, code_1.callValidateCode)(cxt, validateRef, passCxt, passSchema)}`, def.modifying);
     }
     function reportErrs(errors) {
       var _a$1;
-      gen.if((0, codegen_1.not)((_a$1 = def.valid) !== null && _a$1 !== void 0 ? _a$1 : valid2), errors);
+      gen.if((0, codegen_1.not)((_a$1 = def.valid) !== null && _a$1 !== void 0 ? _a$1 : valid3), errors);
     }
   }
   exports.funcKeywordCode = funcKeywordCode;
@@ -73899,15 +73899,15 @@ var require_validate2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
     const schId = typeof schema3 == "object" && schema3[opts.schemaId];
     return schId && (opts.code.source || opts.code.process) ? (0, codegen_1._)`/*# sourceURL=${schId} */` : codegen_1.nil;
   }
-  function subschemaCode(it, valid2) {
+  function subschemaCode(it, valid3) {
     if (isSchemaObj(it)) {
       checkKeywords(it);
       if (schemaCxtHasRules(it)) {
-        subSchemaObjCode(it, valid2);
+        subSchemaObjCode(it, valid3);
         return;
       }
     }
-    (0, boolSchema_1.boolOrEmptySchema)(it, valid2);
+    (0, boolSchema_1.boolOrEmptySchema)(it, valid3);
   }
   function schemaCxtHasRules({ schema: schema3, self: self2 }) {
     if (typeof schema3 == "boolean") return !schema3;
@@ -73917,14 +73917,14 @@ var require_validate2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
   function isSchemaObj(it) {
     return typeof it.schema != "boolean";
   }
-  function subSchemaObjCode(it, valid2) {
+  function subSchemaObjCode(it, valid3) {
     const { schema: schema3, gen, opts } = it;
     if (opts.$comment && schema3.$comment) commentKeyword(it);
     updateContext(it);
     checkAsyncSchema(it);
     const errsCount = gen.const("_errs", names_1.default.errors);
     typeAndKeywords(it, errsCount);
-    gen.var(valid2, (0, codegen_1._)`${errsCount} === ${names_1.default.errors}`);
+    gen.var(valid3, (0, codegen_1._)`${errsCount} === ${names_1.default.errors}`);
   }
   function checkKeywords(it) {
     (0, util_1.checkUnknownRules)(it);
@@ -74133,21 +74133,21 @@ var require_validate2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
       if (assign) Object.assign(this.params, obj);
       else this.params = obj;
     }
-    block$data(valid2, codeBlock, $dataValid = codegen_1.nil) {
+    block$data(valid3, codeBlock, $dataValid = codegen_1.nil) {
       this.gen.block(() => {
-        this.check$data(valid2, $dataValid);
+        this.check$data(valid3, $dataValid);
         codeBlock();
       });
     }
-    check$data(valid2 = codegen_1.nil, $dataValid = codegen_1.nil) {
+    check$data(valid3 = codegen_1.nil, $dataValid = codegen_1.nil) {
       if (!this.$data) return;
       const { gen, schemaCode, schemaType, def } = this;
       gen.if((0, codegen_1.or)((0, codegen_1._)`${schemaCode} === undefined`, $dataValid));
-      if (valid2 !== codegen_1.nil) gen.assign(valid2, true);
+      if (valid3 !== codegen_1.nil) gen.assign(valid3, true);
       if (schemaType.length || def.validateSchema) {
         gen.elseIf(this.invalid$data());
         this.$dataError();
-        if (valid2 !== codegen_1.nil) gen.assign(valid2, false);
+        if (valid3 !== codegen_1.nil) gen.assign(valid3, false);
       }
       gen.else();
     }
@@ -74170,7 +74170,7 @@ var require_validate2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
         return codegen_1.nil;
       }
     }
-    subschema(appl, valid2) {
+    subschema(appl, valid3) {
       const subschema = (0, subschema_1.getSubschema)(this.it, appl);
       (0, subschema_1.extendSubschemaData)(subschema, this.it, appl);
       (0, subschema_1.extendSubschemaMode)(subschema, appl);
@@ -74180,7 +74180,7 @@ var require_validate2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
         items: void 0,
         props: void 0
       };
-      subschemaCode(nextContext, valid2);
+      subschemaCode(nextContext, valid3);
       return nextContext;
     }
     mergeEvaluated(schemaCxt, toName) {
@@ -74189,10 +74189,10 @@ var require_validate2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
       if (it.props !== true && schemaCxt.props !== void 0) it.props = util_1.mergeEvaluated.props(gen, schemaCxt.props, it.props, toName);
       if (it.items !== true && schemaCxt.items !== void 0) it.items = util_1.mergeEvaluated.items(gen, schemaCxt.items, it.items, toName);
     }
-    mergeValidEvaluated(schemaCxt, valid2) {
+    mergeValidEvaluated(schemaCxt, valid3) {
       const { it, gen } = this;
       if (it.opts.unevaluated && (it.props !== true || it.items !== true)) {
-        gen.if(valid2, () => this.mergeEvaluated(schemaCxt, codegen_1.Name));
+        gen.if(valid3, () => this.mergeEvaluated(schemaCxt, codegen_1.Name));
         return true;
       }
     }
@@ -75596,9 +75596,9 @@ var require_core$32 = /* @__PURE__ */ __commonJSMin2(((exports) => {
         v = this.getSchema(schemaKeyRef);
         if (!v) throw new Error(`no schema with key or ref "${schemaKeyRef}"`);
       } else v = this.compile(schemaKeyRef);
-      const valid2 = v(data);
+      const valid3 = v(data);
       if (!("$async" in v)) this.errors = v.errors;
-      return valid2;
+      return valid3;
     }
     compile(schema3, _meta) {
       const sch = this._addSchema(schema3, _meta);
@@ -75675,13 +75675,13 @@ var require_core$32 = /* @__PURE__ */ __commonJSMin2(((exports) => {
         this.errors = null;
         return true;
       }
-      const valid2 = this.validate($schema, schema3);
-      if (!valid2 && throwOrLogError) {
+      const valid3 = this.validate($schema, schema3);
+      if (!valid3 && throwOrLogError) {
         const message2 = "schema is invalid: " + this.errorsText();
         if (this.opts.validateSchema === "log") this.logger.error(message2);
         else throw new Error(message2);
       }
-      return valid2;
+      return valid3;
     }
     getSchema(keyRef) {
       let sch;
@@ -76016,16 +76016,16 @@ var require_ref2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
           ref: sch,
           code: (0, codegen_1.stringify)(sch)
         } : { ref: sch });
-        const valid2 = gen.name("valid");
+        const valid3 = gen.name("valid");
         const schCxt = cxt.subschema({
           schema: sch,
           dataTypes: [],
           schemaPath: codegen_1.nil,
           topSchemaRef: schName,
           errSchemaPath: $ref
-        }, valid2);
+        }, valid3);
         cxt.mergeEvaluated(schCxt);
-        cxt.ok(valid2);
+        cxt.ok(valid3);
       }
     }
   };
@@ -76042,17 +76042,17 @@ var require_ref2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
     else callSyncRef();
     function callAsyncRef() {
       if (!env.$async) throw new Error("async schema referenced by sync schema");
-      const valid2 = gen.let("valid");
+      const valid3 = gen.let("valid");
       gen.try(() => {
         gen.code((0, codegen_1._)`await ${(0, code_1.callValidateCode)(cxt, v, passCxt)}`);
         addEvaluatedFrom(v);
-        if (!allErrors) gen.assign(valid2, true);
+        if (!allErrors) gen.assign(valid3, true);
       }, (e) => {
         gen.if((0, codegen_1._)`!(${e} instanceof ${it.ValidationError})`, () => gen.throw(e));
         addErrorsFrom(e);
-        if (!allErrors) gen.assign(valid2, false);
+        if (!allErrors) gen.assign(valid3, false);
       });
-      cxt.ok(valid2);
+      cxt.ok(valid3);
     }
     function callSyncRef() {
       cxt.result((0, code_1.callValidateCode)(cxt, v, passCxt), () => addEvaluatedFrom(v), () => addErrorsFrom(v));
@@ -76229,9 +76229,9 @@ var require_pattern2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
       if ($data) {
         const { regExp } = it.opts.code;
         const regExpCode = regExp.code === "new RegExp" ? (0, codegen_1._)`new RegExp` : (0, util_1.useFunc)(gen, regExp);
-        const valid2 = gen.let("valid");
-        gen.try(() => gen.assign(valid2, (0, codegen_1._)`${regExpCode}(${schemaCode}, ${u}).test(${data})`), () => gen.assign(valid2, false));
-        cxt.fail$data((0, codegen_1._)`!${valid2}`);
+        const valid3 = gen.let("valid");
+        gen.try(() => gen.assign(valid3, (0, codegen_1._)`${regExpCode}(${schemaCode}, ${u}).test(${data})`), () => gen.assign(valid3, false));
+        cxt.fail$data((0, codegen_1._)`!${valid3}`);
       } else {
         const regExp = (0, code_1.usePattern)(cxt, schema3);
         cxt.fail$data((0, codegen_1._)`!${regExp}.test(${data})`);
@@ -76299,9 +76299,9 @@ var require_required2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
       function exitOnErrorMode() {
         const missing = gen.let("missing");
         if (useLoop || $data) {
-          const valid2 = gen.let("valid", true);
-          cxt.block$data(valid2, () => loopUntilMissing(missing, valid2));
-          cxt.ok(valid2);
+          const valid3 = gen.let("valid", true);
+          cxt.block$data(valid3, () => loopUntilMissing(missing, valid3));
+          cxt.ok(valid3);
         } else {
           gen.if((0, code_1.checkMissingProp)(cxt, schema3, missing));
           (0, code_1.reportMissingProp)(cxt, missing);
@@ -76314,11 +76314,11 @@ var require_required2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
           gen.if((0, code_1.noPropertyInData)(gen, data, prop, opts.ownProperties), () => cxt.error());
         });
       }
-      function loopUntilMissing(missing, valid2) {
+      function loopUntilMissing(missing, valid3) {
         cxt.setParams({ missingProperty: missing });
         gen.forOf(missing, schemaCode, () => {
-          gen.assign(valid2, (0, code_1.propertyInData)(gen, data, missing, opts.ownProperties));
-          gen.if((0, codegen_1.not)(valid2), () => {
+          gen.assign(valid3, (0, code_1.propertyInData)(gen, data, missing, opts.ownProperties));
+          gen.if((0, codegen_1.not)(valid3), () => {
             cxt.error();
             gen.break();
           });
@@ -76375,10 +76375,10 @@ var require_uniqueItems2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
     code(cxt) {
       const { gen, data, $data, schema: schema3, parentSchema, schemaCode, it } = cxt;
       if (!$data && !schema3) return;
-      const valid2 = gen.let("valid");
+      const valid3 = gen.let("valid");
       const itemTypes = parentSchema.items ? (0, dataType_1.getSchemaTypes)(parentSchema.items) : [];
-      cxt.block$data(valid2, validateUniqueItems, (0, codegen_1._)`${schemaCode} === false`);
-      cxt.ok(valid2);
+      cxt.block$data(valid3, validateUniqueItems, (0, codegen_1._)`${schemaCode} === false`);
+      cxt.ok(valid3);
       function validateUniqueItems() {
         const i = gen.let("i", (0, codegen_1._)`${data}.length`);
         const j2 = gen.let("j");
@@ -76386,7 +76386,7 @@ var require_uniqueItems2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
           i,
           j: j2
         });
-        gen.assign(valid2, true);
+        gen.assign(valid3, true);
         gen.if((0, codegen_1._)`${i} > 1`, () => (canOptimize() ? loopN : loopN2)(i, j2));
       }
       function canOptimize() {
@@ -76403,7 +76403,7 @@ var require_uniqueItems2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
           gen.if((0, codegen_1._)`typeof ${indices}[${item}] == "number"`, () => {
             gen.assign(j2, (0, codegen_1._)`${indices}[${item}]`);
             cxt.error();
-            gen.assign(valid2, false).break();
+            gen.assign(valid3, false).break();
           }).code((0, codegen_1._)`${indices}[${item}] = ${i}`);
         });
       }
@@ -76412,7 +76412,7 @@ var require_uniqueItems2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
         const outer = gen.name("outer");
         gen.label(outer).for((0, codegen_1._)`;${i}--;`, () => gen.for((0, codegen_1._)`${j2} = ${i}; ${j2}--;`, () => gen.if((0, codegen_1._)`${eql}(${data}[${i}], ${data}[${j2}])`, () => {
           cxt.error();
-          gen.assign(valid2, false).break(outer);
+          gen.assign(valid3, false).break(outer);
         })));
       }
     }
@@ -76458,19 +76458,19 @@ var require_enum2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
       const useLoop = schema3.length >= it.opts.loopEnum;
       let eql;
       const getEql = () => eql !== null && eql !== void 0 ? eql : eql = (0, util_1.useFunc)(gen, equal_1.default);
-      let valid2;
+      let valid3;
       if (useLoop || $data) {
-        valid2 = gen.let("valid");
-        cxt.block$data(valid2, loopEnum);
+        valid3 = gen.let("valid");
+        cxt.block$data(valid3, loopEnum);
       } else {
         if (!Array.isArray(schema3)) throw new Error("ajv implementation error");
         const vSchema = gen.const("vSchema", schemaCode);
-        valid2 = (0, codegen_1.or)(...schema3.map((_x, i) => equalCode(vSchema, i)));
+        valid3 = (0, codegen_1.or)(...schema3.map((_x, i) => equalCode(vSchema, i)));
       }
-      cxt.pass(valid2);
+      cxt.pass(valid3);
       function loopEnum() {
-        gen.assign(valid2, false);
-        gen.forOf("v", schemaCode, (v) => gen.if((0, codegen_1._)`${getEql()}(${data}, ${v})`, () => gen.assign(valid2, true).break()));
+        gen.assign(valid3, false);
+        gen.forOf("v", schemaCode, (v) => gen.if((0, codegen_1._)`${getEql()}(${data}, ${v})`, () => gen.assign(valid3, true).break()));
       }
       function equalCode(vSchema, i) {
         const sch = schema3[i];
@@ -76546,18 +76546,18 @@ var require_additionalItems2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
       cxt.setParams({ len: items.length });
       cxt.pass((0, codegen_1._)`${len} <= ${items.length}`);
     } else if (typeof schema3 == "object" && !(0, util_1.alwaysValidSchema)(it, schema3)) {
-      const valid2 = gen.var("valid", (0, codegen_1._)`${len} <= ${items.length}`);
-      gen.if((0, codegen_1.not)(valid2), () => validateItems(valid2));
-      cxt.ok(valid2);
+      const valid3 = gen.var("valid", (0, codegen_1._)`${len} <= ${items.length}`);
+      gen.if((0, codegen_1.not)(valid3), () => validateItems(valid3));
+      cxt.ok(valid3);
     }
-    function validateItems(valid2) {
+    function validateItems(valid3) {
       gen.forRange("i", items.length, len, (i) => {
         cxt.subschema({
           keyword,
           dataProp: i,
           dataPropType: util_1.Type.Num
-        }, valid2);
-        if (!it.allErrors) gen.if((0, codegen_1.not)(valid2), () => gen.break());
+        }, valid3);
+        if (!it.allErrors) gen.if((0, codegen_1.not)(valid3), () => gen.break());
       });
     }
   }
@@ -76591,7 +76591,7 @@ var require_items2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
     const { gen, parentSchema, data, keyword, it } = cxt;
     checkStrictTuple(parentSchema);
     if (it.opts.unevaluated && schArr.length && it.items !== true) it.items = util_1.mergeEvaluated.items(gen, schArr.length, it.items);
-    const valid2 = gen.name("valid");
+    const valid3 = gen.name("valid");
     const len = gen.const("len", (0, codegen_1._)`${data}.length`);
     schArr.forEach((sch, i) => {
       if ((0, util_1.alwaysValidSchema)(it, sch)) return;
@@ -76599,8 +76599,8 @@ var require_items2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
         keyword,
         schemaProp: i,
         dataProp: i
-      }, valid2));
-      cxt.ok(valid2);
+      }, valid3));
+      cxt.ok(valid3);
     });
     function checkStrictTuple(sch) {
       const { opts, errSchemaPath } = it;
@@ -76697,16 +76697,16 @@ var require_contains2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
         return;
       }
       it.items = true;
-      const valid2 = gen.name("valid");
-      if (max2 === void 0 && min === 1) validateItems(valid2, () => gen.if(valid2, () => gen.break()));
+      const valid3 = gen.name("valid");
+      if (max2 === void 0 && min === 1) validateItems(valid3, () => gen.if(valid3, () => gen.break()));
       else if (min === 0) {
-        gen.let(valid2, true);
+        gen.let(valid3, true);
         if (max2 !== void 0) gen.if((0, codegen_1._)`${data}.length > 0`, validateItemsWithCount);
       } else {
-        gen.let(valid2, false);
+        gen.let(valid3, false);
         validateItemsWithCount();
       }
-      cxt.result(valid2, () => cxt.reset());
+      cxt.result(valid3, () => cxt.reset());
       function validateItemsWithCount() {
         const schValid = gen.name("_valid");
         const count = gen.let("count", 0);
@@ -76725,11 +76725,11 @@ var require_contains2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
       }
       function checkLimits(count) {
         gen.code((0, codegen_1._)`${count}++`);
-        if (max2 === void 0) gen.if((0, codegen_1._)`${count} >= ${min}`, () => gen.assign(valid2, true).break());
+        if (max2 === void 0) gen.if((0, codegen_1._)`${count} >= ${min}`, () => gen.assign(valid3, true).break());
         else {
-          gen.if((0, codegen_1._)`${count} > ${max2}`, () => gen.assign(valid2, false).break());
-          if (min === 1) gen.assign(valid2, true);
-          else gen.if((0, codegen_1._)`${count} >= ${min}`, () => gen.assign(valid2, true));
+          gen.if((0, codegen_1._)`${count} > ${max2}`, () => gen.assign(valid3, false).break());
+          if (min === 1) gen.assign(valid3, true);
+          else gen.if((0, codegen_1._)`${count} >= ${min}`, () => gen.assign(valid3, true));
         }
       }
     }
@@ -76799,17 +76799,17 @@ var require_dependencies2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
   exports.validatePropertyDeps = validatePropertyDeps;
   function validateSchemaDeps(cxt, schemaDeps = cxt.schema) {
     const { gen, data, keyword, it } = cxt;
-    const valid2 = gen.name("valid");
+    const valid3 = gen.name("valid");
     for (const prop in schemaDeps) {
       if ((0, util_1.alwaysValidSchema)(it, schemaDeps[prop])) continue;
       gen.if((0, code_1.propertyInData)(gen, data, prop, it.opts.ownProperties), () => {
         const schCxt = cxt.subschema({
           keyword,
           schemaProp: prop
-        }, valid2);
-        cxt.mergeValidEvaluated(schCxt, valid2);
-      }, () => gen.var(valid2, true));
-      cxt.ok(valid2);
+        }, valid3);
+        cxt.mergeValidEvaluated(schCxt, valid3);
+      }, () => gen.var(valid3, true));
+      cxt.ok(valid3);
     }
   }
   exports.validateSchemaDeps = validateSchemaDeps;
@@ -76830,7 +76830,7 @@ var require_propertyNames2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
     code(cxt) {
       const { gen, schema: schema3, data, it } = cxt;
       if ((0, util_1.alwaysValidSchema)(it, schema3)) return;
-      const valid2 = gen.name("valid");
+      const valid3 = gen.name("valid");
       gen.forIn("key", data, (key3) => {
         cxt.setParams({ propertyName: key3 });
         cxt.subschema({
@@ -76839,13 +76839,13 @@ var require_propertyNames2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
           dataTypes: ["string"],
           propertyName: key3,
           compositeRule: true
-        }, valid2);
-        gen.if((0, codegen_1.not)(valid2), () => {
+        }, valid3);
+        gen.if((0, codegen_1.not)(valid3), () => {
           cxt.error(true);
           if (!it.allErrors) gen.break();
         });
       });
-      cxt.ok(valid2);
+      cxt.ok(valid3);
     }
   };
   exports.default = def;
@@ -76907,20 +76907,20 @@ var require_additionalProperties2 = /* @__PURE__ */ __commonJSMin2(((exports) =>
           return;
         }
         if (typeof schema3 == "object" && !(0, util_1.alwaysValidSchema)(it, schema3)) {
-          const valid2 = gen.name("valid");
+          const valid3 = gen.name("valid");
           if (opts.removeAdditional === "failing") {
-            applyAdditionalSchema(key3, valid2, false);
-            gen.if((0, codegen_1.not)(valid2), () => {
+            applyAdditionalSchema(key3, valid3, false);
+            gen.if((0, codegen_1.not)(valid3), () => {
               cxt.reset();
               deleteAdditional(key3);
             });
           } else {
-            applyAdditionalSchema(key3, valid2);
-            if (!allErrors) gen.if((0, codegen_1.not)(valid2), () => gen.break());
+            applyAdditionalSchema(key3, valid3);
+            if (!allErrors) gen.if((0, codegen_1.not)(valid3), () => gen.break());
           }
         }
       }
-      function applyAdditionalSchema(key3, valid2, errors) {
+      function applyAdditionalSchema(key3, valid3, errors) {
         const subschema = {
           keyword: "additionalProperties",
           dataProp: key3,
@@ -76931,7 +76931,7 @@ var require_additionalProperties2 = /* @__PURE__ */ __commonJSMin2(((exports) =>
           createErrors: false,
           allErrors: false
         });
-        cxt.subschema(subschema, valid2);
+        cxt.subschema(subschema, valid3);
       }
     }
   };
@@ -76955,17 +76955,17 @@ var require_properties2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
       if (it.opts.unevaluated && allProps.length && it.props !== true) it.props = util_1.mergeEvaluated.props(gen, (0, util_1.toHash)(allProps), it.props);
       const properties = allProps.filter((p) => !(0, util_1.alwaysValidSchema)(it, schema3[p]));
       if (properties.length === 0) return;
-      const valid2 = gen.name("valid");
+      const valid3 = gen.name("valid");
       for (const prop of properties) {
         if (hasDefault(prop)) applyPropertySchema(prop);
         else {
           gen.if((0, code_1.propertyInData)(gen, data, prop, it.opts.ownProperties));
           applyPropertySchema(prop);
-          if (!it.allErrors) gen.else().var(valid2, true);
+          if (!it.allErrors) gen.else().var(valid3, true);
           gen.endIf();
         }
         cxt.it.definedProperties.add(prop);
-        cxt.ok(valid2);
+        cxt.ok(valid3);
       }
       function hasDefault(prop) {
         return it.opts.useDefaults && !it.compositeRule && schema3[prop].default !== void 0;
@@ -76975,7 +76975,7 @@ var require_properties2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
           keyword: "properties",
           schemaProp: prop,
           dataProp: prop
-        }, valid2);
+        }, valid3);
       }
     }
   };
@@ -76998,7 +76998,7 @@ var require_patternProperties2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
       const alwaysValidPatterns = patterns.filter((p) => (0, util_1.alwaysValidSchema)(it, schema3[p]));
       if (patterns.length === 0 || alwaysValidPatterns.length === patterns.length && (!it.opts.unevaluated || it.props === true)) return;
       const checkProperties = opts.strictSchema && !opts.allowMatchingProperties && parentSchema.properties;
-      const valid2 = gen.name("valid");
+      const valid3 = gen.name("valid");
       if (it.props !== true && !(it.props instanceof codegen_1.Name)) it.props = (0, util_2.evaluatedPropsToName)(gen, it.props);
       const { props } = it;
       validatePatternProperties();
@@ -77007,9 +77007,9 @@ var require_patternProperties2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
           if (checkProperties) checkMatchingProperties(pat);
           if (it.allErrors) validateProperties(pat);
           else {
-            gen.var(valid2, true);
+            gen.var(valid3, true);
             validateProperties(pat);
-            gen.if(valid2);
+            gen.if(valid3);
           }
         }
       }
@@ -77025,9 +77025,9 @@ var require_patternProperties2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
               schemaProp: pat,
               dataProp: key3,
               dataPropType: util_2.Type.Str
-            }, valid2);
+            }, valid3);
             if (it.opts.unevaluated && props !== true) gen.assign((0, codegen_1._)`${props}[${key3}]`, true);
-            else if (!alwaysValid && !it.allErrors) gen.if((0, codegen_1.not)(valid2), () => gen.break());
+            else if (!alwaysValid && !it.allErrors) gen.if((0, codegen_1.not)(valid3), () => gen.break());
           });
         });
       }
@@ -77048,14 +77048,14 @@ var require_not2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
         cxt.fail();
         return;
       }
-      const valid2 = gen.name("valid");
+      const valid3 = gen.name("valid");
       cxt.subschema({
         keyword: "not",
         compositeRule: true,
         createErrors: false,
         allErrors: false
-      }, valid2);
-      cxt.failResult(valid2, () => cxt.reset(), () => cxt.error());
+      }, valid3);
+      cxt.failResult(valid3, () => cxt.reset(), () => cxt.error());
     },
     error: { message: "must NOT be valid" }
   };
@@ -77089,12 +77089,12 @@ var require_oneOf2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
       if (!Array.isArray(schema3)) throw new Error("ajv implementation error");
       if (it.opts.discriminator && parentSchema.discriminator) return;
       const schArr = schema3;
-      const valid2 = gen.let("valid", false);
+      const valid3 = gen.let("valid", false);
       const passing = gen.let("passing", null);
       const schValid = gen.name("_valid");
       cxt.setParams({ passing });
       gen.block(validateOneOf);
-      cxt.result(valid2, () => cxt.reset(), () => cxt.error(true));
+      cxt.result(valid3, () => cxt.reset(), () => cxt.error(true));
       function validateOneOf() {
         schArr.forEach((sch, i) => {
           let schCxt;
@@ -77104,9 +77104,9 @@ var require_oneOf2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
             schemaProp: i,
             compositeRule: true
           }, schValid);
-          if (i > 0) gen.if((0, codegen_1._)`${schValid} && ${valid2}`).assign(valid2, false).assign(passing, (0, codegen_1._)`[${passing}, ${i}]`).else();
+          if (i > 0) gen.if((0, codegen_1._)`${schValid} && ${valid3}`).assign(valid3, false).assign(passing, (0, codegen_1._)`[${passing}, ${i}]`).else();
           gen.if(schValid, () => {
-            gen.assign(valid2, true);
+            gen.assign(valid3, true);
             gen.assign(passing, i);
             if (schCxt) cxt.mergeEvaluated(schCxt, codegen_1.Name);
           });
@@ -77125,14 +77125,14 @@ var require_allOf2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
     code(cxt) {
       const { gen, schema: schema3, it } = cxt;
       if (!Array.isArray(schema3)) throw new Error("ajv implementation error");
-      const valid2 = gen.name("valid");
+      const valid3 = gen.name("valid");
       schema3.forEach((sch, i) => {
         if ((0, util_1.alwaysValidSchema)(it, sch)) return;
         const schCxt = cxt.subschema({
           keyword: "allOf",
           schemaProp: i
-        }, valid2);
-        cxt.ok(valid2);
+        }, valid3);
+        cxt.ok(valid3);
         cxt.mergeEvaluated(schCxt);
       });
     }
@@ -77157,7 +77157,7 @@ var require_if2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
       const hasThen = hasSchema(it, "then");
       const hasElse = hasSchema(it, "else");
       if (!hasThen && !hasElse) return;
-      const valid2 = gen.let("valid", true);
+      const valid3 = gen.let("valid", true);
       const schValid = gen.name("_valid");
       validateIf();
       cxt.reset();
@@ -77167,7 +77167,7 @@ var require_if2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
         gen.if(schValid, validateClause("then", ifClause), validateClause("else", ifClause));
       } else if (hasThen) gen.if(schValid, validateClause("then"));
       else gen.if((0, codegen_1.not)(schValid), validateClause("else"));
-      cxt.pass(valid2, () => cxt.error(true));
+      cxt.pass(valid3, () => cxt.error(true));
       function validateIf() {
         const schCxt = cxt.subschema({
           keyword: "if",
@@ -77180,8 +77180,8 @@ var require_if2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
       function validateClause(keyword, ifClause) {
         return () => {
           const schCxt = cxt.subschema({ keyword }, schValid);
-          gen.assign(valid2, schValid);
-          cxt.mergeValidEvaluated(schCxt, valid2);
+          gen.assign(valid3, schValid);
+          cxt.mergeValidEvaluated(schCxt, valid3);
           if (ifClause) gen.assign(ifClause, (0, codegen_1._)`${keyword}`);
           else cxt.setParams({ ifClause: keyword });
         };
@@ -77404,20 +77404,20 @@ var require_discriminator2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
       if (typeof tagName != "string") throw new Error("discriminator: requires propertyName");
       if (schema3.mapping) throw new Error("discriminator: mapping is not supported");
       if (!oneOf) throw new Error("discriminator: requires oneOf keyword");
-      const valid2 = gen.let("valid", false);
+      const valid3 = gen.let("valid", false);
       const tag2 = gen.const("tag", (0, codegen_1._)`${data}${(0, codegen_1.getProperty)(tagName)}`);
       gen.if((0, codegen_1._)`typeof ${tag2} == "string"`, () => validateMapping(), () => cxt.error(false, {
         discrError: types_1.DiscrError.Tag,
         tag: tag2,
         tagName
       }));
-      cxt.ok(valid2);
+      cxt.ok(valid3);
       function validateMapping() {
         const mapping = getMapping();
         gen.if(false);
         for (const tagValue in mapping) {
           gen.elseIf((0, codegen_1._)`${tag2} === ${tagValue}`);
-          gen.assign(valid2, applyTagSchema(mapping[tagValue]));
+          gen.assign(valid3, applyTagSchema(mapping[tagValue]));
         }
         gen.else();
         cxt.error(false, {
@@ -77753,20 +77753,20 @@ var require_dynamicRef2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
     const anchor2 = ref.slice(1);
     if (it.allErrors) _dynamicRef();
     else {
-      const valid2 = gen.let("valid", false);
-      _dynamicRef(valid2);
-      cxt.ok(valid2);
+      const valid3 = gen.let("valid", false);
+      _dynamicRef(valid3);
+      cxt.ok(valid3);
     }
-    function _dynamicRef(valid2) {
+    function _dynamicRef(valid3) {
       if (it.schemaEnv.root.dynamicAnchors[anchor2]) {
         const v = gen.let("_v", (0, codegen_1._)`${names_1.default.dynamicAnchors}${(0, codegen_1.getProperty)(anchor2)}`);
-        gen.if(v, _callRef(v, valid2), _callRef(it.validateName, valid2));
-      } else _callRef(it.validateName, valid2)();
+        gen.if(v, _callRef(v, valid3), _callRef(it.validateName, valid3));
+      } else _callRef(it.validateName, valid3)();
     }
-    function _callRef(validate3, valid2) {
-      return valid2 ? () => gen.block(() => {
+    function _callRef(validate3, valid3) {
+      return valid3 ? () => gen.block(() => {
         (0, ref_1.callRef)(cxt, validate3);
-        gen.let(valid2, true);
+        gen.let(valid3, true);
       }) : () => (0, ref_1.callRef)(cxt, validate3);
     }
   }
@@ -77889,13 +77889,13 @@ var require_unevaluatedProperties2 = /* @__PURE__ */ __commonJSMin2(((exports) =
           return;
         }
         if (!(0, util_1.alwaysValidSchema)(it, schema3)) {
-          const valid2 = gen.name("valid");
+          const valid3 = gen.name("valid");
           cxt.subschema({
             keyword: "unevaluatedProperties",
             dataProp: key3,
             dataPropType: util_1.Type.Str
-          }, valid2);
-          if (!allErrors) gen.if((0, codegen_1.not)(valid2), () => gen.break());
+          }, valid3);
+          if (!allErrors) gen.if((0, codegen_1.not)(valid3), () => gen.break());
         }
       }
       function unevaluatedDynamic(evaluatedProps, key3) {
@@ -77931,19 +77931,19 @@ var require_unevaluatedItems2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
         cxt.setParams({ len: items });
         cxt.fail((0, codegen_1._)`${len} > ${items}`);
       } else if (typeof schema3 == "object" && !(0, util_1.alwaysValidSchema)(it, schema3)) {
-        const valid2 = gen.var("valid", (0, codegen_1._)`${len} <= ${items}`);
-        gen.if((0, codegen_1.not)(valid2), () => validateItems(valid2, items));
-        cxt.ok(valid2);
+        const valid3 = gen.var("valid", (0, codegen_1._)`${len} <= ${items}`);
+        gen.if((0, codegen_1.not)(valid3), () => validateItems(valid3, items));
+        cxt.ok(valid3);
       }
       it.items = true;
-      function validateItems(valid2, from) {
+      function validateItems(valid3, from) {
         gen.forRange("i", from, len, (i) => {
           cxt.subschema({
             keyword: "unevaluatedItems",
             dataProp: i,
             dataPropType: util_1.Type.Num
-          }, valid2);
-          if (!it.allErrors) gen.if((0, codegen_1.not)(valid2), () => gen.break());
+          }, valid3);
+          if (!it.allErrors) gen.if((0, codegen_1.not)(valid3), () => gen.break());
         });
       }
     }
@@ -78890,8 +78890,8 @@ var require_formats2 = /* @__PURE__ */ __commonJSMin2(((exports) => {
     if (!matches3) return false;
     const year = +matches3[1];
     const month = +matches3[2];
-    const day = +matches3[3];
-    return month >= 1 && month <= 12 && day >= 1 && day <= (month === 2 && isLeapYear(year) ? 29 : DAYS[month]);
+    const day2 = +matches3[3];
+    return month >= 1 && month <= 12 && day2 >= 1 && day2 <= (month === 2 && isLeapYear(year) ? 29 : DAYS[month]);
   }
   function compareDate(d1, d2) {
     if (!(d1 && d2)) return void 0;
@@ -81169,7 +81169,7 @@ async function serveTable(pipe2, secret, launch2, embedded) {
 import { createServer as createServer5 } from "node:http";
 import { readFileSync as readFileSync9, writeFileSync as writeFileSync8, mkdirSync as mkdirSync8 } from "node:fs";
 import { randomBytes as randomBytes9, timingSafeEqual as timingSafeEqual5, createHash as createHash30 } from "node:crypto";
-import { join as join33, resolve as resolve8 } from "node:path";
+import { join as join34, resolve as resolve8 } from "node:path";
 
 // experiments/mcp-workbench/platform.mjs
 import { join as join2 } from "node:path";
@@ -83322,8 +83322,8 @@ function tableOutcome(state, item, next, raw) {
 function setupOrderOutcome(state, item, answer, locale) {
   if (!needsOrder(state) || item.kind === "chat") return null;
   const order = answer.playerOrder;
-  const valid2 = Array.isArray(order) && order.length === state.players.count + 1 && new Set(order).size === order.length && order.every((id2) => state.players.order.includes(id2));
-  const ready2 = valid2 && answer.setupReady === true;
+  const valid3 = Array.isArray(order) && order.length === state.players.count + 1 && new Set(order).size === order.length && order.every((id2) => state.players.order.includes(id2));
+  const ready2 = valid3 && answer.setupReady === true;
   const message2 = ready2 ? answer.message : ["input", "setup"].includes(answer.phase) && answer.message.trim() ? answer.message : serverText("Who starts, and in what order do all players play?", locale);
   const first = ready2 ? order[0] : null;
   return {
@@ -97353,23 +97353,23 @@ function parse_EncryptionHeader(blob, length) {
   o.Flags = blob.read_shift(4) & 63;
   blob.l += 4;
   o.AlgID = blob.read_shift(4);
-  var valid2 = false;
+  var valid3 = false;
   switch (o.AlgID) {
     case 26126:
     case 26127:
     case 26128:
-      valid2 = o.Flags == 36;
+      valid3 = o.Flags == 36;
       break;
     case 26625:
-      valid2 = o.Flags == 4;
+      valid3 = o.Flags == 4;
       break;
     case 0:
-      valid2 = o.Flags == 16 || o.Flags == 4 || o.Flags == 36;
+      valid3 = o.Flags == 16 || o.Flags == 4 || o.Flags == 36;
       break;
     default:
       throw "Unrecognized encryption algorithm: " + o.AlgID;
   }
-  if (!valid2) throw new Error("Encryption Flags/AlgID mismatch");
+  if (!valid3) throw new Error("Encryption Flags/AlgID mismatch");
   o.AlgIDHash = blob.read_shift(4);
   o.KeySize = blob.read_shift(4);
   o.ProviderType = blob.read_shift(4);
@@ -122055,8 +122055,8 @@ function libraryTransfer({ lib, cache: cache2, prepared, preparation, jobs: jobs
     });
     if (!decoded.textOnly) decoded.payload.games = decoded.payload.games.map((g) => {
       if (g.kind !== "game" || !isReady(g)) return g;
-      const a = g.strategy?.analysis, valid2 = a && a.rulesDigest === hash8(playableText(g, g.analysis)) && a.digest === hash8(JSON.stringify([g.strategy.sources.map((s) => s.sha256), g.strategy.notes, g.strategy.online]));
-      const entry = projectTextGame(g, g.analysis, valid2 ? g.strategy : null);
+      const a = g.strategy?.analysis, valid3 = a && a.rulesDigest === hash8(playableText(g, g.analysis)) && a.digest === hash8(JSON.stringify([g.strategy.sources.map((s) => s.sha256), g.strategy.notes, g.strategy.online]));
+      const entry = projectTextGame(g, g.analysis, valid3 ? g.strategy : null);
       return restoreTextGame(readTextGames({ games: [entry] })[0], stamp2);
     });
     return decoded;
@@ -129946,6 +129946,14 @@ async function cameraRig(directory, { savePhoto, current, now = Date.now, timeou
   try {
     const saved = JSON.parse(await readFile11(file2, "utf8"));
     preset = { slots: cameraSlots(saved.slots) };
+    if (saved.reviewedTableViews !== true) {
+      let primary = false;
+      for (const slot of preset.slots) {
+        if (!slot.enabled || slot.role !== "table") continue;
+        if (primary) slot.enabled = false;
+        primary = true;
+      }
+    }
   } catch (e) {
     if (e.code !== "ENOENT") throw e;
   }
@@ -130054,7 +130062,7 @@ async function cameraRig(directory, { savePhoto, current, now = Date.now, timeou
     },
     async savePreset(d) {
       if (saving) throw fail7("Camera settings are being saved.");
-      const next = { slots: cameraSlots(d.slots) };
+      const next = { reviewedTableViews: true, slots: cameraSlots(d.slots) };
       saving = true;
       const tmp = file2 + "." + randomUUID20() + ".tmp";
       try {
@@ -132408,7 +132416,7 @@ var GUIDE_URL = "https://tsoup.pages.dev/quick-guide";
 var revision2 = (html2) => Number(html2.match(/<meta\s+name="tsoup-guide-revision"\s+content="(\d{10})"/i)?.[1] || 0);
 function guideSource({ fallback, url: url4 = GUIDE_URL, fetcher = globalThis.fetch, now = Date.now, ttl = 6e4, timeout = 1800 } = {}) {
   let cached3 = null, expires = 0, pending = null;
-  const valid2 = (html2) => typeof html2 === "string" && html2.includes('name="tsoup-guide-edition" content="plugin-1"') && html2.includes('id="tsoup-help-data"') && html2.includes('id="quick-start"');
+  const valid3 = (html2) => typeof html2 === "string" && html2.includes('name="tsoup-guide-edition" content="plugin-1"') && html2.includes('id="tsoup-help-data"') && html2.includes('id="quick-start"');
   return async () => {
     if (cached3 && now() < expires) return cached3;
     if (pending) return pending;
@@ -132424,7 +132432,7 @@ function guideSource({ fallback, url: url4 = GUIDE_URL, fetcher = globalThis.fet
           parts.push(part2);
         }
         const html2 = Buffer.concat(parts).toString("utf8");
-        if (!valid2(html2)) throw Error("GUIDE_EDITION");
+        if (!valid3(html2)) throw Error("GUIDE_EDITION");
         const current = cached3 || await fallback();
         cached3 = revision2(html2) >= revision2(current) ? html2 : current;
       } catch {
@@ -132486,11 +132494,71 @@ async function openExternalTable(url4, { platform = process.platform, execute = 
   return { mode: "new-window" };
 }
 
+// experiments/mcp-workbench/plugin-updates.mjs
+import { readFile as readFile14, writeFile as writeFile13, mkdir as mkdir11 } from "node:fs/promises";
+import { join as join33 } from "node:path";
+var releaseURL = "https://tsoup.pages.dev/releases/windows-plugins.json";
+var valid2 = (v) => typeof v === "string" && /^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/.test(v);
+function newer2(v, current) {
+  if (!valid2(v) || !valid2(current)) return false;
+  const a = current.split(".");
+  return v.split(".").map((x, i) => Number(x) - Number(a[i])).find((n) => n !== 0) > 0;
+}
+var day = 864e5;
+function pluginUpdates({ directory, current, fetcher = globalThis.fetch, now = Date.now, timeout = 3500 }) {
+  const path = join33(directory, "plugin-release-check.json");
+  let next = 0, pending = null, available = null;
+  async function check2() {
+    try {
+      const stored = JSON.parse(await readFile14(path, "utf8"));
+      if (stored.current === current && valid2(stored.version) && Number.isSafeInteger(stored.at) && stored.at <= now() && now() - stored.at < day) {
+        next = stored.at + day;
+        return stored.version;
+      }
+    } catch {
+    }
+    const response = await fetcher(releaseURL, { signal: AbortSignal.timeout(timeout), redirect: "error", credentials: "omit", headers: { Accept: "application/json" } });
+    if (!response.ok || !/^application\/json\b/i.test(response.headers.get("content-type") || "")) throw Error("Release unavailable");
+    const chunks = [];
+    let size2 = 0;
+    for await (const chunk of response.body) {
+      if ((size2 += chunk.length) > 1024) throw Error("Invalid release");
+      chunks.push(chunk);
+    }
+    const { schema: schema3, version: version4 } = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    if (schema3 !== 1 || !valid2(version4)) throw Error("Invalid release");
+    const at = now();
+    next = at + day;
+    try {
+      await mkdir11(directory, { recursive: true });
+      await writeFile13(path, JSON.stringify({ current, version: version4, at }), "utf8");
+    } catch {
+    }
+    return version4;
+  }
+  function refresh() {
+    if (!pending && now() >= next) {
+      next = now() + day;
+      pending = check2().then((v) => {
+        available = newer2(v, current) ? v : null;
+      }).catch(() => {
+      }).finally(() => {
+        pending = null;
+      });
+    }
+    return pending;
+  }
+  return { refresh, view() {
+    void refresh();
+    return available;
+  } };
+}
+
 // experiments/mcp-workbench/server.mjs
 var HERE = fileURLToPath3(new URL(".", import.meta.url));
-var URI = "ui://tsoup-workbench/original-flow-v0.85.44.html";
+var URI = "ui://tsoup-workbench/original-flow-v0.85.45.html";
 var json2 = (value) => ({ content: [{ type: "text", text: JSON.stringify(value) }], structuredContent: value });
-async function start({ directory, libraryDirectory, matchDirectory, assets = HERE, desktopPort = 0, phonePage = null, phoneAddress, allowLoopback = false, secureTransportFactory = null, gameSocketFactory = null, supportSocketFactory = null, openExternal = openExternalDocument, openTable = openExternalTable, openInBrowser = false, native = false, runtimeOptions = {}, presenceNow, guideURL = native ? GUIDE_URL : null, guideFetcher } = {}) {
+async function start({ updateFetcher, directory, libraryDirectory, matchDirectory, assets = HERE, desktopPort = 0, phonePage = null, phoneAddress, allowLoopback = false, secureTransportFactory = null, gameSocketFactory = null, supportSocketFactory = null, openExternal = openExternalDocument, openTable = openExternalTable, openInBrowser = false, native = false, runtimeOptions = {}, presenceNow, guideURL = native ? GUIDE_URL : null, guideFetcher } = {}) {
   if (!directory) throw Error("A data directory is required.");
   const runtime = native ? nativeRuntime({ directory, ...runtimeOptions }) : null;
   if (runtime) void runtime.start().catch(() => {
@@ -132499,7 +132567,8 @@ async function start({ directory, libraryDirectory, matchDirectory, assets = HER
   const supportSocket = supportSocketFactory || (runtime ? ((token2, opts) => runtime.socketFactory(token2, { ...opts, purpose: "help", actorId: "support" })) : (() => {
     throw Error("Ask tsoup requires the independent local AI connection.");
   }));
-  const readGuide = guideSource({ url: guideURL, fetcher: guideFetcher || globalThis.fetch, fallback: () => readFileSync9(join33(assets, "manual.html"), "utf8") });
+  const updates = native && (updateFetcher || guideURL === GUIDE_URL) && process.platform === "win32" ? pluginUpdates({ directory, current: "0.85.45", fetcher: updateFetcher }) : null;
+  const readGuide = guideSource({ url: guideURL, fetcher: guideFetcher || globalThis.fetch, fallback: () => readFileSync9(join34(assets, "manual.html"), "utf8") });
   const engine = await launch({ directory, libraryDirectory, matchDirectory, host: "127.0.0.1", listenPort: 0, account, socketFactory: gameSocketFactory || runtime?.socketFactory || bridge.socketFactory, preparationSocket: runtime ? ((token2, opts) => runtime.socketFactory(token2, { ...opts, purpose: "rules", actorId: "rules" })) : bridge.socketFactory, supportSocket, supportManual: readGuide, autoWifi: false });
   const engineURL = new URL(engine.localUrl), secret = engineURL.hash.slice(1), engineOrigin = engineURL.origin;
   const openClients = /* @__PURE__ */ new Map();
@@ -132515,7 +132584,7 @@ async function start({ directory, libraryDirectory, matchDirectory, assets = HER
     return { closed: false, url: base2 + "/#token=" + token };
   };
   const inUse = () => !!closingWindow || engine.library.busy() || !windowClosed && (Date.now() - lastBrowser < 18e4 || presence.active());
-  const launcher = runtime ? browserLaunch({ version: "0.85.44", reopen, openTable, enabled: openInBrowser }) : null;
+  const launcher = runtime ? browserLaunch({ version: "0.85.45", reopen, openTable, enabled: openInBrowser }) : null;
   const releaseIdle = matchDirectory && native ? setInterval(() => {
     if (!windowClosed && !inUse() && engine.match.ownsTable() && !engine.match.view().busy && lastBrowser) {
       void command({ command: "window_close", args: {} }).catch(() => {
@@ -132552,7 +132621,7 @@ async function start({ directory, libraryDirectory, matchDirectory, assets = HER
       s.phoneMicrophoneReady = !windowClosed && presence.microphoneReady();
       s.phoneMicrophoneStatus = presence.microphoneStatus();
       s.phoneConnection = windowClosed ? "disconnected" : presence.status();
-      s.applicationUpdate = null;
+      s.applicationUpdate = updates?.view() || null;
       s.controllerUrl = base2 + "/controller#token=" + token;
       if (known) {
         const { games, ...state } = s;
@@ -132764,7 +132833,7 @@ async function start({ directory, libraryDirectory, matchDirectory, assets = HER
         return send(403, { error: "COMMAND" });
       }
       if (req.method === "GET" && req.url === "/manual.html") return send(200, await readGuide(), "text/html;charset=utf-8");
-      if (req.method === "GET" && ["/", "/controller"].includes(req.url)) return send(200, readFileSync9(join33(assets, req.url === "/" ? "browser.html" : "controller.html")), "text/html;charset=utf-8");
+      if (req.method === "GET" && ["/", "/controller"].includes(req.url)) return send(200, readFileSync9(join34(assets, req.url === "/" ? "browser.html" : "controller.html")), "text/html;charset=utf-8");
       if (req.method !== "POST" || req.url !== "/api" || req.headers.origin !== base2 || req.headers["x-tsoup-lab"] !== "1" || !equal(req.headers.authorization, "Bearer " + token)) return send(403, { error: "AUTH" });
       lastBrowser = Date.now();
       let size2 = 0, parts = [];
@@ -132801,7 +132870,7 @@ async function start({ directory, libraryDirectory, matchDirectory, assets = HER
   if (phonePage) phone2 = await startPhone({ command, pageURL: phonePage, address: phoneAddress, allowLoopback, secureTransportFactory });
   function createEndpoint() {
     if (launcher) return launcher.endpoint();
-    const mcp2 = new McpServer({ name: "tsoup!", version: "0.85.44" }, { instructions: "tsoup! board game companion. Open workbench_open to prepare the table and connect the controller. " + gameHostContract });
+    const mcp2 = new McpServer({ name: "tsoup!", version: "0.85.45" }, { instructions: "tsoup! board game companion. Open workbench_open to prepare the table and connect the controller. " + gameHostContract });
     const add = (name, schema3, fn, appOnly = false, ui = false) => j(mcp2, name, { description: { workbench_pending: "Recover the exact request currently assigned to this game chat after a missing app notification; read only.", workbench_read_rules: "Read the exact prepared game guide already supplied to this AI session. No source or web search." }[name] || name, inputSchema: schema3, annotations: { destructiveHint: false, openWorldHint: false }, _meta: { ui: { visibility: appOnly ? ["app"] : ["app", "model"], ...ui ? { resourceUri: URI } : {} } } }, async (a) => {
       try {
         return await fn(a);
@@ -132843,7 +132912,7 @@ async function start({ directory, libraryDirectory, matchDirectory, assets = HER
     add("workbench_reply", external_exports.object({ client: external_exports.string(), id: external_exports.string(), session: external_exports.string(), research: external_exports.object({ searched: external_exports.boolean() }).optional(), answer: external_exports.union([external_exports.string().max(5e5), external_exports.record(external_exports.string(), external_exports.unknown())]) }), (a) => json2(bridge.reply(a)));
     add("workbench_read_source", external_exports.object({ client: external_exports.string(), id: external_exports.string(), session: external_exports.string(), url: external_exports.string().url() }), async (a) => json2(await bridge.readSource(a)));
     function widgetHTML() {
-      const html2 = readFileSync9(join33(assets, "widget.html"), "utf8");
+      const html2 = readFileSync9(join34(assets, "widget.html"), "utf8");
       const panel = panelKey ? { url: base2 + "/embedded", key: panelKey } : null;
       return html2.replace("globalThis.TSOUP_EMBEDDED=true;", () => "globalThis.TSOUP_EMBEDDED=true;globalThis.TSOUP_BACKGROUND_AI=" + !!runtime + ";globalThis.TSOUP_PANEL=" + JSON.stringify(panel) + ";");
     }
@@ -132864,22 +132933,22 @@ async function start({ directory, libraryDirectory, matchDirectory, assets = HER
 }
 if (process.argv[1] && pathToFileURL3(resolve8(process.argv[1])).href === import.meta.url) {
   console.log = (...args) => console.error(...args);
-  const directory = process.env.TSOUP_WORKBENCH_DIR || join33(localDataRoot(), "tsoup-labs", process.env.TSOUP_WORKBENCH_PROVIDER === "claude" ? "workbench-claude" : "workbench-original");
+  const directory = process.env.TSOUP_WORKBENCH_DIR || join34(localDataRoot(), "tsoup-labs", process.env.TSOUP_WORKBENCH_PROVIDER === "claude" ? "workbench-claude" : "workbench-original");
   mkdirSync8(directory, { recursive: true });
   const launchTable = async () => {
-    const connection = join33(directory, "connection.json");
+    const connection = join34(directory, "connection.json");
     let desktopPort = 0;
     try {
       const previous = new URL(JSON.parse(readFileSync9(connection, "utf8")).url);
       if (previous.hostname === "127.0.0.1" && Number(previous.port) >= 1024) desktopPort = Number(previous.port);
     } catch {
     }
-    const lab = await start({ directory, desktopPort, matchDirectory: process.env.TSOUP_WORKBENCH_DIR ? void 0 : join33(localDataRoot(), "tsoup", "shared", "matches"), libraryDirectory: process.env.TSOUP_WORKBENCH_DIR ? void 0 : join33(localDataRoot(), "tsoup", "shared"), assets: HERE, phonePage: process.env.TSOUP_WORKBENCH_PHONE_PAGE || null, openInBrowser: process.env.TSOUP_WORKBENCH_OPEN_BROWSER !== "0", native: true, runtimeOptions: { provider: process.env.TSOUP_WORKBENCH_PROVIDER === "claude" ? "claude" : "chatgpt" } });
+    const lab = await start({ directory, desktopPort, matchDirectory: process.env.TSOUP_WORKBENCH_DIR ? void 0 : join34(localDataRoot(), "tsoup", "shared", "matches"), libraryDirectory: process.env.TSOUP_WORKBENCH_DIR ? void 0 : join34(localDataRoot(), "tsoup", "shared"), assets: HERE, phonePage: process.env.TSOUP_WORKBENCH_PHONE_PAGE || null, openInBrowser: process.env.TSOUP_WORKBENCH_OPEN_BROWSER !== "0", native: true, runtimeOptions: { provider: process.env.TSOUP_WORKBENCH_PROVIDER === "claude" ? "claude" : "chatgpt" } });
     writeFileSync8(connection, JSON.stringify({ pid: process.pid, url: lab.url, controllerURL: lab.controllerURL }));
     return lab;
   };
   if (process.platform === "win32") {
-    await windowsHost(directory, "0.85.44", launchTable);
+    await windowsHost(directory, "0.85.45", launchTable);
   } else {
     const lab = await launchTable();
     await lab.mcp.connect(new StdioServerTransport());

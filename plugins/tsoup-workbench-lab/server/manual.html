@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Install the tsoup! plugin, prepare rules in your browser and play a physical board game using your phone or tablet.">
 <meta name="tsoup-guide-edition" content="plugin-1">
-<meta name="tsoup-guide-revision" content="2026121511">
+<meta name="tsoup-guide-revision" content="2026121619">
 <title>tsoup! — Plugin user guide</title>
 <style>
 :root{color-scheme:light;--paper:#fffef9;--ink:#20352f;--muted:#52665e;--accent:#1b6254;--line:#d8dfd5;--wash:#edf2e9;--soft:#f6f6ef}
@@ -292,6 +292,7 @@ footer{font-size:8pt;padding:15pt 0 0}
 <p><strong>Claude:</strong> independent opponents also need the official <strong>Claude Code</strong> client on the computer and access through your Claude plan. The desktop extension alone does not include that client. If tsoup says it is missing, follow <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">Anthropic's installation instructions</a> once. Then reopen tsoup. When <span class="ui">Sign in to Claude</span> appears, select it and complete the sign-in page that opens. You normally only repeat sign-in if it expires.</p>
 <p>Use your provider's account and available allowance. This plugin does not switch to separately billed API access if the account connection is unavailable.</p>
 <h4 id="update-plugin">Updating the plugin</h4>
+<p>On Windows, the desktop plugin checks a small public version file once a day while you use the table. The check sends no game content. If an update is available, choose <strong>View release on GitHub</strong> to get the matching download, or close the notice for this tab. The plugin never installs updates automatically.</p>
 <p>Let rule preparation finish. Save any match you want to keep, close the table and close old tsoup! tabs. Use the same method you used for installation.</p>
 <ul><li><strong>ChatGPT ZIP.</strong> Open your existing tsoup! entry in Plugins on the web. Choose <span class="ui">Upload new version</span> and select the new ZIP. In some layouts, open <span class="ui">More actions → Edit → More actions</span> to find it. If the option is missing, check the workspace, your editing permissions and how the plugin was installed. An imported ZIP copy does not receive automatic updates from its creator.</li>
 <li><strong>Local marketplace.</strong> Replace the contents of the original source folder with the new marketplace contents. Refresh that marketplace and update the existing plugin.</li>
@@ -332,9 +333,18 @@ footer{font-size:8pt;padding:15pt 0 0}
 <details class="topic" id="prepare"><summary><span class="topic-title">Prepare or update the rules</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
 <p><strong>No one needs to program an opponent for your game.</strong> You supply the rules. On each turn, the AI uses the prepared rules and the current position to work out its options, choose a move and adapt its strategy as you play. Strategy notes are optional.</p>
 <p><strong>Planning to play today?</strong> If a ready <strong>.tsoup</strong> package covers your edition and expansions, import it to save your AI allowance for the match. Otherwise, prepare the rules ahead of time.</p>
+<h4 id="what-to-include">What materials should I include?</h4>
+<p><strong>Start with the rulebook.</strong> For many games, that’s enough. Check what’s missing before you photograph anything. Look online for digital copies that match your edition and expansions.</p>
+<ul>
+<li><strong>Board or map.</strong> If the rulebook doesn’t clearly show the layout, add a digital image or a photo taken from directly above. Make sure space names, connections and symbols are easy to see.</li>
+<li><strong>Cards.</strong> Check every deck, including expansions. Include each card’s name and effect, with any costs, conditions and timing. If the rulebook leaves these out, look online first for a card database or spreadsheet that matches your edition. Upload the list as text or a spreadsheet. A quick search often turns up the whole deck. 🙂 If you can’t find the text, lay the cards flat and photograph several at once. Even 20 cards can fit in one photo if you can still read the text and symbols when you zoom in. Upload as many photos as needed to cover the deck. tsoup! analyzes the photos to identify what each card does.</li>
+<li><strong>Player boards, tiles and aids.</strong> Include these only if they explain something the rulebook leaves out.</li>
+</ul>
+<p>Once the AI knows what a card does, it can often recognise it by title alone during play. The camera doesn’t need to pick up every line of small print.</p>
+<h4>How to prepare your game</h4>
 <p>Use <span class="ui">Library → Add New Board Game</span> in the browser. Rule preparation runs in its own AI session. You can switch conversations while it runs. Keep the desktop app running and the browser window open.</p>
 <ol><li>Enter the title and check the edition. A BoardGameGeek link or ID helps identify the game. Supply the actual rules as well. Use <span class="ui">Add expansion</span> for each expansion you want to include.</li>
-<li id="materials">Open <span class="ui">Materials &amp; notes</span>. Use <span class="ui">Choose files</span> or <span class="ui">Choose folder and subfolders</span>. Check the list and any skipped files. Identical files are skipped even when selected from different folders.</li>
+<li id="materials">Open <span class="ui">Materials &amp; notes</span>. Select individual files with <span class="ui">Choose files</span>, or gather everything in one folder and import it all at once with <span class="ui">Choose folder and subfolders</span>. Check the list and any skipped files. Identical files are skipped even when selected from different folders.</li>
 <li>Put house rules and clarifications under <span class="ui">Rules or instructions for the AI</span>. Use <span class="ui">Notes for the player</span> for reminders shown when choosing the game. Keep optional advice in <a href="#strategy">Strategy</a>.</li>
 <li>Check the <a href="#model-choices">preparation model and thinking level</a>, then select <span class="ui">Prepare game with AI</span>. This saves your files and instructions together and starts analysis. The AI may check online sources during preparation.</li>
 <li>Review any questions and the finished guide. When the game is ready, select it under <span class="ui">Play → Create match</span>.</li></ol>
@@ -438,7 +448,7 @@ footer{font-size:8pt;padding:15pt 0 0}
 <section class="topic-group" aria-label="Equipment and preferences"><h3 class="group-label">Equipment &amp; preferences</h3>
 <details class="topic" id="cameras"><summary><span class="topic-title">Cameras</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
 <p><strong>On your computer,</strong> allow camera access if asked. When you open Cameras, tsoup! takes one fresh snapshot per selected camera, one camera at a time. These checks stay on your computer. The camera closes after each snapshot. When sending photos with multiple computer cameras, tsoup! requests up to 4K for the table and up to 720p for each private hand. Use <span class="ui">Open live view</span> only if you want to see movement.</p>
-<p><strong>Check privacy before you play.</strong> Match each snapshot to its camera number. tsoup! restores saved roles for recognised cameras. On first setup, the first camera covers the table and the second covers an AI opponent’s private hand. Table photos are public. Set each private hand to AI cards and choose its owner. Untick any camera you do not want to use. Select <span class="ui">Next · Open table</span> or <span class="ui">Next · Continue match</span>. If a camera has no image, check its connection and select <span class="ui">Refresh cameras</span> or deselect it. In Settings, use <span class="ui">Enable cameras</span> to reconnect outside setup.</p>
+<p><strong>Check privacy before you play.</strong> Match each snapshot to its camera number. tsoup! restores saved roles for recognised cameras. On first setup, one camera covers the table and each remaining opponent can have a private camera. Spare cameras stay off until assigned. For older setups with multiple Table cameras, only the first public view starts enabled. Check the other roles and enable any additional views you want. Check every camera before you continue. If you enable multiple Table views, the board icon sends all of them. A count such as ×2 on a photo button means two camera views, regardless of how many opponents receive them. Table photos are public. Set each private hand to AI cards and choose its owner. Untick any camera you do not want to use. Select <span class="ui">Next · Open table</span> or <span class="ui">Next · Continue match</span>. If a camera has no image, check its connection and select <span class="ui">Refresh cameras</span> or deselect it. In Settings, use <span class="ui">Enable cameras</span> to reconnect outside setup.</p>
 <p>If a camera is unavailable, check the connection on the computer. You can also take a photo on the controller and select the recipient below the preview.</p>
 <p>Computer cameras open one at a time, even after reconnecting. When sending several photos, hold the board and cards still until the last photo is taken. Only the selected preview is live. The other views show their last still image.</p>
 <p><strong>At the table,</strong> adjust each camera while watching its live view on your phone or tablet. <span class="ui">Stop preview</span> freezes the last image. Saved camera choices are reused where available, but you should check them when devices change.</p>
@@ -509,7 +519,7 @@ footer{font-size:8pt;padding:15pt 0 0}
 </section>
 </div></details>
 </main>
-<footer><p>tsoup! · 0.85.44 · Plugin &amp; controller guide · Reviewed 15 December 2026</p><button data-print="quick" type="button">Print quick guide</button></footer>
+<footer><p>tsoup! · 0.85.45 · Plugin &amp; controller guide · Reviewed 16 December 2026</p><button data-print="quick" type="button">Print quick guide</button></footer>
 </div>
 
 <script type="application/json" id="tsoup-help-data">
@@ -631,6 +641,18 @@ footer{font-size:8pt;padding:15pt 0 0}
     ],
     "game": [
       [
+        "Start with the rulebook for your edition and any expansions you use. Add a board or map, player aids and tiles if the rules leave out details.",
+        "Ξεκίνα με τους κανόνες της έκδοσής σου και των επεκτάσεων που παίζεις. Αν λείπουν λεπτομέρειες, πρόσθεσε ταμπλό ή χάρτη, βοηθήματα παικτών και πλακίδια."
+      ],
+      [
+        "Check every deck. Include each card’s name and effect, with any costs and conditions. Prefer text. Look online for a matching card database or spreadsheet and upload the list. A quick search often turns up the whole deck. 🙂",
+        "Έλεγξε κάθε τράπουλα. Πρόσθεσε το όνομα και την ιδιότητα κάθε κάρτας, μαζί με τυχόν κόστος και προϋποθέσεις. Προτίμησε κείμενο. Αναζήτησε online μια βάση καρτών ή ένα υπολογιστικό φύλλο για την έκδοσή σου και ανέβασε τη λίστα. Συχνά μια απλή αναζήτηση αρκεί για να βρεις όλη την τράπουλα. 🙂"
+      ],
+      [
+        "Missing card text? Lay the cards flat and photograph several at once, even 20 if the text and symbols are clear. Upload the photos and tsoup! will identify what each card does.",
+        "Λείπει κείμενο; Άπλωσε τις κάρτες και φωτογράφισε πολλές μαζί, ακόμη και 20 αν διαβάζονται καθαρά τα κείμενα και τα σύμβολα. Ανέβασε τις φωτογραφίες και το tsoup! θα εντοπίσει τι κάνει κάθε κάρτα."
+      ],
+      [
         "Choose files or a folder with subfolders. Identical files are skipped. Use a PDF or a clear photo for diagrams.",
         "Διάλεξε αρχεία ή φάκελο με υποφακέλους. Τα ίδια αρχεία παραλείπονται. Για διαγράμματα βάλε PDF ή καθαρή φωτογραφία."
       ],
@@ -675,6 +697,18 @@ footer{font-size:8pt;padding:15pt 0 0}
       [
         "Check the edition and expansions. A BoardGameGeek link identifies the game. Add the rulebook in Materials & notes.",
         "Έλεγξε έκδοση και επεκτάσεις. Ο σύνδεσμος BoardGameGeek προσδιορίζει το παιχνίδι. Βάλε το εγχειρίδιο στο Materials & notes."
+      ],
+      [
+        "Start with the rulebook for your edition and any expansions you use. Add a board or map, player aids and tiles if the rules leave out details.",
+        "Ξεκίνα με τους κανόνες της έκδοσής σου και των επεκτάσεων που παίζεις. Αν λείπουν λεπτομέρειες, πρόσθεσε ταμπλό ή χάρτη, βοηθήματα παικτών και πλακίδια."
+      ],
+      [
+        "Check every deck. Include each card’s name and effect, with any costs and conditions. Prefer text. Look online for a matching card database or spreadsheet and upload the list. A quick search often turns up the whole deck. 🙂",
+        "Έλεγξε κάθε τράπουλα. Πρόσθεσε το όνομα και την ιδιότητα κάθε κάρτας, μαζί με τυχόν κόστος και προϋποθέσεις. Προτίμησε κείμενο. Αναζήτησε online μια βάση καρτών ή ένα υπολογιστικό φύλλο για την έκδοσή σου και ανέβασε τη λίστα. Συχνά μια απλή αναζήτηση αρκεί για να βρεις όλη την τράπουλα. 🙂"
+      ],
+      [
+        "Missing card text? Lay the cards flat and photograph several at once, even 20 if the text and symbols are clear. Upload the photos and tsoup! will identify what each card does.",
+        "Λείπει κείμενο; Άπλωσε τις κάρτες και φωτογράφισε πολλές μαζί, ακόμη και 20 αν διαβάζονται καθαρά τα κείμενα και τα σύμβολα. Ανέβασε τις φωτογραφίες και το tsoup! θα εντοπίσει τι κάνει κάθε κάρτα."
       ],
       [
         "Choose files or a folder with subfolders. Identical files are skipped. Use a PDF or a clear photo for diagrams.",
@@ -740,8 +774,8 @@ footer{font-size:8pt;padding:15pt 0 0}
         "Οι κάμερες του υπολογιστή ανοίγουν μία μία, ακόμη και μετά την επανασύνδεση. Αν στέλνεις πολλές φωτογραφίες, κράτησε το ταμπλό και τις κάρτες ακίνητα μέχρι να ολοκληρωθεί η τελευταία λήψη."
       ],
       [
-        "Detected cameras are preselected. The first covers the table and the second covers a private AI hand. Saved roles take priority. Check the owner before enabling cameras.",
-        "Οι κάμερες προεπιλέγονται για το τραπέζι και το ιδιωτικό χέρι του AI αντίστοιχα. Προηγούνται οι αποθηκευμένοι ρόλοι. Έλεγξε τον κάτοχο του χεριού πριν ενεργοποιήσεις τις κάμερες."
+        "One table camera and one private camera per opponent are preselected when available. Check the roles. Every enabled Table view goes to all opponents.",
+        "Όταν υπάρχουν, προεπιλέγονται μία κάμερα τραπεζιού και μία ιδιωτική ανά αντίπαλο. Έλεγξε τους ρόλους. Όλοι οι αντίπαλοι βλέπουν κάθε ενεργή κάμερα τραπεζιού."
       ],
       [
         "Check the snapshots and select Next to open or resume the table. Adjust the angle using the live view on your controller. If a preview fails, close other camera apps and select Refresh cameras to try again.",

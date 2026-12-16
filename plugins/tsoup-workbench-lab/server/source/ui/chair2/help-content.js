@@ -116,6 +116,18 @@ export const guide = {
   ],
   "game": [
     [
+      "Start with the rulebook for your edition and any expansions you use. Add a board or map, player aids and tiles if the rules leave out details.",
+      "Ξεκίνα με τους κανόνες της έκδοσής σου και των επεκτάσεων που παίζεις. Αν λείπουν λεπτομέρειες, πρόσθεσε ταμπλό ή χάρτη, βοηθήματα παικτών και πλακίδια."
+    ],
+    [
+      "Check every deck. Include each card’s name and effect, with any costs and conditions. Prefer text. Look online for a matching card database or spreadsheet and upload the list. A quick search often turns up the whole deck. 🙂",
+      "Έλεγξε κάθε τράπουλα. Πρόσθεσε το όνομα και την ιδιότητα κάθε κάρτας, μαζί με τυχόν κόστος και προϋποθέσεις. Προτίμησε κείμενο. Αναζήτησε online μια βάση καρτών ή ένα υπολογιστικό φύλλο για την έκδοσή σου και ανέβασε τη λίστα. Συχνά μια απλή αναζήτηση αρκεί για να βρεις όλη την τράπουλα. 🙂"
+    ],
+    [
+      "Missing card text? Lay the cards flat and photograph several at once, even 20 if the text and symbols are clear. Upload the photos and tsoup! will identify what each card does.",
+      "Λείπει κείμενο; Άπλωσε τις κάρτες και φωτογράφισε πολλές μαζί, ακόμη και 20 αν διαβάζονται καθαρά τα κείμενα και τα σύμβολα. Ανέβασε τις φωτογραφίες και το tsoup! θα εντοπίσει τι κάνει κάθε κάρτα."
+    ],
+    [
       "Choose files or a folder with subfolders. Identical files are skipped. Use a PDF or a clear photo for diagrams.",
       "Διάλεξε αρχεία ή φάκελο με υποφακέλους. Τα ίδια αρχεία παραλείπονται. Για διαγράμματα βάλε PDF ή καθαρή φωτογραφία."
     ],
@@ -160,6 +172,18 @@ export const guide = {
     [
       "Check the edition and expansions. A BoardGameGeek link identifies the game. Add the rulebook in Materials & notes.",
       "Έλεγξε έκδοση και επεκτάσεις. Ο σύνδεσμος BoardGameGeek προσδιορίζει το παιχνίδι. Βάλε το εγχειρίδιο στο Materials & notes."
+    ],
+    [
+      "Start with the rulebook for your edition and any expansions you use. Add a board or map, player aids and tiles if the rules leave out details.",
+      "Ξεκίνα με τους κανόνες της έκδοσής σου και των επεκτάσεων που παίζεις. Αν λείπουν λεπτομέρειες, πρόσθεσε ταμπλό ή χάρτη, βοηθήματα παικτών και πλακίδια."
+    ],
+    [
+      "Check every deck. Include each card’s name and effect, with any costs and conditions. Prefer text. Look online for a matching card database or spreadsheet and upload the list. A quick search often turns up the whole deck. 🙂",
+      "Έλεγξε κάθε τράπουλα. Πρόσθεσε το όνομα και την ιδιότητα κάθε κάρτας, μαζί με τυχόν κόστος και προϋποθέσεις. Προτίμησε κείμενο. Αναζήτησε online μια βάση καρτών ή ένα υπολογιστικό φύλλο για την έκδοσή σου και ανέβασε τη λίστα. Συχνά μια απλή αναζήτηση αρκεί για να βρεις όλη την τράπουλα. 🙂"
+    ],
+    [
+      "Missing card text? Lay the cards flat and photograph several at once, even 20 if the text and symbols are clear. Upload the photos and tsoup! will identify what each card does.",
+      "Λείπει κείμενο; Άπλωσε τις κάρτες και φωτογράφισε πολλές μαζί, ακόμη και 20 αν διαβάζονται καθαρά τα κείμενα και τα σύμβολα. Ανέβασε τις φωτογραφίες και το tsoup! θα εντοπίσει τι κάνει κάθε κάρτα."
     ],
     [
       "Choose files or a folder with subfolders. Identical files are skipped. Use a PDF or a clear photo for diagrams.",
@@ -228,8 +252,8 @@ export const guide = {
       "Οι κάμερες του υπολογιστή ανοίγουν μία μία, ακόμη και μετά την επανασύνδεση. Αν στέλνεις πολλές φωτογραφίες, κράτησε το ταμπλό και τις κάρτες ακίνητα μέχρι να ολοκληρωθεί η τελευταία λήψη."
     ],
     [
-      "Detected cameras are preselected. The first covers the table and the second covers a private AI hand. Saved roles take priority. Check the owner before enabling cameras.",
-      "Οι κάμερες προεπιλέγονται για το τραπέζι και το ιδιωτικό χέρι του AI αντίστοιχα. Προηγούνται οι αποθηκευμένοι ρόλοι. Έλεγξε τον κάτοχο του χεριού πριν ενεργοποιήσεις τις κάμερες."
+      "One table camera and one private camera per opponent are preselected when available. Check the roles. Every enabled Table view goes to all opponents.",
+      "Όταν υπάρχουν, προεπιλέγονται μία κάμερα τραπεζιού και μία ιδιωτική ανά αντίπαλο. Έλεγξε τους ρόλους. Όλοι οι αντίπαλοι βλέπουν κάθε ενεργή κάμερα τραπεζιού."
     ],
     [
       "Check the snapshots and select Next to open or resume the table. Adjust the angle using the live view on your controller. If a preview fails, close other camera apps and select Refresh cameras to try again.",

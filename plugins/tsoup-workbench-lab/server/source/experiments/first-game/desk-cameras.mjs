@@ -1,6 +1,6 @@
 // Match saved roles by device, never by enumeration order. A known private
 // camera must not become a public camera when the table camera is unplugged.
-function cameraDefaults(detected,saved,limit=4,current=[]){
+function cameraDefaults(detected,saved,limit=4,current=[],opponents=1){
  const available=new Set(detected.filter(d=>d.present!==false&&d.deviceId).map(d=>d.deviceId));
  const slots=current.filter(s=>available.delete(s.deviceId));
  const freeId=()=>Array.from({length:limit},(_,i)=>'camera-'+(i+1)).find(id=>!slots.some(s=>s.id===id));
@@ -15,13 +15,19 @@ function cameraDefaults(detected,saved,limit=4,current=[]){
   if(slots.length===limit)break;
   if(!available.delete(slot.deviceId))continue;
   const id=slots.some(s=>s.id===slot.id)?freeId():slot.id;
-  slots.push({...slot,id,enabled:true});
+  const absent=slot.role==='ai_cards'&&slot.owner&&!['ai-1','ai-2','ai-3'].slice(0,opponents).includes(slot.owner);
+  slots.push({...slot,id,enabled:slot.enabled!==false&&!absent});
  }
  for(const deviceId of available){
   if(slots.length===limit)break;
-  const role=slots.some(s=>s.role==='table')&&!slots.some(s=>s.role==='ai_cards')?'ai_cards':'table';
-  const id=freeId();
-  slots.push({id,deviceId,role,owner:role==='ai_cards'?'ai-1':undefined,label:'',enabled:true});
+  // A spare camera must never automatically become another public view.
+  const table=slots.some(s=>s.role==='table');
+  const owner=table&&['ai-1','ai-2','ai-3'].slice(0,opponents)
+    .find(seat=>!slots.some(s=>s.role==='ai_cards'&&s.owner===seat));
+  const ambiguous=saved.some(s=>s.role==='ai_cards'&&s.deviceName&&
+    detected.some(d=>d.deviceId===deviceId&&d.label===s.deviceName));
+  const role=table||ambiguous?'ai_cards':'table';
+  slots.push({id:freeId(),deviceId,role,owner:owner||undefined,label:'',enabled:!ambiguous&&(!table||!!owner)});
  }
  return slots;
 }
@@ -199,7 +205,7 @@ export function desktopCameras({post}){
     // Keep edits across polling, permission refresh and step navigation.
     // Reconcile devices when a new setup starts or the inventory changes.
     const current=reset?[]:selected().filter(s=>present(s.deviceId));
-    const defaults=active||wanted?null:cameraDefaults(detected,saved,rows.length,current);
+    const defaults=active||wanted?null:cameraDefaults(detected,saved,rows.length,current,players?.count||1);
     const reserved=new Set(current.map(s=>s.id));
     for(const r of rows){
       const value=r.device.options.length?r.device.value:config.slots.find(s=>s.id===r.id)?.deviceId||'';
@@ -212,7 +218,7 @@ export function desktopCameras({post}){
         r.role.value=slot?.role||'table';
         r.handOwner.value=slot?.owner||'ai-1';
         r.name.value=slot?.label||'';
-        r.enable.checked=!!slot;
+        r.enable.checked=!!slot&&slot.enabled!==false;
         r.verified=false;r.error='';r.photo=null;r.still.removeAttribute('src');
         if(r.previewUrl)URL.revokeObjectURL(r.previewUrl);r.previewUrl=null;
       }
@@ -596,7 +602,9 @@ export function desktopCameras({post}){
       await enumerate();reportDiscovery();render();
     }
   }).catch(e=>{error=e.message;render();});
-  return {update(state){liveState=state;players=state?.players||players;
+  return {update(state){const previousCount=players?.count||1;
+    liveState=state;players=state?.players||players;
+    if(players?.count&&players.count!==previousCount&&!active&&!wanted&&!working&&!processing)fillDevices(true);
     if(state?.wifiDevices){const signature=JSON.stringify(state.wifiDevices);if(signature!==wifiSignature){wifiSignature=signature;wifiDevices=state.wifiDevices;devices=[...devices.filter(d=>!isWifi(d)),...wifiDevices];fillDevices();wifiUI.update(wifiDevices);}}
     render();},initialized,stop,reset,enter,leave,confirmSelection:()=>start(false,null,true),get selection(){const slots=selected().filter(s=>s.enabled);const checked=slots.length>0&&slots.every(s=>rows.some(r=>r.id===s.id&&r.verified&&!r.error&&r.verifiedDeviceId===s.deviceId)&&
       devices.some(d=>d.present!==false&&d.deviceId===s.deviceId)&&(s.role!=='ai_cards'||!!s.owner));

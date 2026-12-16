@@ -23,7 +23,15 @@ export function cameraSlots(value){
 // A short lease prevents two tabs opening or answering for the same rig.
 export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeoutMs=18000,leaseMs=15000,remoteAvailable=()=>false}={}){
   const file=join(directory,'cameras.json');let config={revision:0,slots:[]},preset={slots:[]};
-  try{const saved=JSON.parse(await readFile(file,'utf8'));preset={slots:cameraSlots(saved.slots)};}
+  try{const saved=JSON.parse(await readFile(file,'utf8'));preset={slots:cameraSlots(saved.slots)};
+    if(saved.reviewedTableViews!==true){
+      let primary=false;
+      for(const slot of preset.slots){
+        if(!slot.enabled||slot.role!=='table')continue;
+        if(primary)slot.enabled=false;
+        primary=true;
+      }
+    }}
   catch(e){if(e.code!=='ENOENT')throw e;}
   let owner=null,pending=null,saving=false,closed=false,discovery=null;
   const completed=new Map();
@@ -81,7 +89,7 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
     },
     async savePreset(d){
       if(saving)throw fail('Camera settings are being saved.');
-      const next={slots:cameraSlots(d.slots)};saving=true;const tmp=file+'.'+randomUUID()+'.tmp';
+      const next={reviewedTableViews:true,slots:cameraSlots(d.slots)};saving=true;const tmp=file+'.'+randomUUID()+'.tmp';
       try{await writeFile(tmp,JSON.stringify(next,null,2));await rename(tmp,file);preset=next;return this.config();}finally{saving=false;}
     },
     claim(d){
