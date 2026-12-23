@@ -1,0 +1,10 @@
+[
+  {
+    "name": "onnxruntime_binding.node",
+    "sha256": "8D9F996FF7DCC60C4899AA87AA7ABE07D806F9C314882F44A001D0FD8A23D16F"
+  },
+  {
+    "name": "onnxruntime.dll",
+    "sha256": "BEB6E1EDBA0E74C132453FE4DF113DA2EA2B99EF8EA7DFC25696A872EFD11C45"
+  }
+]

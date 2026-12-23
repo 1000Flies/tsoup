@@ -9,7 +9,7 @@
       ],
       "cwd": "${PLUGIN_ROOT}",
       "env": {
-        "TSOUP_WORKBENCH_PHONE_PAGE": "https://tsoup.pages.dev/controller/"
+        "TSOUP_WORKBENCH_PHONE_PAGE": "https://tsoup.pages.dev/controller/0.90.0/"
       }
     }
   }

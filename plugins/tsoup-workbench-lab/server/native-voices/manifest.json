@@ -1,0 +1,207 @@
+{
+ "opset": 17,
+ "dtype": "float32",
+ "layers": 6,
+ "sample_rate": 24000,
+ "frame_samples": 1920,
+ "latent_dim": 32,
+ "eos_threshold": -4.0,
+ "min_frames_before_eos": 6,
+ "temperature_default": 0.3,
+ "lsd_steps": 1,
+ "graphs": {
+  "text_conditioner": {
+   "inputs": [
+    "tokens"
+   ],
+   "outputs": [
+    "embeddings"
+   ],
+   "bytes": 16388305
+  },
+  "latent_input": {
+   "inputs": [
+    "latent"
+   ],
+   "outputs": [
+    "x"
+   ],
+   "bytes": 131537
+  },
+  "flow_lm_main": {
+   "inputs": [
+    "x",
+    "past_0",
+    "past_1",
+    "past_2",
+    "past_3",
+    "past_4",
+    "past_5"
+   ],
+   "outputs": [
+    "cond",
+    "eos_logit",
+    "present_0",
+    "present_1",
+    "present_2",
+    "present_3",
+    "present_4",
+    "present_5"
+   ],
+   "bytes": 302229830
+  },
+  "flow_net": {
+   "inputs": [
+    "cond",
+    "s",
+    "t",
+    "x"
+   ],
+   "outputs": [
+    "velocity"
+   ],
+   "bytes": 39090738
+  },
+  "mimi_decoder": {
+   "inputs": [
+    "latent",
+    "pos",
+    "state_0",
+    "state_1",
+    "state_2",
+    "state_3",
+    "state_4",
+    "state_5",
+    "state_6",
+    "state_7",
+    "state_8",
+    "state_9",
+    "state_10"
+   ],
+   "outputs": [
+    "audio",
+    "new_state_0",
+    "new_state_1",
+    "new_state_2",
+    "new_state_3",
+    "new_state_4",
+    "new_state_5",
+    "new_state_6",
+    "new_state_7",
+    "new_state_8",
+    "new_state_9",
+    "new_state_10"
+   ],
+   "bytes": 41286822
+  }
+ },
+ "mimi_decoder": {
+  "context": 250,
+  "steps_per_frame": 16,
+  "state": [
+   {
+    "kind": "convtr_partial",
+    "name": "upsample.convtr",
+    "shape": [
+     1,
+     512,
+     16
+    ]
+   },
+   {
+    "kind": "conv_prev",
+    "name": "decoder.model.0",
+    "shape": [
+     1,
+     512,
+     6
+    ]
+   },
+   {
+    "kind": "convtr_partial",
+    "name": "decoder.model.2",
+    "shape": [
+     1,
+     256,
+     6
+    ]
+   },
+   {
+    "kind": "conv_prev",
+    "name": "decoder.model.3.block.1",
+    "shape": [
+     1,
+     256,
+     2
+    ]
+   },
+   {
+    "kind": "convtr_partial",
+    "name": "decoder.model.5",
+    "shape": [
+     1,
+     128,
+     5
+    ]
+   },
+   {
+    "kind": "conv_prev",
+    "name": "decoder.model.6.block.1",
+    "shape": [
+     1,
+     128,
+     2
+    ]
+   },
+   {
+    "kind": "convtr_partial",
+    "name": "decoder.model.8",
+    "shape": [
+     1,
+     64,
+     4
+    ]
+   },
+   {
+    "kind": "conv_prev",
+    "name": "decoder.model.9.block.1",
+    "shape": [
+     1,
+     64,
+     2
+    ]
+   },
+   {
+    "kind": "conv_prev",
+    "name": "decoder.model.11",
+    "shape": [
+     1,
+     64,
+     2
+    ]
+   },
+   {
+    "kind": "kv",
+    "name": "decoder_transformer.layers.0",
+    "shape": [
+     2,
+     1,
+     null,
+     8,
+     64
+    ]
+   },
+   {
+    "kind": "kv",
+    "name": "decoder_transformer.layers.1",
+    "shape": [
+     2,
+     1,
+     null,
+     8,
+     64
+    ]
+   }
+  ]
+ }
+}

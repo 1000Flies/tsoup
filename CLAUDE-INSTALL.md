@@ -2,8 +2,8 @@
 
 1. [Download the Claude .mcpb file](https://github.com/1000Flies/tsoup/releases/latest) under **Assets**.
 2. In Claude Desktop, open **Settings → Desktop app → Extensions → Manage** or **Settings → Extensions**. Choose **Advanced settings → Install Extension** and select the file.
-3. Install [Claude Code](https://code.claude.com/docs/en/setup) for AI opponents and sign in with a plan that includes access.
-4. Restart Claude if prompted. In a new Claude Desktop chat, send **Open tsoup!**
+3. Restart Claude if prompted. In a new Claude Desktop chat, send **Open tsoup!**
+4. On first use, choose **Install Claude Code** in the tsoup! browser window if prompted. This installs Anthropic’s separate program once on your computer. Then choose **Sign in to Claude** with a plan that includes Claude Code. If setup fails, follow [Anthropic’s instructions](https://code.claude.com/docs/en/setup) and choose **Search again** in tsoup!
 
 [Get a prepared game](https://github.com/1000Flies/tsoup-games/releases/tag/prepared-games-tsoup%21) and import it in **Library**. You can also start from your own rules.
 

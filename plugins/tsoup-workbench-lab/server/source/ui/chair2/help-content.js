@@ -72,8 +72,8 @@ export const guide = {
       "Το Match details χωρίζει τις δημόσιες σημειώσεις ανά παίκτη και χρώμα. Στο Your previous move σύγκρινε τι έστειλες με όσα κατάλαβε το AI."
     ],
     [
-      "Wait for the reply, then use Save match at the bottom. Check for the save confirmation before End match or Close table.",
-      "Περίμενε την απάντηση και πάτησε Save match στο κάτω μέρος. Έλεγξε την επιβεβαίωση αποθήκευσης πριν πατήσεις End match ή Close table."
+      "After the reply, use Save match at the top right of the table on your computer or at the bottom of the controller. Wait for confirmation before choosing End match or Close table.",
+      "Μετά την απάντηση πάτησε Save match πάνω δεξιά στο τραπέζι του υπολογιστή ή στο κάτω μέρος του controller. Περίμενε την επιβεβαίωση πριν πατήσεις End match ή Close table."
     ]
   ],
   "match-menu": [
@@ -82,8 +82,8 @@ export const guide = {
       "Μπορείς να επανασυνδέσεις το χειριστήριο ή να ρυθμίσεις τις κάμερες ανά πάσα στιγμή. Άλλαξε αντιπάλους ξεκινώντας νέα παρτίδα."
     ],
     [
-      "Wait for the reply, then use Save match at the bottom. Check for the save confirmation before End match or Close table.",
-      "Περίμενε την απάντηση και πάτησε Save match στο κάτω μέρος. Έλεγξε την επιβεβαίωση αποθήκευσης πριν πατήσεις End match ή Close table."
+      "After the reply, use Save match at the top right of the table on your computer or at the bottom of the controller. Wait for confirmation before choosing End match or Close table.",
+      "Μετά την απάντηση πάτησε Save match πάνω δεξιά στο τραπέζι του υπολογιστή ή στο κάτω μέρος του controller. Περίμενε την επιβεβαίωση πριν πατήσεις End match ή Close table."
     ]
   ],
   "usage": [
@@ -224,18 +224,18 @@ export const guide = {
       "Η λίστα δείχνει το τελευταίο διαθέσιμο μοντέλο κάθε οικογένειας. Οι αντίπαλοι ξεκινούν σε Medium όπου διατίθεται, εκτός αν όρισες άλλη προεπιλογή."
     ],
     [
-      "Choose a voice on each opponent’s card. Select Download, wait for Installed, then try Test voice at 0.85×, 1× or 1.15×. Each opponent keeps their own speed.",
-      "Στον υπολογιστή πάτησε Download στην κάρτα κάθε αντιπάλου. Μόλις εμφανιστεί Installed, δοκίμασε τη φωνή κάθε αντιπάλου σε 0,85×, 1× ή 1,15×. Οι επιλογές αποθηκεύονται αυτόματα και κλειδώνουν όταν ανοίξεις το τραπέζι."
+      "Choose a voice on each opponent’s card. Download once for all opponents, then test each voice at 0.85×, 1× or 1.15×.",
+      "Διάλεξε φωνή στην κάρτα κάθε αντιπάλου. Πάτησε Λήψη μία φορά για όλους και δοκίμασε κάθε φωνή σε 0,85×, 1× ή 1,15×."
     ]
   ],
   "voices": [
     [
-      "On the computer, choose Download beside a voice pack. Wait for Installed, then use Test voice for each opponent. Selections are saved automatically and locked when you open the table.",
-      "Στον υπολογιστή πάτησε Download στην κάρτα κάθε αντιπάλου. Μόλις εμφανιστεί Installed, δοκίμασε τη φωνή κάθε αντιπάλου. Οι επιλογές αποθηκεύονται αυτόματα και κλειδώνουν όταν ανοίξεις το τραπέζι."
+      "On your computer, select Download once. With multiple opponents, look under Language and voices. With one opponent, look on their card. When Installed appears, select Test voice on each card. Voices lock when you open the table.",
+      "Στον υπολογιστή πάτησε Λήψη μία φορά. Για πολλούς αντιπάλους το κουμπί είναι στην ενότητα Γλώσσα και φωνές. Για έναν αντίπαλο είναι στην κάρτα του. Δοκίμασε κάθε φωνή μετά την εγκατάσταση. Οι φωνές κλειδώνουν όταν ανοίξεις το τραπέζι."
     ],
     [
-      "The first download installs a shared speech engine on the computer. No voice files are installed on the controller.",
-      "Η πρώτη λήψη εγκαθιστά κοινή μηχανή φωνής στον υπολογιστή. Δεν εγκαθίστανται φωνές στο κινητό."
+      "The speech engine is included. Voice packs download to your computer and are shared by both plugins. No voice files are installed on the controller.",
+      "Η μηχανή ομιλίας περιλαμβάνεται στο plugin. Οι φωνές εγκαθίστανται στον υπολογιστή και είναι κοινές για τα δύο plugin."
     ],
     [
       "If there is no download for your language, playback depends on a matching system voice.",
@@ -367,6 +367,13 @@ export const guide = {
 };
 export const controllerExtra = [
   [
+    "Chat with All for replies in turn, or tap a name to message only that opponent.",
+    "Πάτησε «Όλοι» για να απαντήσουν με τη σειρά ή ένα όνομα για ιδιωτική συνομιλία.",
+    "Pulsa Todos para recibir respuestas por turnos o un nombre para hablar en privado.",
+    "Tippe auf Alle für Antworten der Reihe nach oder auf einen Namen für einen privaten Chat.",
+    "Touchez Tous pour des réponses à tour de rôle ou un nom pour une discussion privée."
+  ],
+  [
     "Move, Reply and Continue can include the board for all opponents, each private hand for its owner, or both.",
     "Σε Κίνηση, Απάντηση και Συνέχεια μπορείς να στείλεις το ταμπλό σε όλους, κάθε χέρι μόνο στον κάτοχό του ή και τα δύο."
   ],
@@ -457,8 +464,8 @@ export const inline = {
     "Σκάναρε το τωρινό QR στο κινητό ή tablet, στο ίδιο τοπικό δίκτυο με τον υπολογιστή. Επίτρεψε πρόσβαση στο τοπικό δίκτυο όταν ζητηθεί."
   ],
   "desktopExitHint": [
-    "Wait for the reply, then use Save match at the bottom. Check for the save confirmation before End match or Close table.",
-    "Περίμενε την απάντηση και πάτησε Save match στο κάτω μέρος. Έλεγξε την επιβεβαίωση αποθήκευσης πριν πατήσεις End match ή Close table."
+    "After the reply, use Save match at the top right of the table on your computer or at the bottom of the controller. Wait for confirmation before choosing End match or Close table.",
+    "Μετά την απάντηση πάτησε Save match πάνω δεξιά στο τραπέζι του υπολογιστή ή στο κάτω μέρος του controller. Περίμενε την επιβεβαίωση πριν πατήσεις End match ή Close table."
   ],
   "noProposals": [
     "No suggested rulings are available. Use all suggestions sets unanswered questions to Ask in game. You can also choose Answer now.",

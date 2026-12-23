@@ -1,10 +1,16 @@
 tsoup! computer voices
-Optional downloads. The Windows plugin installs the speech engine and selected unmodified models locally on request.
-Piper TTS 1.8.0 — https://pypi.org/project/piper-tts/1.8.0/
-ONNX Runtime — https://github.com/microsoft/onnxruntime
-uv 0.9.24 — https://github.com/astral-sh/uv/releases/tag/0.9.24
-Python runtime — https://github.com/astral-sh/python-build-standalone
-Installed package licenses and notices are in the runtime's Lib/site-packages directory.
+The Windows plugins include a local CPU speech engine. One download covers all numbered voices in the selected language. Some languages share the same pack.
+Microsoft ONNX Runtime 1.31.1 — https://github.com/microsoft/onnxruntime
+Pocket TTS ONNX graph adaptation from MaTsaou/pocket-tts-greek-onnx
+https://huggingface.co/MaTsaou/pocket-tts-greek-onnx/tree/57b5be221c9b5ecf498ceac722522526ced82619
+CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Graph weights are loaded locally from each selected model. The adapter uses separate graph templates, sentence splitting and playback speed control.
+Eight FP32 Greek voice prompts were prepared from the published myned-ai recordings with Pocket TTS 4.0.1. The CPU engine computes the attention cache locally for each selected speaker.
+The Japanese phonemizer is stored with lossless Brotli compression.
+Greek source https://huggingface.co/myned-ai/pocket-tts-greek/tree/36607e4c41841942cae57369f3fa17f4ba620f86
+Pronunciation uses @pipedog/espeak-ng 0.11.0, @echogarden/espeak-ng-emscripten 0.3.5 and piper-plus 0.9.1 Open JTalk.
+See native-voices/ipa, native-voices/ja, native-voices/node_modules/@echogarden and native-voices/notices for licenses and acknowledgements.
+Greek Pocket TTS notices are preserved unmodified in pocket-el/README.md and pocket-el/voices/voices.md.
 Models and dataset acknowledgements from rhasspy/piper-voices at revision cf910fb59f1d79ab3b625a63993a108751c6c25d
 https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/de/de_DE/kerstin/medium/MODEL_CARD
 https://huggingface.co/rhasspy/piper-voices/blob/cf910fb59f1d79ab3b625a63993a108751c6c25d/de/de_DE/thorsten/medium/MODEL_CARD
@@ -30,7 +36,7 @@ Lithuanian preprocessing by RobertasTa — https://huggingface.co/RobertasTa/lt_
 Japanese dictionaries via pyopenjtalk-plus — https://pypi.org/project/pyopenjtalk-plus/
 Greek JOY by Chara Kaltsou — CC BY-NC 4.0 — https://creativecommons.org/licenses/by-nc/4.0/
 Japanese Hi-Fi-CAPTAIN for non-commercial use only — https://creativecommons.org/licenses/by-nc-sa/4.0/
-Serbian regional options use Croatian speakers with Serbian phonemization. No change to model weights.
+Legacy voice credits also cover earlier downloads retained for saved games. The new catalogue has no Serbian voice pack.
 
 en-male-1, en-male-2, en-male-3, en-male-4, en-male-5, en-male-6, en-male-7, en-female-1, en-female-2, en-female-3, en-female-4, en-female-5
 en_GB-vctk-medium

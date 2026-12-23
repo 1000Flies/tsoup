@@ -25,7 +25,11 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
   const directory=dirname(fileURLToPath(import.meta.url)),manifests=JSON.parse(readFileSync(join(directory,'runtime-manifest.json'),'utf8')),manifest=manifests[process.arch]||manifests;
   const root=join(localDataRoot(),'tsoup-labs','workbench-runtime');
   const runtime=ensureRuntime({source:join(directory,process.platform==='darwin'?'../runtime/darwin-'+process.arch+'/node':'../runtime/node.exe'),root,...manifest});
-  const child=spawn(runtime,[join(directory,'index.mjs')],{cwd:directory,stdio:'inherit',windowsHide:true,env:process.env});
+  // Capture the original MCP host before the shared runtime and its detached worker start.
+  // Its PID is only a discovery hint. The Windows verifier still checks the file and publisher.
+  const env=process.platform==='win32'&&process.env.TSOUP_WORKBENCH_PROVIDER!=='claude'
+   ?{...process.env,TSOUP_OPENAI_HOST_PID:String(process.ppid)}:process.env;
+  const child=spawn(runtime,[join(directory,'index.mjs')],{cwd:directory,stdio:'inherit',windowsHide:true,env});
   for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>child.kill(signal));
   child.on('error',e=>{console.error('tsoup! could not start: '+e.message);process.exitCode=1;});
   child.on('exit',code=>{process.exitCode=code??1;});

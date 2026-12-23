@@ -467,17 +467,41 @@ export function desktopCameras({post}){
     catch(e){if(serial===epoch)error=errors[e.name]||e.message;}
     finally{if(serial===epoch){working=false;activity='';render();if(!remote&&!inSetup)releaseStreams();else if(!remote&&!row.video.hidden)row.box.scrollIntoView({block:'start'});}}
   }
+  let failedPreview=null;
+  function pumpPreview(){
+    if(!remotePreview||!active||processing||working||streamingPreview||failedPreview===remotePreview.version)return;
+    const task=streamPreview();previewTask=task;
+    void task.then(again=>{
+      if(previewTask!==task)return;
+      previewTask=null;
+      if(again)pumpPreview();
+    });
+  }
   async function streamPreview(){
     if(!remotePreview||!active||working||processing||streamingPreview)return;
     const command=remotePreview,serial=epoch;streamingPreview=true;
     try{
       const row=rows.find(r=>r.id===command.cameraId);if(!row)throw Error('Choose an enabled camera.');
-      if(appliedPreview!==command.version||previewId!==row.id){await showPreview(row,true);appliedPreview=command.version;}
+      if(appliedPreview!==command.version||previewId!==row.id){await showPreview(row,true);
+        if(serial!==epoch)return;
+        if(!remotePreview){if(!processing)releaseStreams();return;}
+        if(remotePreview.version!==command.version||processing)return;
+        if(previewId!==row.id)throw Error('Camera preview stopped. Reconnect the camera and try again.');
+        appliedPreview=command.version;}
       if(serial!==epoch||remotePreview?.version!==command.version||processing)return;
       const slot=selected().find(s=>s.id===row.id);const frame=isWifi(slot)?await takePhoto(slot,serial,'preview',true):await previewJpeg(row.video,streams.get(row.id)?.getVideoTracks()[0]);
       if(serial!==epoch||remotePreview?.version!==command.version||processing)return;
-      row.frameAt=performance.now();await post('/pc/cameras/previewFrame',{owner,...command,...frame});
-    }catch{if(serial===epoch&&remotePreview?.version===command.version)await post('/pc/cameras/previewFrame',{owner,...command,error:true}).catch(()=>{});}
+      row.frameAt=performance.now();
+      const paced=!isWifi(slot);
+      const result=await post('/pc/cameras/previewFrame',{owner,...command,...frame,paced});
+      return paced&&result?.ok&&serial===epoch&&remotePreview?.version===command.version;
+    }catch{
+      if(serial===epoch&&remotePreview?.version===command.version&&!processing&&!working){
+        failedPreview=command.version;releaseStreams();appliedPreview=null;
+        await post('/pc/cameras/previewFrame',{owner,...command,error:true}).catch(()=>{});
+        render();
+      }
+    }
     finally{streamingPreview=false;}
   }
   const previewTimer=setInterval(()=>{
@@ -486,7 +510,7 @@ export function desktopCameras({post}){
       const slot=selected().find(s=>s.id===previewId);
       if(isWifi(slot)){streamingPreview=true;const task=takePhoto(slot,epoch,'preview',true).catch(e=>{error=e.message;previewId=null;}).finally(()=>{streamingPreview=false;render();});previewTask=task;return;}
     }
-    if(!streamingPreview){const task=streamPreview();previewTask=task;void task.finally(()=>{if(previewTask===task)previewTask=null;});}
+    pumpPreview();
   },180);
   async function start(auto=false,returned=null,confirmOnly=false){
     if(working||processing)return;

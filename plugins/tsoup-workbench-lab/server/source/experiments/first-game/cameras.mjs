@@ -39,6 +39,7 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
   const wake=()=>{for(const done of [...waiters])done();};
   const active=()=>config.slots.filter(s=>s.enabled);
   const alive=()=>!!owner&&now()-owner.seen<leaseMs;
+  let lastAck=0;
   const preview=cameraPreview({now,current,slots:active,online:alive,wake,busy:()=>!!pending});
   const cameraScope=randomUUID();
   const describeCamera=({id,deviceId,deviceName,label,role,owner})=>({
@@ -69,8 +70,20 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
       return status;
     },config:()=>structuredClone({...config,preset}),
     cancelCapture(d){if(pending&&pending.id===d.captureId&&pending.session===d.session)rejectPending('CANCELLED');return {ok:true};},
-    previewStart:d=>preview.start(d),previewRead:d=>preview.read(d),previewStop:d=>preview.stop(d),
-    previewFrame(d){checkOwner(d);return preview.publish(d);},
+    previewStart(d){
+      if(d?.cameraRevision!=null&&d.cameraRevision!==config.revision)throw fail('Camera settings changed. Reload this page.');
+      return preview.start(d);
+    },previewRead:d=>preview.read(d),previewStop:d=>preview.stop(d),
+    async previewFrame(d){
+      checkOwner(d);const result=preview.publish(d);
+      if(result.ok&&d.paced){
+        const delay=Math.min(80,80-(Date.now()-lastAck));
+        if(delay>0)await new Promise(done=>setTimeout(done,delay));
+        lastAck=Date.now();
+        if(preview.command()?.version!==d.version||pending)return {ok:false};
+      }
+      return result;
+    },
     previewSwitch(d){checkOwner(d);return d.cameraId?preview.switch(d.cameraId):preview.stop();},
     discovery(d={}){
       if(d.devices!==undefined){
