@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Install the tsoup! plugin, prepare rules in your browser and play a physical board game using your phone or tablet.">
 <meta name="tsoup-guide-edition" content="plugin-1">
-<meta name="tsoup-guide-revision" content="2026122102">
+<meta name="tsoup-guide-revision" content="2026122801">
 <title>tsoup! — Plugin user guide</title>
 <style>
 :root{color-scheme:light;--paper:#fffef9;--ink:#20352f;--muted:#52665e;--accent:#1b6254;--line:#d8dfd5;--wash:#edf2e9;--soft:#f6f6ef}
@@ -357,9 +357,11 @@ footer{font-size:8pt;padding:15pt 0 0}
 <p>The browser reads PDF text and renders page images. For a closer check it can render a page at higher resolution or examine overlapping sections of a large image. If a detail is blurry, add a clear close-up. Office documents supply text and saved cell values. Use PDF for diagrams.</p>
 <p>Preparation builds a vocabulary for distinctive names and game terms where useful. Preparation and updates write rule explanations in English regardless of the source language. Printed titles, game terms, symbols and card IDs stay recognizable. Ask by title or describe a visible feature. A card number helps when readable, but is optional. If two versions have different effects, one clue such as a symbol, cost or deck can tell them apart. Prepared cards use short effects or defined symbols and keep the conditions needed for play. A saved table ruling applies only to the situation it covers. During play, the AI uses these terms and the game context to interpret dictation. Check names, quantities and destinations before sending.</p>
 <h4 id="prepare-questions">Answering rule questions</h4>
+<p>Before asking you, tsoup! checks the relevant material again and tries a separate online search for each distinct question. This includes missing details on boards, cards and other components. For large files it reviews selected pages or extracts. If it cannot verify an answer, review the question and its sources. A suggestion is not an official ruling.</p>
 <p>Choose <span class="ui">Answer now</span>, add your answer and supporting files, set your confidence and press <span class="ui">OK</span>. Choose <span class="ui">Ask in game</span> to defer a question until it matters. Use <span class="ui">Continue preparation</span> to apply saved answers.</p>
 <h5 id="answer-connection">If saving is interrupted</h5>
 <p>Keep this tab open. When the connection returns, tsoup! checks the saved answer before retrying a text save. Check the attachments separately. If the warning persists, reopen tsoup! from the desktop app in the same browser profile. Open the game in <span class="ui">Library</span> and look for <span class="ui">Draft saved</span>. Review the text and press <span class="ui">OK</span> to confirm it. If the draft is missing, copy the text from the original tab before closing it. Recovery depends on browser storage and the local address remaining available.</p>
+<p><strong>If the connection has expired, the old tab can no longer save.</strong> Keep it open and choose <span class="ui">Copy answer text</span>. Paste the text into a safe place. If copying is blocked, copy the selected text manually. Attachments are separate. Reopen tsoup! from your desktop chat, choose <span class="ui">Library</span> and select the same game. Compare the saved answers, restore any missing text, attach missing files and confirm edits with <span class="ui">OK</span>. Close the old tab only after checking your work. Choose <span class="ui">Continue preparation</span> in the new tab.</p>
 <h5 id="proposal-strength">Use all suggestions</h5>
 <p>Choose <span class="ui">Use all suggestions</span> to save a choice for every blank question at once. The app preserves your answers, draft text, selected confidence levels and attached files. Check the choices and use <span class="ui">Edit answer</span> to change any of them before <span class="ui">Continue preparation</span>.</p>
 <div class="table-wrap"><table><thead><tr><th>Proposal strength</th><th>How to read it</th><th>Choice saved for you</th></tr></thead><tbody>
@@ -375,7 +377,9 @@ footer{font-size:8pt;padding:15pt 0 0}
 <li><strong>Your completed analysis is saved.</strong> The app can reuse completed work for unchanged materials.</li>
 <li><strong>Your game guide is saved.</strong> The existing guide is still available. The latest changes may need another attempt.</li></ul>
 <p>Follow any sign-in or connection instructions, then choose <span class="ui">Continue preparation</span> on the same entry. The interrupted step may run again. If no saved work is shown, check the materials first.</p>
-<h4 id="clarifications">Correct a rule or add an expansion</h4><p>Open the ready game and expand <span class="ui">Materials &amp; notes</span>. Each new update starts a fresh timer. Continuing an unfinished update keeps its elapsed time. Add the correction, expansion or files and choose <span class="ui">Update game rules</span>. Asking a rules question during a match leaves your library entry unchanged.</p>
+<h4 id="clarifications">Correct a rule or add an expansion</h4>
+<p>Open a prepared game in <span class="ui">Library</span>. Choose <span class="ui">+ Add expansion</span> to enter an expansion name and add its rulebook. For a correction or extra rules, open <span class="ui">Expansions &amp; Rules Updates</span> and add files or type the change in <span class="ui">Rules or instructions for the AI</span>. You can use text alone. <span class="ui">Notes for the player</span> is for reminders shown when choosing a game. On earlier versions, look under <span class="ui">Materials &amp; notes</span> for both options.</p>
+<p>Once you make a change, choose <span class="ui">Update game rules</span> at the top to apply everything together. Each new update starts a fresh timer. Continuing an unfinished update keeps its elapsed time. Asking a rules question during a match leaves your library entry unchanged.</p>
 <h4 id="updates">Which matches receive the update?</h4><p>New matches use the updated prepared rules. Existing matches keep their own rules snapshot, so a library update does not silently change a game already in progress.</p>
 <p class="note"><strong>During play, the AI uses the saved rules, conversation and supplied game information. It does not browse the web.</strong> Prepare the right edition and expansions before starting.</p>
 </div></details>
@@ -385,9 +389,10 @@ footer{font-size:8pt;padding:15pt 0 0}
 <p>In portrait view, each player has a coloured tab. Select your tab to enter a move; select an opponent's tab to read their response. An incoming reply takes you to the speaking opponent. The <span class="ui">Your turn</span> strip and flashing tab show when it is your turn.</p>
 <p>On a wide tablet in landscape, the opponent appears on the left and your controls on the right. Turn the tablet upright to return to tabs.</p>
 <h4>Your move</h4><p>Type or use <span class="ui">Dictate</span> on the controller. Check the text, then choose the row for your action. Tap one icon in that row to send. <a href="#capture-buttons">See the four send icons</a>.</p>
-<div class="table-wrap" id="action-reference"><table><thead><tr><th>Control</th><th>Use it to…</th></tr></thead><tbody><tr><td>Send &amp; keep playing</td><td>Report part of your turn without ending it.</td></tr><tr><td>Send &amp; end turn</td><td>Send your completed turn and let the game proceed.</td></tr><tr><td>Next · opponent</td><td>The pulsing <span class="ui">Next</span> label names the opponent who plays next. After carrying out the current move, tap one of the orange icons below the name to pass play to that opponent.</td></tr><tr><td>React</td><td>Respond to the current opponent before passing play, including when they are waiting for information. The game rules determine which reactions are legal.</td></tr><tr><td>No reaction — continue</td><td>Decline that reaction opportunity.</td></tr><tr><td>Reply to <em>name</em></td><td>Answer a question or provide a result, such as a card or die roll.</td></tr><tr><td>Done — continue</td><td>Confirm that you carried out the requested physical step.</td></tr><tr><td>Chat</td><td>Discuss the game without ending your turn.</td></tr></tbody></table></div>
+<div class="table-wrap" id="action-reference"><table><thead><tr><th>Control</th><th>Use it to…</th></tr></thead><tbody><tr><td>Send &amp; keep playing</td><td>Report part of your turn without ending it.</td></tr><tr><td>Send &amp; end turn</td><td>Send your completed turn and let the game proceed.</td></tr><tr><td>Next · opponent</td><td>The pulsing <span class="ui">Next</span> label names the opponent who plays next. Tap the name to pass play without sending anything. Use the buttons below it to send your message or take fresh photos.</td></tr><tr><td>React</td><td>Respond to the current opponent before passing play, including when they are waiting for information. The game rules determine which reactions are legal.</td></tr><tr><td>No reaction — continue</td><td>Decline that reaction opportunity.</td></tr><tr><td>Reply to <em>name</em></td><td>Answer a question or provide a result, such as a card or die roll.</td></tr><tr><td>Done — continue</td><td>Confirm that you carried out the requested physical step.</td></tr><tr><td>Chat</td><td>Discuss the game without ending your turn.</td></tr></tbody></table></div>
 <h4 id="reply-choices">Answer a question during play</h4>
-<p>Tap <span class="ui">Yes</span>, <span class="ui">No</span> or one of the named choices under the question, even during your turn. If nothing fits, choose <span class="ui">None of these</span> and explain what you meant. A button sends only that answer. Your draft text and queued photos stay on the controller. Check them before sending your next move.</p>
+<p>Read the question or listen again with <span class="ui">Again</span>. For a multi-step move, use <span class="ui">Previous</span> and <span class="ui">Next step</span> to review instructions. On the last step, look below these controls for <span class="ui">Reply to</span> and the opponent’s name.</p>
+<p>Tap <span class="ui">Yes</span>, <span class="ui">No</span>, a named choice or <span class="ui">None of these</span> to send just that choice. If the opponent requests information, you can also type or use <span class="ui">Dictate</span> in the reply box. Dictation fills the box. Review the text and tap a button in the <span class="ui">Send</span> row to send it. Your own move draft and any photos below Chat stay separate. Never look at a hidden card to answer.</p>
 <h4 id="steps">The AI's move</h4><p>Read or listen to the instruction and move the physical pieces yourself. For a multi-step move, carry out each part and use <span class="ui">Next step</span> to continue. <span class="ui">Previous</span> revisits a step. <span class="ui">Whole move</span> shows the complete instruction.</p>
 <p>With a downloaded voice and automatic speech on, your controller starts the current step as soon as the first clip is ready. It prepares audio for the next two steps in the background. Long steps may still need time. The controller clears temporary audio when you leave the move. Match history keeps the text.</p>
 <h4 id="physical-results">When to report a draw or roll</h4>
@@ -401,31 +406,37 @@ footer{font-size:8pt;padding:15pt 0 0}
 </div></details>
 <details class="topic" id="photos"><summary><span class="topic-title">Photos and private cards</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
 <h4 id="capture-buttons">Choose what to send</h4>
-<p>Every icon sends your message. The page sends text only. The grid sends one board photo to all opponents. The cards take a photo of each assigned hand and send it only to its owner. The last icon does both.</p>
+<p>Under your own name, the page sends your text and any photos indicated by a + count. The other three icons take fresh photos. The grid shares the board with all opponents. The cards send each assigned hand only to its owner. The last icon does both. Under an opponent’s question, the four reply buttons send only to that opponent.</p>
 <figure class="send-key" aria-label="The four send icons in controller order">
 <figcaption><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h5l2-3h6l2 3h5v14H2zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Fresh photos</figcaption>
-<div data-capture="none"><span class="send-sample"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2.5h11l4 4V21.5H5zM15 3v5h5M8.5 11h8M8.5 14.5h8M8.5 18h5"/></svg></span><span class="send-label">Text <span>only</span></span></div>
+<div data-capture="none"><span class="send-sample"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2.5h11l4 4V21.5H5zM15 3v5h5M8.5 11h8M8.5 14.5h8M8.5 18h5"/></svg></span><span class="send-label">Text <span>+ any marked photos</span></span></div>
 <div data-capture="table"><span class="send-sample"><svg aria-hidden="true" viewBox="0 0 54 24"><path d="M5 2.5h11l4 4V21.5H5zM15 3v5h5M8.5 11h8M8.5 14.5h8M8.5 18h5M23 12h6M26 9v6"/><path transform="translate(30 0)" d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/><path transform="translate(30 0)" d="M3 3h6v6H3zM15 3h6v6h-6zM9 9h6v6H9zM3 15h6v6H3zM15 15h6v6h-6z" fill="currentColor" stroke="none" opacity=".42"/></svg></span><span class="send-label">Text <span>+ board</span></span></div>
 <div data-capture="hand"><span class="send-sample"><svg aria-hidden="true" viewBox="0 0 54 24"><path d="M5 2.5h11l4 4V21.5H5zM15 3v5h5M8.5 11h8M8.5 14.5h8M8.5 18h5M23 12h6M26 9v6"/><path transform="translate(30 0)" d="M3 7h12v15H3zM6 4l12-2 3 15-3 .5M9 10.5l2.5 4-2.5 4-2.5-4z"/></svg></span><span class="send-label">Text <span>+ hands</span></span></div>
 <div data-capture="all"><span class="send-sample"><svg aria-hidden="true" viewBox="0 0 78 24"><path d="M5 2.5h11l4 4V21.5H5zM15 3v5h5M8.5 11h8M8.5 14.5h8M8.5 18h5M23 12h6M26 9v6"/><path transform="translate(30 0)" d="M2 3h18v18H2zM8 3v18M14 3v18M2 9h18M2 15h18M23.5 12h5M26 9.5v5M33 8h9v13h-9zM35 5l8-2 3 12M37.5 12l1.5 2.5-1.5 2.5-1.5-2.5z"/><path transform="translate(30 0)" d="M2 3h6v6H2zM14 3h6v6h-6zM8 9h6v6H8zM2 15h6v6H2zM14 15h6v6h-6z" fill="currentColor" stroke="none" opacity=".42"/></svg></span><span class="send-label">Text <span>+ both</span></span></div>
 </figure>
 <p>Tap once to send. The camera symbol groups the photo options. The computer takes one photo at a time. Keep the board and cards still until the last photo is taken. Each opponent who receives a photo reads it separately, using some of your AI allowance.</p>
-<p>With one assigned camera, you see text only and one photo option. Without a camera assigned to that action, you see just the page. A disconnected camera disables the options that need it until it reconnects.</p>
+<p>In your move controls, one assigned camera gives you the page and one camera option. Without assigned cameras, use the page. A disconnected camera disables options that need it until it reconnects.</p>
 <h4>Which row should I use?</h4>
 <p>Use <span class="ui">Dictate</span> or type your move. <span class="ui">Clear text</span> clears the draft. On your turn, the orange row ends your turn and the teal row lets you keep playing.</p>
 <p>Between AI turns, orange <span class="ui">Next</span> passes play to the named opponent. Teal <span class="ui">React</span> responds to the opponent who just played. You can also react when that opponent asks for information. Wait for the current response to finish before sending. Both rows use the same icons. Only the named opponent responds. The others silently record the board or their own cards when you include those views. Private replies stay with the opponent you address.</p>
-<p><span class="ui">Reply to</span>, <span class="ui">Done — continue</span> and <span class="ui">No reaction — continue</span> use the same four choices. To pass play without adding a message or photo, leave the text box empty and tap the page under <span class="ui">Next</span>.</p>
-<p>When an opponent is waiting for information, look for their name beside <span class="ui">Chat</span>. Chat addresses that opponent without advancing play. Use <span class="ui">Reply to</span> or <span class="ui">Done — continue</span> to continue the turn. Otherwise, Chat is a public discussion.</p>
-<h4>Send a close-up from your phone or tablet</h4>
-<p>Tap <span class="ui">Take a photo on this device</span> below Chat. Check the preview and choose <span class="ui">Reply to</span> or <span class="ui">Send to</span> beside the right name. This sends the photos with your text. Use the bin to discard a batch. The four icons above never attach photos waiting below Chat.</p>
+<p><span class="ui">Reply to</span>, <span class="ui">Done — continue</span> and <span class="ui">No reaction — continue</span> use the same four choices. Tap <span class="ui">Next</span> with the player’s name to let them play immediately. This skips your draft and any queued photos. Use the buttons below it to include text or camera views.</p>
+<p>Use <span class="ui">Chat</span> to talk without ending your turn. With multiple opponents, tap a name for a private message or <span class="ui">All</span> for a table discussion. Opponents reply in order when they have something to add. To answer a pending request and resume play, use the reply area under the question or <span class="ui">Done — continue</span>.</p>
+<h4>Send a close-up</h4>
+<p>Below Chat, use <span class="ui">Take a photo on this device</span> to preview a public detail. Use <span class="ui">Table camera</span> to take a picture with the computer’s camera without a preview. Check the camera name first. If only a private camera is available, only its owner can receive that picture.</p>
+<p>Check the <strong>+1, +2</strong> count on the buttons. It shows how many photos go with your text. To discuss them, choose a name or <span class="ui">All</span> in Chat. For a move, tap the page with the count under <span class="ui">Send &amp; keep playing</span> or <span class="ui">Send &amp; end turn</span>. Fresh camera buttons take new views. Use the bin to discard waiting photos.</p>
+<p>On earlier controllers without a + count, send the batch using the recipient buttons below the photos. These buttons also work on the new controller.</p>
 <p>Use photos when the AI needs to see a changed position, card or detail. Keep the board readable, avoid glare and include the area relevant to your message.</p>
 <p>After revealing or turning a tile, keep it in place and clear your hands from the board before taking a photo. If an opponent misreads a space, identify it by a nearby city or landmark and describe the correct terrain. Check any resources already collected before continuing.</p>
 <h4>Playing by voice alone</h4><p>In many games, you can play from the first move to the last without a single photo. This works especially well in wargames and other games with named areas. Start with the initial position, then say what changed. For example, “I moved two pieces from Paris to Lyon and left one in Paris.”</p>
 <p>Include any changes the AI can’t infer, such as a newly revealed card. An overhead camera is strongly recommended, especially on a busy table. The AI can compare what you said with the position on the board, point out a mistake in your move and explain the rule. If several cards turn up and your opponent needs to choose one, a single clear snapshot can save you reading them all aloud.</p>
-<h4>When the AI needs a photo</h4>
-<p>Under a blocking question, <span class="ui">Send photo</span> takes and sends the requested view from the assigned camera. Alternatively, tap <span class="ui">Take a photo on this device</span>, check the preview and confirm the named recipient. These shortcuts leave your unsent draft and separate photo batch alone. The same opponent continues when the evidence is sufficient.</p>
-<h4>Choose who may see it</h4><p>With two opponents, the board and cards icon takes three photos if both have a hand camera. Each opponent sees the same board and only their own hand. Keep private cards out of the board view. Photos taken below Chat go to the opponent you select, with your text. Choosing the waiting opponent replies to their question. Choosing someone else starts a private discussion with them.</p>
-<p><strong>During play, the title is enough.</strong> For cards already in the prepared rules, the camera only needs a clear view of the title, even in a private hand. The AI gets the effect from the saved rules, so the fine print can be unreadable. If two cards share a title but have different effects, show or mention a distinctive symbol, cost, picture or deck. A card number is optional.</p><p>During play, each opponent can search the rulebook saved with the match, including card references, even after a restore or a long discussion. Try the card title or a rule heading. If a number is visible, you can use it too. If the saved text leaves an issue unresolved, the opponent may still ask for clarification.</p>
+<h4>Answer next to the move</h4>
+<p>The active tab shares its background with the message. The opponent’s message, audio controls and step buttons stay together above your reply. Type or tap <span class="ui">Dictate</span> inside the reply box. The page sends your text alone. The other buttons add the board, the opponent’s private hand or both. You can also send a picture without text. Only the opponent asking receives this reply. The draft and photos under your own name stay separate.</p>
+<p>With assigned cameras, one tap can send both views. Keep hidden cards away from you and the board camera. Use the private hand icon for the opponent who owns them.</p>
+<p>When a hand camera is unavailable, the private button uses your rear camera without showing a preview. Aim first, then tap to take and send the picture. Allow camera access if prompted. For two views, photograph the public board first. Check that public preview, aim at the hidden cards and tap the second button. If the protected capture fails, assign the opponent a private camera on the computer. Do not use the ordinary photo picker for hidden cards.</p>
+<p>To deal before a request on a phone without an assigned hand camera, open <span class="ui">Private hand</span> under the photo tools and tap the owner's name. Keep the known cards in order. Show only a new or unreadable card when needed. Tell the AI about changes in position by number. Do not read out hidden names or effects.</p>
+<p>Tap a specific answer when the opponent offers choices. For dice or a more complex result, type or dictate one answer. Include both sides together when they roll at the same time. Give any required totals or symbols. Wait if a decision or reaction comes before the next roll.</p>
+<h4>Choose who may see it</h4><p>Under your own name, the board and cards icon takes three photos if both opponents have a hand camera and a board camera is connected. Each opponent sees the same board and only their own hand. Keep private cards out of the board view. Below Chat, you choose who receives the photos and text. Choosing the waiting opponent replies to their question. Choosing someone else starts a private discussion with them.</p>
+<p><strong>During play, the title is enough.</strong> For cards already in the prepared rules, the camera only needs a clear view of the title, even in a private hand. The AI gets the effect from the saved rules, so the fine print can be unreadable. If two public cards share a title but have different effects, show or mention a distinctive symbol, cost, picture or deck. For hidden cards, let the private camera see the distinguishing detail. A card number is optional.</p><p>During play, each opponent can search the rulebook saved with the match, including card references, even after a restore or a long discussion. Try the card title or a rule heading. If a number is visible, you can use it too. If the saved text leaves an issue unresolved, the opponent may still ask for clarification.</p>
 <div class="note"><p><strong>Card stand getting full?</strong> Keep the AI’s hand in a card stand facing its private camera, outside the shared camera’s view. Leave the cards there as long as they fit. When you need room, you can lay some or all of the cards the AI has already recognised flat on the table, even in a stack. They stay in its hand.</p>
 <p>For example, overlap cards 1–4 in order on the table and leave cards 5–7 upright in the stand. Send the new cards to their owner using the private camera. They can stay in the stand until you need more space.</p></div>
 <p>Keep the cards in acquisition order. Count the stack first, oldest card first, then the cards in the stand from left to right. The numbers are positions. After a card leaves the hand, count again. Tell the opponent about any rearrangement, play or discard.</p>
@@ -452,9 +463,9 @@ footer{font-size:8pt;padding:15pt 0 0}
 <details class="topic" id="cameras"><summary><span class="topic-title">Cameras</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
 <p><strong>On your computer,</strong> allow camera access if asked. When you open Cameras, tsoup! takes one fresh snapshot per selected camera, one camera at a time. These checks stay on your computer. The camera closes after each snapshot. When sending photos with multiple computer cameras, tsoup! requests up to 4K for the table and up to 720p for each private hand. Use <span class="ui">Open live view</span> only if you want to see movement.</p>
 <p><strong>Check privacy before you play.</strong> Match each snapshot to its camera number. tsoup! restores saved roles for recognised cameras. On first setup, one camera covers the table and each remaining opponent can have a private camera. Spare cameras stay off until assigned. For older setups with multiple Table cameras, only the first public view starts enabled. Check the other roles and enable any additional views you want. Check every camera before you continue. If you enable multiple Table views, the board icon sends all of them. A count such as ×2 on a photo button means two camera views, regardless of how many opponents receive them. Table photos are public. Set each private hand to AI cards and choose its owner. Untick any camera you do not want to use. Select <span class="ui">Next · Open table</span> or <span class="ui">Next · Continue match</span>. If a camera has no image, check its connection and select <span class="ui">Refresh cameras</span> or deselect it. In Settings, use <span class="ui">Enable cameras</span> to reconnect outside setup.</p>
-<p>If a camera is unavailable, check the connection on the computer. You can also take a photo on the controller and select the recipient below the preview.</p>
+<p>If a camera is unavailable, check the connection on the computer. For public items you can also take a photo on the controller and select the recipient below the preview.</p>
 <p>Computer cameras open one at a time, even after reconnecting. When sending several photos, hold the board and cards still until the last photo is taken. Only the selected preview is live. The other views show their last still image.</p>
-<p><strong>At the table,</strong> adjust each camera while watching its live view on your phone or tablet. <span class="ui">Stop preview</span> freezes the last image. Saved camera choices are reused where available, but you should check them when devices change.</p>
+<p><strong>At the table,</strong> adjust the board camera using the controller's live view. Check private camera alignment on the computer using a spare card before dealing. Remove or cover hidden cards before opening camera settings or changing camera roles. <span class="ui">Stop preview</span> freezes the last image. Saved camera choices are reused where available, but you should check them when devices change.</p>
 <p>Opening the camera on your phone opens the phone's camera. It does not select the webcam connected to the computer.</p>
 <p>If several cameras disappear together, try connecting one directly to a separate USB port on the computer. If a camera is busy, stop previews or close tables in other windows and close any other app using that camera. Select <span class="ui">Refresh cameras</span> for a new check. If a snapshot fails, tsoup! clears the image and shows a message. It does not keep retrying. Use <span class="ui">Close table</span> when you finish to release the table's cameras.</p>
 </div></details>
@@ -522,13 +533,13 @@ footer{font-size:8pt;padding:15pt 0 0}
 </section>
 </div></details>
 </main>
-<footer><p>tsoup! · 0.85.55 · Plugin &amp; controller guide · Reviewed 17 December 2026</p><button data-print="quick" type="button">Print quick guide</button></footer>
+<footer><p>tsoup! · 0.90.9 · Plugin &amp; controller guide · Updated 28 December 2026</p><button data-print="quick" type="button">Print quick guide</button></footer>
 </div>
 
 <script type="application/json" id="tsoup-help-data">
 {
   "version": "plugin-guide-1",
-  "reviewed": "2026-12-15",
+  "reviewed": "2026-12-28",
   "guide": {
     "home": [
       [
@@ -592,8 +603,8 @@ footer{font-size:8pt;padding:15pt 0 0}
         "Πάτησε Next step για κίνηση με πολλά βήματα. Αν δεις Your turn μετά από ζάρι ή τράβηγμα κάρτας, παίξε και πες το αποτέλεσμα μαζί με την κίνησή σου. Αν το AI περιμένει, απάντησε πρώτα."
       ],
       [
-        "Under a question, send the requested camera view or take and confirm a photo on this device. Your draft stays here.",
-        "Κάτω από την ερώτηση, στείλε την εικόνα της κάμερας ή τράβηξε και επιβεβαίωσε μια φωτογραφία με αυτή τη συσκευή. Το πρόχειρό σου μένει εδώ."
+        "When an opponent asks for information, their message, audio and step controls stay together. Under Reply to, type or tap Dictate. Check the text before sending.",
+        "Όταν ο αντίπαλος ζητά πληροφορίες, το μήνυμά του, ο ήχος και τα βήματά του μένουν μαζί. Στην «Απάντηση σε» γράψε ή πάτησε «Υπαγόρευση». Έλεγξε το κείμενο πριν το στείλεις."
       ],
       [
         "Match details groups public notes by player and colour. Check Your previous move to compare what you sent with what the AI understood.",
@@ -644,6 +655,10 @@ footer{font-size:8pt;padding:15pt 0 0}
     ],
     "game": [
       [
+        "For a prepared game, choose + Add expansion or open Expansions & Rules Updates to add files or correct a rule. Then choose Update game rules.",
+        "Σε έτοιμο παιχνίδι πάτησε + Προσθήκη επέκτασης ή άνοιξε τις Επεκτάσεις και ενημερώσεις κανόνων για να προσθέσεις αρχεία ή να διορθώσεις έναν κανόνα. Μετά πάτησε Ενημέρωση κανόνων."
+      ],
+      [
         "Start with the rulebook for your edition and any expansions you use. Add a board or map, player aids and tiles if the rules leave out details.",
         "Ξεκίνα με τους κανόνες της έκδοσής σου και των επεκτάσεων που παίζεις. Αν λείπουν λεπτομέρειες, πρόσθεσε ταμπλό ή χάρτη, βοηθήματα παικτών και πλακίδια."
       ],
@@ -672,12 +687,16 @@ footer{font-size:8pt;padding:15pt 0 0}
         "Αν διακοπεί η προετοιμασία, δες τι αποθηκεύτηκε. Πάτησε Continue preparation εδώ. Το τελευταίο βήμα μπορεί να επαναληφθεί."
       ],
       [
+        "Before showing unanswered questions, tsoup! checks relevant material and tries a separate online search for each distinct question, including missing details on boards or cards.",
+        "Πριν εμφανίσει τις εκκρεμείς ερωτήσεις, το tsoup! ελέγχει το σχετικό υλικό και δοκιμάζει χωριστή online αναζήτηση για κάθε διαφορετική ερώτηση, ακόμη και για λεπτομέρειες του ταμπλό ή των καρτών."
+      ],
+      [
         "Choose Answer now, set your confidence and press OK. Ask in game defers the question. Select Continue preparation to apply saved answers.",
         "Πάτησε Answer now, επίλεξε πόσο σίγουρος είσαι και πάτησε OK. Το Ask in game αφήνει την ερώτηση για την παρτίδα. Εφάρμοσε τις απαντήσεις με Continue preparation."
       ],
       [
-        "If saving is interrupted, keep the tab open. Check the saved status after reconnecting. Press OK to confirm any recovered drafts.",
-        "Αν διακοπεί η αποθήκευση, κράτησε ανοιχτή την καρτέλα. Μόλις επανέλθει η σύνδεση, έλεγξε τι αποθηκεύτηκε και πάτησε OK στα πρόχειρα που ανακτήθηκαν."
+        "If the connection expires, keep the old tab open and select Copy answer text. Reopen tsoup! from your desktop chat. In Library, check the answers, reattach missing files and confirm edits with OK.",
+        "Αν λήξει η σύνδεση, κράτησε ανοιχτή την καρτέλα και πάτησε «Αντιγραφή απαντήσεων». Άνοιξε ξανά το tsoup! από τη συνομιλία στον υπολογιστή. Στη Βιβλιοθήκη έλεγξε τις απαντήσεις, πρόσθεσε ξανά τυχόν συνημμένα που λείπουν και επιβεβαίωσε με OK."
       ],
       [
         "Use all suggestions fills blank answers. 3/3 selects I am sure, 2/3 selects I am not sure, and 1/3 or no proposal selects Ask in game. Review before continuing.",
@@ -781,8 +800,8 @@ footer{font-size:8pt;padding:15pt 0 0}
         "Όταν υπάρχουν, προεπιλέγονται μία κάμερα τραπεζιού και μία ιδιωτική ανά αντίπαλο. Έλεγξε τους ρόλους. Όλοι οι αντίπαλοι βλέπουν κάθε ενεργή κάμερα τραπεζιού."
       ],
       [
-        "Check the snapshots and select Next to open or resume the table. Adjust the angle using the live view on your controller. If a preview fails, close other camera apps and select Refresh cameras to try again.",
-        "Έλεγξε τις εικόνες και πάτησε Επόμενο για να ανοίξεις ή να συνεχίσεις την παρτίδα. Ρύθμισε τη γωνία από τη ζωντανή προβολή στο χειριστήριο. Αν αποτύχει η λήψη, κλείσε άλλες εφαρμογές που χρησιμοποιούν την κάμερα και πάτησε Ανανέωση καμερών."
+        "Cover hidden cards before checking the snapshots. Select Next to open or resume the table. Only table cameras appear in the controller live view. If a preview fails, close other camera apps and select Refresh cameras to try again.",
+        "Κάλυψε τις κρυφές κάρτες πριν ελέγξεις τις εικόνες. Πάτησε Επόμενο για να ανοίξεις ή να συνεχίσεις την παρτίδα. Στη ζωντανή προβολή του χειριστηρίου εμφανίζονται μόνο οι κάμερες του ταμπλό. Αν αποτύχει η λήψη, κλείσε άλλες εφαρμογές που χρησιμοποιούν την κάμερα και πάτησε Ανανέωση καμερών."
       ]
     ],
     "connections": [
@@ -892,8 +911,8 @@ footer{font-size:8pt;padding:15pt 0 0}
   },
   "controllerExtra": [
       ["Chat with All for replies in turn, or tap a name to message only that opponent.", "Πάτησε «Όλοι» για να απαντήσουν με τη σειρά ή ένα όνομα για ιδιωτική συνομιλία.", "Pulsa Todos para recibir respuestas por turnos o un nombre para hablar en privado.", "Tippe auf Alle für Antworten der Reihe nach oder auf einen Namen für einen privaten Chat.", "Touchez Tous pour des réponses à tour de rôle ou un nom pour une discussion privée."],
-      ["Move, Reply and Continue can include the board for all opponents, each private hand for its owner, or both.", "Σε Κίνηση, Απάντηση και Συνέχεια μπορείς να στείλεις το ταμπλό σε όλους, κάθε χέρι μόνο στον κάτοχό του ή και τα δύο."],
-      ["Take a photo below Chat, then tap an opponent to send the photos with your text.", "Τράβηξε φωτογραφία κάτω από το Chat και πάτησε το όνομα του αντιπάλου για να στείλεις φωτογραφίες και κείμενο."],
+      ["Under an opponent’s question, choose text, board, their private hand or both views. Only that opponent receives your reply. A quick choice sends just that answer.", "Κάτω από την ερώτηση διάλεξε κείμενο, ταμπλό, ιδιωτικό χέρι ή και τις δύο εικόνες. Μόνο ο αντίπαλος που ρώτησε λαμβάνει την απάντηση. Η γρήγορη επιλογή στέλνει μόνο την απάντηση που πάτησες."],
+      ["Below Chat, take a photo on this device or use Table camera. Buttons marked +1, +2, etc. include those photos with your text. Choose a name or All in Chat, or the page icon for your move.", "Κάτω από τη Συζήτηση τράβηξε φωτογραφία με τη συσκευή ή την κάμερα τραπεζιού. Η ένδειξη +1, +2 κτλ. σημαίνει ότι οι φωτογραφίες θα φύγουν μαζί με το κείμενο. Διάλεξε όνομα ή «Όλοι» στη Συζήτηση ή πάτησε τη σελίδα για την κίνησή σου."],
       ["If a reply stops, three descending tones warn you when alerts are on. Retry sends the same message. Cancel and correct lets you edit it.", "Αν διακοπεί η απάντηση, ακούς τρεις φθίνοντες τόνους όταν οι ειδοποιήσεις είναι ενεργές. Με την επανάληψη στέλνεις το ίδιο μήνυμα. Με την ακύρωση μπορείς να το διορθώσεις."],
       [
         "Computer cameras open one at a time, even after reconnecting. When sending several photos, hold the board and cards still until the last photo is taken.",
@@ -904,8 +923,8 @@ footer{font-size:8pt;padding:15pt 0 0}
         "Για να αλλάξεις μεταξύ ChatGPT και Claude, αποθήκευσε την παρτίδα και πάτησε «Κλείσιμο τραπεζιού» στον υπολογιστή. Άνοιξε την παρτίδα στην άλλη εφαρμογή. Το AI της θα χρησιμοποιήσει το αποθηκευμένο ιστορικό."
       ],
     [
-      "Use the coloured player tabs. Your turn appears below them; new replies select the speaking opponent. On a landscape tablet, opponents stay on the left and your controls on the right.",
-      "Χρησιμοποίησε τις χρωματιστές καρτέλες παικτών. Η ένδειξη σειράς βρίσκεται κάτω από αυτές· νέα απάντηση επιλέγει τον αντίπαλο που μιλά. Σε οριζόντιο tablet οι αντίπαλοι είναι αριστερά και τα χειριστήριά σου δεξιά."
+      "The selected tab matches the panel below it. On a wide tablet, opponents appear on the left and your controls on the right. Your turn lights up beside your name.",
+      "Η ενεργή καρτέλα έχει το ίδιο χρώμα με το πλαίσιό της. Σε οριζόντιο tablet οι αντίπαλοι είναι αριστερά και τα χειριστήριά σου δεξιά. Όταν έρθει η σειρά σου, ανάβει η ένδειξη δίπλα στο όνομά σου."
     ],
     [
         "Choose AI language on the computer at the top of Opponent before opening the table. It sets dictation and all AI replies for this match. Reconnecting keeps the same language and voices.",
@@ -924,12 +943,12 @@ footer{font-size:8pt;padding:15pt 0 0}
       "Το tsoup! χρησιμοποιεί το λεξικό του παιχνιδιού για να καταλαβαίνει παρακούσματα σε διαφορετικές γλώσσες. Έλεγξε ονόματα, αριθμούς και τοποθεσίες πριν την αποστολή."
     ],
     [
-      "Next passes play to the named opponent. React addresses the current opponent. Others silently record the photos they receive.",
-      "Το Next δίνει τη σειρά στον αντίπαλο που αναγράφεται. Με το React απαντάς στον τωρινό αντίπαλο. Οι υπόλοιποι καταγράφουν τις φωτογραφίες τους χωρίς να απαντούν."
+      "Tap Next beside a name to let that opponent play without sending text or photos. Use the buttons below it to include your message or fresh views. React addresses the current opponent.",
+      "Πάτησε «Επόμενος» δίπλα στο όνομα για να παίξει χωρίς να στείλεις κείμενο ή φωτογραφίες. Με τα κουμπιά από κάτω στέλνεις μήνυμα ή νέες λήψεις. Η «Αντίδραση» απευθύνεται στον τωρινό αντίπαλο."
     ],
     [
-      "The page sends text. The grid shares the board with all opponents. The cards send each hand only to its owner. The last icon does both. You can show just new cards.",
-      "Η σελίδα στέλνει κείμενο. Το πλέγμα στέλνει το ταμπλό σε όλους. Οι κάρτες στέλνουν κάθε χέρι μόνο στον κάτοχό του. Το τελευταίο εικονίδιο κάνει και τα δύο. Αρκεί να δείξεις τις νέες κάρτες."
+      "In your move controls, the camera icons take fresh photos of the board for all opponents, each private hand for its owner, or both. A private camera can send only to its owner.",
+      "Στη δική σου κίνηση, τα κουμπιά με κάμερα τραβούν νέες φωτογραφίες του ταμπλό για όλους, του κάθε χεριού για τον κάτοχό του ή και τα δύο. Η ιδιωτική κάμερα στέλνει μόνο στον κάτοχό της."
     ],
     [
         "In Sound and voice, choose 0.85×, 1× or 1.15× for each opponent. Changes start with the next sentence. Use Listen again to replay a reply. The selected voices and AI language stay locked.",

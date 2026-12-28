@@ -1,6 +1,6 @@
 // Generated from Development/tsoup-web/quick-guide.html. Do not edit.
 export const version = "plugin-guide-1";
-export const reviewed = "2026-12-15";
+export const reviewed = "2026-12-28";
 export const guide = {
   "home": [
     [
@@ -64,8 +64,8 @@ export const guide = {
       "Πάτησε Next step για κίνηση με πολλά βήματα. Αν δεις Your turn μετά από ζάρι ή τράβηγμα κάρτας, παίξε και πες το αποτέλεσμα μαζί με την κίνησή σου. Αν το AI περιμένει, απάντησε πρώτα."
     ],
     [
-      "Under a question, send the requested camera view or take and confirm a photo on this device. Your draft stays here.",
-      "Κάτω από την ερώτηση, στείλε την εικόνα της κάμερας ή τράβηξε και επιβεβαίωσε μια φωτογραφία με αυτή τη συσκευή. Το πρόχειρό σου μένει εδώ."
+      "When an opponent asks for information, their message, audio and step controls stay together. Under Reply to, type or tap Dictate. Check the text before sending.",
+      "Όταν ο αντίπαλος ζητά πληροφορίες, το μήνυμά του, ο ήχος και τα βήματά του μένουν μαζί. Στην «Απάντηση σε» γράψε ή πάτησε «Υπαγόρευση». Έλεγξε το κείμενο πριν το στείλεις."
     ],
     [
       "Match details groups public notes by player and colour. Check Your previous move to compare what you sent with what the AI understood.",
@@ -116,6 +116,10 @@ export const guide = {
   ],
   "game": [
     [
+      "For a prepared game, choose + Add expansion or open Expansions & Rules Updates to add files or correct a rule. Then choose Update game rules.",
+      "Σε έτοιμο παιχνίδι πάτησε + Προσθήκη επέκτασης ή άνοιξε τις Επεκτάσεις και ενημερώσεις κανόνων για να προσθέσεις αρχεία ή να διορθώσεις έναν κανόνα. Μετά πάτησε Ενημέρωση κανόνων."
+    ],
+    [
       "Start with the rulebook for your edition and any expansions you use. Add a board or map, player aids and tiles if the rules leave out details.",
       "Ξεκίνα με τους κανόνες της έκδοσής σου και των επεκτάσεων που παίζεις. Αν λείπουν λεπτομέρειες, πρόσθεσε ταμπλό ή χάρτη, βοηθήματα παικτών και πλακίδια."
     ],
@@ -144,12 +148,16 @@ export const guide = {
       "Αν διακοπεί η προετοιμασία, δες τι αποθηκεύτηκε. Πάτησε Continue preparation εδώ. Το τελευταίο βήμα μπορεί να επαναληφθεί."
     ],
     [
+      "Before showing unanswered questions, tsoup! checks relevant material and tries a separate online search for each distinct question, including missing details on boards or cards.",
+      "Πριν εμφανίσει τις εκκρεμείς ερωτήσεις, το tsoup! ελέγχει το σχετικό υλικό και δοκιμάζει χωριστή online αναζήτηση για κάθε διαφορετική ερώτηση, ακόμη και για λεπτομέρειες του ταμπλό ή των καρτών."
+    ],
+    [
       "Choose Answer now, set your confidence and press OK. Ask in game defers the question. Select Continue preparation to apply saved answers.",
       "Πάτησε Answer now, επίλεξε πόσο σίγουρος είσαι και πάτησε OK. Το Ask in game αφήνει την ερώτηση για την παρτίδα. Εφάρμοσε τις απαντήσεις με Continue preparation."
     ],
     [
-      "If saving is interrupted, keep the tab open. Check the saved status after reconnecting. Press OK to confirm any recovered drafts.",
-      "Αν διακοπεί η αποθήκευση, κράτησε ανοιχτή την καρτέλα. Μόλις επανέλθει η σύνδεση, έλεγξε τι αποθηκεύτηκε και πάτησε OK στα πρόχειρα που ανακτήθηκαν."
+      "If the connection expires, keep the old tab open and select Copy answer text. Reopen tsoup! from your desktop chat. In Library, check the answers, reattach missing files and confirm edits with OK.",
+      "Αν λήξει η σύνδεση, κράτησε ανοιχτή την καρτέλα και πάτησε «Αντιγραφή απαντήσεων». Άνοιξε ξανά το tsoup! από τη συνομιλία στον υπολογιστή. Στη Βιβλιοθήκη έλεγξε τις απαντήσεις, πρόσθεσε ξανά τυχόν συνημμένα που λείπουν και επιβεβαίωσε με OK."
     ],
     [
       "Use all suggestions fills blank answers. 3/3 selects I am sure, 2/3 selects I am not sure, and 1/3 or no proposal selects Ask in game. Review before continuing.",
@@ -256,8 +264,8 @@ export const guide = {
       "Όταν υπάρχουν, προεπιλέγονται μία κάμερα τραπεζιού και μία ιδιωτική ανά αντίπαλο. Έλεγξε τους ρόλους. Όλοι οι αντίπαλοι βλέπουν κάθε ενεργή κάμερα τραπεζιού."
     ],
     [
-      "Check the snapshots and select Next to open or resume the table. Adjust the angle using the live view on your controller. If a preview fails, close other camera apps and select Refresh cameras to try again.",
-      "Έλεγξε τις εικόνες και πάτησε Επόμενο για να ανοίξεις ή να συνεχίσεις την παρτίδα. Ρύθμισε τη γωνία από τη ζωντανή προβολή στο χειριστήριο. Αν αποτύχει η λήψη, κλείσε άλλες εφαρμογές που χρησιμοποιούν την κάμερα και πάτησε Ανανέωση καμερών."
+      "Cover hidden cards before checking the snapshots. Select Next to open or resume the table. Only table cameras appear in the controller live view. If a preview fails, close other camera apps and select Refresh cameras to try again.",
+      "Κάλυψε τις κρυφές κάρτες πριν ελέγξεις τις εικόνες. Πάτησε Επόμενο για να ανοίξεις ή να συνεχίσεις την παρτίδα. Στη ζωντανή προβολή του χειριστηρίου εμφανίζονται μόνο οι κάμερες του ταμπλό. Αν αποτύχει η λήψη, κλείσε άλλες εφαρμογές που χρησιμοποιούν την κάμερα και πάτησε Ανανέωση καμερών."
     ]
   ],
   "connections": [
@@ -374,12 +382,12 @@ export const controllerExtra = [
     "Touchez Tous pour des réponses à tour de rôle ou un nom pour une discussion privée."
   ],
   [
-    "Move, Reply and Continue can include the board for all opponents, each private hand for its owner, or both.",
-    "Σε Κίνηση, Απάντηση και Συνέχεια μπορείς να στείλεις το ταμπλό σε όλους, κάθε χέρι μόνο στον κάτοχό του ή και τα δύο."
+    "Under an opponent’s question, choose text, board, their private hand or both views. Only that opponent receives your reply. A quick choice sends just that answer.",
+    "Κάτω από την ερώτηση διάλεξε κείμενο, ταμπλό, ιδιωτικό χέρι ή και τις δύο εικόνες. Μόνο ο αντίπαλος που ρώτησε λαμβάνει την απάντηση. Η γρήγορη επιλογή στέλνει μόνο την απάντηση που πάτησες."
   ],
   [
-    "Take a photo below Chat, then tap an opponent to send the photos with your text.",
-    "Τράβηξε φωτογραφία κάτω από το Chat και πάτησε το όνομα του αντιπάλου για να στείλεις φωτογραφίες και κείμενο."
+    "Below Chat, take a photo on this device or use Table camera. Buttons marked +1, +2, etc. include those photos with your text. Choose a name or All in Chat, or the page icon for your move.",
+    "Κάτω από τη Συζήτηση τράβηξε φωτογραφία με τη συσκευή ή την κάμερα τραπεζιού. Η ένδειξη +1, +2 κτλ. σημαίνει ότι οι φωτογραφίες θα φύγουν μαζί με το κείμενο. Διάλεξε όνομα ή «Όλοι» στη Συζήτηση ή πάτησε τη σελίδα για την κίνησή σου."
   ],
   [
     "If a reply stops, three descending tones warn you when alerts are on. Retry sends the same message. Cancel and correct lets you edit it.",
@@ -394,8 +402,8 @@ export const controllerExtra = [
     "Για να αλλάξεις μεταξύ ChatGPT και Claude, αποθήκευσε την παρτίδα και πάτησε «Κλείσιμο τραπεζιού» στον υπολογιστή. Άνοιξε την παρτίδα στην άλλη εφαρμογή. Το AI της θα χρησιμοποιήσει το αποθηκευμένο ιστορικό."
   ],
   [
-    "Use the coloured player tabs. Your turn appears below them; new replies select the speaking opponent. On a landscape tablet, opponents stay on the left and your controls on the right.",
-    "Χρησιμοποίησε τις χρωματιστές καρτέλες παικτών. Η ένδειξη σειράς βρίσκεται κάτω από αυτές· νέα απάντηση επιλέγει τον αντίπαλο που μιλά. Σε οριζόντιο tablet οι αντίπαλοι είναι αριστερά και τα χειριστήριά σου δεξιά."
+    "The selected tab matches the panel below it. On a wide tablet, opponents appear on the left and your controls on the right. Your turn lights up beside your name.",
+    "Η ενεργή καρτέλα έχει το ίδιο χρώμα με το πλαίσιό της. Σε οριζόντιο tablet οι αντίπαλοι είναι αριστερά και τα χειριστήριά σου δεξιά. Όταν έρθει η σειρά σου, ανάβει η ένδειξη δίπλα στο όνομά σου."
   ],
   [
     "Choose AI language on the computer at the top of Opponent before opening the table. It sets dictation and all AI replies for this match. Reconnecting keeps the same language and voices.",
@@ -414,12 +422,12 @@ export const controllerExtra = [
     "Το tsoup! χρησιμοποιεί το λεξικό του παιχνιδιού για να καταλαβαίνει παρακούσματα σε διαφορετικές γλώσσες. Έλεγξε ονόματα, αριθμούς και τοποθεσίες πριν την αποστολή."
   ],
   [
-    "Next passes play to the named opponent. React addresses the current opponent. Others silently record the photos they receive.",
-    "Το Next δίνει τη σειρά στον αντίπαλο που αναγράφεται. Με το React απαντάς στον τωρινό αντίπαλο. Οι υπόλοιποι καταγράφουν τις φωτογραφίες τους χωρίς να απαντούν."
+    "Tap Next beside a name to let that opponent play without sending text or photos. Use the buttons below it to include your message or fresh views. React addresses the current opponent.",
+    "Πάτησε «Επόμενος» δίπλα στο όνομα για να παίξει χωρίς να στείλεις κείμενο ή φωτογραφίες. Με τα κουμπιά από κάτω στέλνεις μήνυμα ή νέες λήψεις. Η «Αντίδραση» απευθύνεται στον τωρινό αντίπαλο."
   ],
   [
-    "The page sends text. The grid shares the board with all opponents. The cards send each hand only to its owner. The last icon does both. You can show just new cards.",
-    "Η σελίδα στέλνει κείμενο. Το πλέγμα στέλνει το ταμπλό σε όλους. Οι κάρτες στέλνουν κάθε χέρι μόνο στον κάτοχό του. Το τελευταίο εικονίδιο κάνει και τα δύο. Αρκεί να δείξεις τις νέες κάρτες."
+    "In your move controls, the camera icons take fresh photos of the board for all opponents, each private hand for its owner, or both. A private camera can send only to its owner.",
+    "Στη δική σου κίνηση, τα κουμπιά με κάμερα τραβούν νέες φωτογραφίες του ταμπλό για όλους, του κάθε χεριού για τον κάτοχό του ή και τα δύο. Η ιδιωτική κάμερα στέλνει μόνο στον κάτοχό της."
   ],
   [
     "In Sound and voice, choose 0.85×, 1× or 1.15× for each opponent. Changes start with the next sentence. Use Listen again to replay a reply. The selected voices and AI language stay locked.",

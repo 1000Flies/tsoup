@@ -1,3 +1,4 @@
+import {requestedSlots} from '../mcp-workbench/manual-capture.mjs';
 import {readFile,writeFile,rename} from 'node:fs/promises';
 import {join} from 'node:path';
 import {actorFor} from './players.mjs';
@@ -58,7 +59,7 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
   function checkMatch(d){const s=current();if(d.session!==s.matchId||d.revision!==s.revision)throw fail('STALE');if(s.busy)throw fail('BUSY');if(['lobby','preparing','finished'].includes(s.phase))throw fail('PHASE');}
   function checkOwner(d){if(!alive()||owner.id!==d.owner)throw fail('Camera connection expired. Enable cameras on the computer.');owner.seen=now();}
   function rejectPending(message){if(pending){clearTimeout(pending.timer);pending.reject(fail(message));pending=null;}}
-  function signature(d){return JSON.stringify([d.session,d.revision,d.trigger,d.cameraId||null,d.audience||null,d.kind||null,d.tableOnly===true,d.handOnly===true,d.requestEvent||null]);}
+  function signature(d){return JSON.stringify([d.session,d.revision,d.trigger,d.cameraId||null,d.audience||null,d.kind||null,d.tableOnly===true,d.handOnly===true,d.requestEvent||null,d.handCameraId||null,d.cameraRevision??null]);}
   function known(d){const previous=completed.get(d.id);if(previous&&previous.key!==signature(d))throw fail('CAPTURE_CHANGED');return previous?.result;}
   const pollResult=()=>({job:pending&&!pending.processing?{id:pending.id,trigger:pending.trigger,slots:pending.slots}:null,preview:preview.command(),...view()});
   return {
@@ -72,6 +73,7 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
     cancelCapture(d){if(pending&&pending.id===d.captureId&&pending.session===d.session)rejectPending('CANCELLED');return {ok:true};},
     previewStart(d){
       if(d?.cameraRevision!=null&&d.cameraRevision!==config.revision)throw fail('Camera settings changed. Reload this page.');
+      if(!active().some(s=>s.id===d?.cameraId&&s.role==='table'))throw fail('Choose an enabled table camera.');
       return preview.start(d);
     },previewRead:d=>preview.read(d),previewStop:d=>preview.stop(d),
     async previewFrame(d){
@@ -133,7 +135,7 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
       }
       if(d.cameraId!=null&&(d.trigger!=='extra'||!active().some(s=>s.id===d.cameraId&&(s.role==='table'||d.audience===(s.owner||'ai-1')))||!['public',...(current().players?.opponents?.map(p=>p.id)||['ai-1'])].includes(d.audience)))throw fail('BAD_CAPTURE',400);
       if(d.audience!=null&&!d.cameraId&&(d.trigger!=='automatic'||!['public',...(current().players?.opponents?.map(p=>p.id)||['ai-1'])].includes(d.audience)))throw fail('BAD_CAPTURE',400);
-      const old=known(d);if(old)return old;
+      if(d.handCameraId!==undefined&&d.requestEvent===undefined)throw fail('BAD_CAPTURE',400);const old=known(d);if(old)return old;
       checkMatch(d);
       // Also tolerate a handset whose last poll preceded Stop cameras.
       if(!view().count){if(d.trigger==='extra')throw fail('No photo was taken. Check the camera connection.');return {photos:[],trigger:d.trigger};}
@@ -141,19 +143,11 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
       if(d.kind!=null&&!['setup','prepare','declare','react','finish','continue','info','next','decline','correct'].includes(d.kind))throw fail('BAD_CAPTURE',400);
       const state=current(),setup=tableSetupActive(state);
       const recipient=setup?(d.audience||'public'):actorFor(state,{kind:d.kind||(state.phase==='handover'?'next':'finish')});
-      if(d.requestEvent!==undefined){
-        const role=state.reply?.photoRequest;
-        const seat=actorFor(state,{kind:'info'});
-        const slot=active().find(s=>s.id===d.cameraId);
-        if(!slot||setup||d.trigger!=='extra'||state.phase!=='input'||state.turnFlow?.owner!=='ai'||
-           !state.lastEventId||d.requestEvent!==state.lastEventId||state.speakerId!==seat||
-           !(role==='table'&&slot.role==='table'&&d.audience==='public'||
-             role==='hand'&&slot.role==='ai_cards'&&slot.owner===seat&&d.audience===seat))throw fail('STALE');
-      }
+      if(d.requestEvent!==undefined&&(setup||!requestedSlots(state,d,actorFor(state,{kind:'info'}),active())))throw fail('STALE');
       const sharedAction=!setup&&d.trigger==='automatic'&&['finish','declare','next','react','info','continue','decline'].includes(d.kind)?d.kind:null;
       const seats=state.players?.opponents?.map(p=>p.id)||['ai-1'];
       const requested=active().filter(s=>{
-        if(d.cameraId)return s.id===d.cameraId;
+        if(d.cameraId)return s.id===d.cameraId||s.id===d.handCameraId;
         if(s.role==='table')return !d.handOnly;
         if(d.tableOnly)return false;
         if(sharedAction)return s.role==='ai_cards'&&seats.includes(s.owner||'ai-1');
@@ -196,7 +190,7 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
           const source={source:'camera',cameraId:slot.id,label:slot.label,role:slot.role,...(slot.role==='ai_cards'?{owner:slot.owner||'ai-1'}:{}),trigger:job.trigger,captureId:job.id,capturedAt,session:job.session,revision:job.revision};
           if(job.sharedAction)source.sharedAction=job.sharedAction;
           if(job.trigger==='extra')source.manual=true;
-          if(job.cameraId)Object.assign(source,{manual:true,audience:job.audience,handCandidate:slot.role==='table'&&job.audience!=='public'});
+          if(job.cameraId)Object.assign(source,{manual:true,audience:job.audience,handCandidate:!job.requestEvent&&slot.role==='table'&&job.audience!=='public',...(job.requestEvent?{requestEvent:job.requestEvent}:{})});
           const receipt=await savePhoto(id,bytes,source);photos.push({id,receipt});
         }
         checkMatch(job);if(pending!==job)throw fail('CAPTURE_EXPIRED');

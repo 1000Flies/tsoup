@@ -598,21 +598,34 @@ export function desktopCameras({post}){
     }
     wifiUI.leave();
   }
-  async function changedDevices(){
-    // Opening a USB camera itself may fire devicechange. Only a genuinely
-    // absent device becoming present again warrants another connection.
+  let inventoryTicket=0;
+  function scheduleInventory(ticket){
+    clearTimeout(deviceTimer);
+    deviceTimer=setTimeout(()=>changedDevices(ticket).catch(e=>{if(ticket===inventoryTicket){error=e.message;render();}}),600);
+  }
+  async function changedDevices(ticket){
+    if(ticket!==inventoryTicket)return;
+    const occupied=()=>checking||working||processing;
+    if(occupied())return scheduleInventory(ticket);
     const before=new Set(devices.filter(d=>d.present!==false).map(d=>d.deviceId));
-    if(checking||working||processing){deviceTimer=setTimeout(changedDevices,600);return;}
+    // A USB hub can briefly omit a camera when another stream closes.
+    // Confirm an absence before invalidating checked stills or restarting a rig.
+    const serial=epoch;
+    if((active||inSetup)&&before.size){
+      const ids=new Set((await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput').map(d=>d.deviceId));
+      if([...before].some(id=>!id.startsWith('wifi:')&&!ids.has(id)))await new Promise(r=>setTimeout(r,950));
+      if(ticket!==inventoryTicket||serial!==epoch)return;
+      if(occupied())return scheduleInventory(ticket);
+    }
     await enumerate();reportDiscovery();render();
+    if(serial!==epoch||occupied())return;
     const added=new Set(devices.filter(d=>d.present!==false&&!before.has(d.deviceId)).map(d=>d.deviceId));
     if(!added.size)return;
     for(const id of failedInputs)added.delete(id);
     if(active&&wanted&&enabledSlots().some(s=>added.has(s.deviceId)))await start(true,added);
     else if(inSetup&&!active&&[...added].some(id=>!attempted.has(id)))await discover(added);
   }
-  navigator.mediaDevices?.addEventListener('devicechange',()=>{
-    clearTimeout(deviceTimer);deviceTimer=setTimeout(()=>changedDevices().catch(e=>{error=e.message;render();}),600);
-  });
+  navigator.mediaDevices?.addEventListener('devicechange',()=>scheduleInventory(++inventoryTicket));
   function resume(){if(active)void poll();}
   
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume();});

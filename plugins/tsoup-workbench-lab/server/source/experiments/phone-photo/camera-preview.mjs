@@ -7,7 +7,8 @@ export function phoneCameraPreview({post,refresh}){
   dialog.innerHTML='<header><h2 id="cameraPreviewTitle"></h2><button type="button" id="closeCameraPreview"></button></header><label><span id="cameraPreviewLabel"></span><select id="previewCamera"></select><button type="button" id="retryCameraPreview"></button></label><p id="previewCameraDescription" class="hint"></p><div class="preview-image"><img id="liveCameraImage" hidden><p id="cameraPreviewStatus" role="status"></p></div><p id="cameraPreviewHelp" class="hint"></p>';
   document.body.append(dialog);const $=id=>document.getElementById(id),select=$('previewCamera'),image=$('liveCameraImage'),status=$('cameraPreviewStatus');
   let state,request=null,timer,generation=0,url=null,lastFrame=0,watchdog,opening=false;
-  const slots=c=>c?.configuredCameras?.length?c.configuredCameras:c?.cameras||[];
+  // The controller is visible to the human, including while dealing.
+  const slots=c=>(c?.configuredCameras?.length?c.configuredCameras:c?.cameras||[]).filter(s=>s.role==='table');
   const mapping=c=>JSON.stringify([c?.revision,slots(c).map(s=>[s.id,s.role,s.owner])]);
   // Follow the selected view, including its private owner, across PC edits.
   function replacement(old,cams){
@@ -20,7 +21,7 @@ export function phoneCameraPreview({post,refresh}){
     button.textContent=t('Cameras · live view');$('cameraPreviewTitle').textContent=t('Set up cameras');$('closeCameraPreview').textContent=t('Done');$('cameraPreviewLabel').textContent=t('Choose a camera');
     image.alt=t('Live camera view');$('cameraPreviewHelp').textContent=t('One camera at a time, on both screens. Preview stays on your Wi-Fi; it is not saved or sent to the AI.');
     const cams=state?.cameras,options=slots(cams);
-    button.hidden=false;select.disabled=!cams?.online||!options.length;$('retryCameraPreview').disabled=false;$('retryCameraPreview').textContent=t('Retry');
+    button.hidden=!options.length;select.disabled=!cams?.online||!options.length;$('retryCameraPreview').disabled=false;$('retryCameraPreview').textContent=t('Retry');
     const key=JSON.stringify([options,state?.players,currentLocale()]);if(select.dataset.options!==key){const previous=select.value;select.replaceChildren(...options.map((c,i)=>new Option(cameraLabel(c,id=>state?.players?.opponents?.find(p=>p.id===id)?.name||id.replace('ai-','AI ')),c.id)));if(options.some(c=>c.id===previous))select.value=previous;select.dataset.options=key;}
     $('previewCameraDescription').textContent=select.selectedOptions[0]?.textContent||'';
     if(dialog.open&&!cams?.online){clearImage();status.textContent=t('Enable cameras on the computer first.');}
