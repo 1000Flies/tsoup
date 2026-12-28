@@ -31894,7 +31894,7 @@ var require_saxes = __commonJS({
 });
 
 // experiments/mcp-workbench/release-version.mjs
-var version = "0.90.9";
+var version = "0.90.10";
 var displayVersion = version.replace(/\.0$/, "");
 
 // experiments/mcp-workbench/wave-delta.mjs
@@ -130768,10 +130768,17 @@ async function cameraRig(directory, { savePhoto, current, now = Date.now, timeou
     },
     previewStart(d) {
       if (d?.cameraRevision != null && d.cameraRevision !== config2.revision) throw fail7("Camera settings changed. Reload this page.");
-      if (!active().some((s) => s.id === d?.cameraId && s.role === "table")) throw fail7("Choose an enabled table camera.");
+      const slot = active().find((s) => s.id === d?.cameraId);
+      if (!slot) throw fail7("Choose an enabled camera.");
+      if (slot.role === "ai_cards" && (d.cameraRevision !== config2.revision || d.privateOwner !== slot.owner || d.deviceKey !== describeCamera(slot).deviceKey))
+        throw fail7("Camera settings changed. Reload this page.");
       return preview.start(d);
     },
-    previewRead: (d) => preview.read(d),
+    previewRead(d) {
+      const state = preview.read(d);
+      if (state.status === "error" && active().some((s) => s.id === state.cameraId && !s.deviceId.startsWith("wifi:"))) state.status = "stalled";
+      return state;
+    },
     previewStop: (d) => preview.stop(d),
     async previewFrame(d) {
       checkOwner(d);

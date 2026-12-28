@@ -264,8 +264,8 @@ export const guide = {
       "Όταν υπάρχουν, προεπιλέγονται μία κάμερα τραπεζιού και μία ιδιωτική ανά αντίπαλο. Έλεγξε τους ρόλους. Όλοι οι αντίπαλοι βλέπουν κάθε ενεργή κάμερα τραπεζιού."
     ],
     [
-      "Cover hidden cards before checking the snapshots. Select Next to open or resume the table. Only table cameras appear in the controller live view. If a preview fails, close other camera apps and select Refresh cameras to try again.",
-      "Κάλυψε τις κρυφές κάρτες πριν ελέγξεις τις εικόνες. Πάτησε Επόμενο για να ανοίξεις ή να συνεχίσεις την παρτίδα. Στη ζωντανή προβολή του χειριστηρίου εμφανίζονται μόνο οι κάμερες του ταμπλό. Αν αποτύχει η λήψη, κλείσε άλλες εφαρμογές που χρησιμοποιούν την κάμερα και πάτησε Ανανέωση καμερών."
+      "Cover hidden cards before adjusting a camera. In Live view, choose the table or any private hand. Previewing a camera does not send a photo.",
+      "Κάλυψε τις κρυφές κάρτες πριν ρυθμίσεις μια κάμερα. Στη ζωντανή προβολή διάλεξε το τραπέζι ή οποιοδήποτε ιδιωτικό χέρι. Η προεπισκόπηση δεν στέλνει φωτογραφία."
     ]
   ],
   "connections": [

@@ -73,9 +73,19 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
     cancelCapture(d){if(pending&&pending.id===d.captureId&&pending.session===d.session)rejectPending('CANCELLED');return {ok:true};},
     previewStart(d){
       if(d?.cameraRevision!=null&&d.cameraRevision!==config.revision)throw fail('Camera settings changed. Reload this page.');
-      if(!active().some(s=>s.id===d?.cameraId&&s.role==='table'))throw fail('Choose an enabled table camera.');
+      const slot=active().find(s=>s.id===d?.cameraId);
+      if(!slot)throw fail('Choose an enabled camera.');
+      // Private preview must be an explicit selection of this assignment.
+      // Old controllers that only knew the table cannot open a reassigned slot.
+      if(slot.role==='ai_cards'&&(d.cameraRevision!==config.revision||
+        d.privateOwner!==slot.owner||d.deviceKey!==describeCamera(slot).deviceKey))
+        throw fail('Camera settings changed. Reload this page.');
       return preview.start(d);
-    },previewRead:d=>preview.read(d),previewStop:d=>preview.stop(d),
+    },previewRead(d){
+      const state=preview.read(d);
+      if(state.status==='error'&&active().some(s=>s.id===state.cameraId&&!s.deviceId.startsWith('wifi:')))state.status='stalled';
+      return state;
+    },previewStop:d=>preview.stop(d),
     async previewFrame(d){
       checkOwner(d);const result=preview.publish(d);
       if(result.ok&&d.paced){

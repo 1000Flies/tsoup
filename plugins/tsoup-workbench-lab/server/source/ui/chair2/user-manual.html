@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Install the tsoup! plugin, prepare rules in your browser and play a physical board game using your phone or tablet.">
 <meta name="tsoup-guide-edition" content="plugin-1">
-<meta name="tsoup-guide-revision" content="2026122801">
+<meta name="tsoup-guide-revision" content="2026122805">
 <title>tsoup! — Plugin user guide</title>
 <style>
 :root{color-scheme:light;--paper:#fffef9;--ink:#20352f;--muted:#52665e;--accent:#1b6254;--line:#d8dfd5;--wash:#edf2e9;--soft:#f6f6ef}
@@ -421,13 +421,15 @@ footer{font-size:8pt;padding:15pt 0 0}
 </section>
 <section class="topic-group" aria-label="Equipment and preferences"><h3 class="group-label">Equipment &amp; preferences</h3>
 <details class="topic" id="cameras"><summary><span class="topic-title">Cameras</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
-<p><strong>On your computer,</strong> allow camera access if asked. When you open Cameras, tsoup! takes one fresh snapshot per selected camera, one camera at a time. These checks stay on your computer. The camera closes after each snapshot. When sending photos with multiple computer cameras, tsoup! requests up to 4K for the table and up to 720p for each private hand. Use <span class="ui">Open live view</span> only if you want to see movement.</p>
+<p><strong>On your computer,</strong> allow camera access if asked. When you open Cameras, tsoup! takes one fresh snapshot per selected camera, one camera at a time. These checks stay on your computer. The camera closes after each snapshot. Use <span class="ui">Open live view</span> only if you want to see movement.</p>
 <p><strong>Check privacy before you play.</strong> Match each snapshot to its camera number. tsoup! restores saved roles for recognised cameras. On first setup, one camera covers the table and each remaining opponent can have a private camera. Spare cameras stay off until assigned. For older setups with multiple Table cameras, only the first public view starts enabled. Check the other roles and enable any additional views you want. Check every camera before you continue. If you enable multiple Table views, the board icon sends all of them. A count such as ×2 on a photo button means two camera views, regardless of how many opponents receive them. Table photos are public. Set each private hand to AI cards and choose its owner. Untick any camera you do not want to use. Select <span class="ui">Next · Open table</span> or <span class="ui">Next · Continue match</span>. If a camera has no image, check its connection and select <span class="ui">Refresh cameras</span> or deselect it. In Settings, use <span class="ui">Enable cameras</span> to reconnect outside setup.</p>
 <p>If a camera is unavailable, check the connection on the computer. For public items you can also take a photo on the controller and select the recipient below the preview.</p>
 <p>Computer cameras open one at a time, even after reconnecting. When sending several photos, hold the board and cards still until the last photo is taken. Only the selected preview is live. The other views show their last still image.</p>
-<p><strong>At the table,</strong> adjust the board camera using the controller's live view. Check private camera alignment on the computer using a spare card before dealing. Remove or cover hidden cards before opening camera settings or changing camera roles. <span class="ui">Stop preview</span> freezes the last image. Saved camera choices are reused where available, but you should check them when devices change.</p>
+<p><strong>To adjust a camera,</strong> use <span class="ui">Cameras · live view</span> on the controller or <span class="ui">Open live view</span> on the computer. Choose the table or any enabled private hand. Cover hidden cards or use a spare card while adjusting the frame. Both screens follow the selected camera when both previews are open. Watching a live view sends no photo to an opponent and leaves the camera’s role and owner unchanged.</p>
 <p>Opening the camera on your phone opens the phone's camera. It does not select the webcam connected to the computer.</p>
-<p>If several cameras disappear together, try connecting one directly to a separate USB port on the computer. If a camera is busy, stop previews or close tables in other windows and close any other app using that camera. Select <span class="ui">Refresh cameras</span> for a new check. If a snapshot fails, tsoup! clears the image and shows a message. It does not keep retrying. Use <span class="ui">Close table</span> when you finish to release the table's cameras.</p>
+<p>Setup snapshots and live previews use smaller images. For moves, tsoup! requests the highest resolution each computer camera reports, including private hand cameras. The Live! Cam Sync 1080p (041e:409f) uses USB compatibility mode for previews. The order in which cameras open can differ from their numbers on screen.</p>
+<p>When an enabled USB camera reconnects, tsoup! checks it automatically. If several return together, it checks them one at a time. In setup, wait for the fresh snapshots, check each private hand’s owner and choose <span class="ui">Next</span>. During play, the camera check does not send a move or a photo to an opponent.</p>
+<p>If several cameras disappear together, try connecting one directly to a separate USB port on the computer. If a camera is busy, stop previews or close tables in other windows and close any other app using that camera. Select <span class="ui">Refresh cameras</span> for a new check. If the connection keeps dropping, automatic checks pause. Once the connection is stable, choose <span class="ui">Refresh cameras</span>. Use <span class="ui">Close table</span> when you finish to release the table's cameras.</p>
 </div></details>
 <details class="topic" id="microphones"><summary><span class="topic-title">Dictate on your phone or tablet</span><span class="disclosure-mark" aria-hidden="true">+</span></summary><div class="topic-body">
 <p>Before you open the table, choose <span class="ui">AI language</span> at the top of the Opponent screen on your computer. The list starts with your Windows languages. This choice controls dictation and the AI’s written and spoken replies for everyone at the table. The interface language stays independent.</p>
@@ -760,8 +762,8 @@ footer{font-size:8pt;padding:15pt 0 0}
         "Όταν υπάρχουν, προεπιλέγονται μία κάμερα τραπεζιού και μία ιδιωτική ανά αντίπαλο. Έλεγξε τους ρόλους. Όλοι οι αντίπαλοι βλέπουν κάθε ενεργή κάμερα τραπεζιού."
       ],
       [
-        "Cover hidden cards before checking the snapshots. Select Next to open or resume the table. Only table cameras appear in the controller live view. If a preview fails, close other camera apps and select Refresh cameras to try again.",
-        "Κάλυψε τις κρυφές κάρτες πριν ελέγξεις τις εικόνες. Πάτησε Επόμενο για να ανοίξεις ή να συνεχίσεις την παρτίδα. Στη ζωντανή προβολή του χειριστηρίου εμφανίζονται μόνο οι κάμερες του ταμπλό. Αν αποτύχει η λήψη, κλείσε άλλες εφαρμογές που χρησιμοποιούν την κάμερα και πάτησε Ανανέωση καμερών."
+        "Cover hidden cards before adjusting a camera. In Live view, choose the table or any private hand. Previewing a camera does not send a photo.",
+        "Κάλυψε τις κρυφές κάρτες πριν ρυθμίσεις μια κάμερα. Στη ζωντανή προβολή διάλεξε το τραπέζι ή οποιοδήποτε ιδιωτικό χέρι. Η προεπισκόπηση δεν στέλνει φωτογραφία."
       ]
     ],
     "connections": [
