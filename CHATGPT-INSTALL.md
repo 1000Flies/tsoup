@@ -16,7 +16,8 @@ Finish your turn, save your match and close the table.
 1. Download the [latest ChatGPT ZIP](https://github.com/1000Flies/tsoup/releases/latest) and keep it zipped.
 2. Open [Plugins on the ChatGPT website](https://chatgpt.com/plugins) with the same account and workspace you use on desktop. Select your existing **tsoup!** plugin.
 3. Choose **Upload new version**. If it’s hidden, open **••• → Edit**, then open **•••** again in the editor and select **Upload new version**.
-4. Select the new ZIP, review the changes and confirm the update. Restart ChatGPT Desktop.
+4. Select the new ZIP, review the changes and confirm the update.
+5. In ChatGPT Desktop, choose **Quit**, then **reopen the app** to load the update. Closing the window alone may leave the old version running.
 
 If you can’t find **Upload new version**, check your workspace and editing permissions. For a marketplace installation, follow [Marketplace update](#marketplace-update).
 
@@ -26,13 +27,15 @@ Choose **Codex → This computer**. In a new chat, send **Open tsoup!** and chec
 
 Use this method only if you prefer a marketplace installation. Keep using the same method for updates.
 
-Open **Codex → This computer** and paste one message below. Allow the requested download and installation. You don't need a GitHub account or a separate Git installation. If your desktop app asks for a restart, reopen it and send **Open tsoup!** in a new chat.
+Open **Codex → This computer** and paste one message below. Allow the requested download and installation. You don't need a GitHub account or a separate Git installation.
 
 ### Marketplace install
 
 ```text
 Install tsoup! for me on this Windows PC. Follow the Install procedure at https://raw.githubusercontent.com/1000Flies/tsoup/main/CHATGPT-INSTALL.md using the official 1000Flies/tsoup repository. Handle the files and commands for me. If Git is missing, use the ZIP method. Confirm the installed version.
 ```
+
+If prompted during the first install, restart ChatGPT Desktop. In a new chat, send **Open tsoup!**
 
 ### Marketplace update
 
@@ -41,6 +44,8 @@ Save and close your table first.
 ```text
 Update tsoup! for me on this Windows PC. Follow the Update procedure at https://raw.githubusercontent.com/1000Flies/tsoup/main/CHATGPT-INSTALL.md using the official 1000Flies/tsoup repository. Keep my library, matches and sign-ins. Handle the files and commands for me. Report the previous and installed versions.
 ```
+
+In ChatGPT Desktop, choose **Quit**, then **reopen the app** to load the update. Closing the window alone may leave the old version running. In a new **Codex → This computer** chat, send **Open tsoup!** and check the version in the browser footer.
 
 ## Instructions for Codex
 
@@ -64,4 +69,4 @@ For a new install, put the staged folder at the managed source path above, only 
 
 ### Complete installation
 
-Run `codex plugin add tsoup-workbench-lab@tsoup-workbench-lab --json`. Check command results, installedPath and version against the downloaded manifest. Report an unchanged version as already current. Distinguish installed files from a running plugin. If tools are available, verify tool discovery and a harmless manual_url call. Otherwise explain how to open a fresh Codex chat and send **Open tsoup!**. Do not start a match.
+Run `codex plugin add tsoup-workbench-lab@tsoup-workbench-lab --json`. Check command results, installedPath and version against the downloaded manifest. Report an unchanged version as already current. Distinguish installed files from a running plugin. After an update, remind the user to choose **Quit** in ChatGPT Desktop and reopen the app before checking the running version. If tools are available, verify tool discovery and a harmless manual_url call. Otherwise explain how to open a fresh Codex chat and send **Open tsoup!**. Do not start a match.
