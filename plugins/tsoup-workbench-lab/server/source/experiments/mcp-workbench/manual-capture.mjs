@@ -1,7 +1,16 @@
-// A manual reply is scoped to the current request, never to the selected tab.
+// Setup has no input phase. Authorize only seats that spoke in the last
+// completed discussion, never a partial response, silent pass or older tab.
+export function setupSpeakers(event){
+ if(!event?.setupDiscussion||event.snapshotOnly)return [];
+ return (event.chatReplies||[event]).filter(r=>r.actor&&r.answer?.message?.trim()&&
+   (!event.audience||event.audience==='public'||event.audience===r.actor)).map(r=>r.actor);
+}
+
 export function requestedSlots(state,d,seat,slots){
+ const setup=state.tableSetup?.active;
  if(!state.lastEventId||d.requestEvent!==state.lastEventId||d.audience!==seat||
-    d.trigger!=='extra'||state.phase!=='input'||!state.allowed?.includes('info'))return false;
+    d.trigger!=='extra'||state.phase!==(setup?'setup':'input')||!state.allowed?.includes(setup?'prepare':'info')||
+    (setup&&!state.reply?.setupActors?.includes(seat)))return false;
  const first=slots.find(s=>s.id===d.cameraId);
  const own=s=>s?.role==='ai_cards'&&(s.owner||'ai-1')===seat;
  return d.handCameraId===undefined?first?.role==='table'||own(first)
@@ -23,7 +32,9 @@ export function validateRequestedBatch(state,item,data){
  if(!data.requestedPhoto&&!data.privateRequest&&!shots.some(s=>s.requestEvent))return;
  const event=state.events.at(-1),role=data.privateRequest||'table';
  const roles={table:['table'],hand:['ai_cards'],both:['table','ai_cards']};
- check(event&&state.phase==='input'&&item.kind==='info'&&item.actor&&item.actor===item.audience&&
+ const setup=item.setupDiscussion&&state.phase==='setup'&&item.kind==='prepare'&&
+    data.requestId===event?.id&&setupSpeakers(event).includes(item.actor);
+ check(event&&(setup||!item.setupDiscussion&&state.phase==='input'&&item.kind==='info')&&item.actor&&item.actor===item.audience&&
     (!data.privateRequest||['hand','both'].includes(data.privateRequest))&&Object.hasOwn(roles,role)&&shots.length===roles[role].length&&shots.length===item.photoIds.length&&
     new Set(item.photoIds).size===shots.length&&(!data.privateRequest||data.requestId===event.id));
  let batch;

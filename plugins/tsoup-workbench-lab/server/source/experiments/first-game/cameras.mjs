@@ -50,8 +50,8 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
     const online=alive(),configured=active(),using=online?configured:[];
     // Remembered assignments are not a request to use cameras. Only a live
     // desktop owner opts in; stopping it or losing its lease restores phone-only play.
-    return {tableOnly:true,handOnly:true,allHands:true,revision:config.revision,configuredCount:configured.length,count:using.length,online,
-      mode:'sequential',captureTimeoutMs:online?Math.max(timeoutMs,5000+using.length*20000):timeoutMs,
+    return {tableOnly:true,handOnly:true,allHands:true,captureExpected:!!owner&&configured.length>0,revision:config.revision,configuredCount:configured.length,count:using.length,online,
+      mode:'sequential',captureTimeoutMs:online?Math.max(timeoutMs,20000+using.length*20000):timeoutMs,
       ready:using.length>0&&using.every(s=>owner.ready.includes(s.id)&&(!s.deviceId.startsWith("wifi:")||remoteAvailable(s.deviceId))),
       missingCameras:configured.filter(s=>!online||!owner.ready.includes(s.id)||(s.deviceId.startsWith('wifi:')&&!remoteAvailable(s.deviceId))).map(describeCamera),
       cameras:using.filter(s=>owner.ready.includes(s.id)&&(!s.deviceId.startsWith("wifi:")||remoteAvailable(s.deviceId))).map(describeCamera),configuredCameras:configured.map(describeCamera)};
@@ -148,13 +148,15 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
       if(d.handCameraId!==undefined&&d.requestEvent===undefined)throw fail('BAD_CAPTURE',400);const old=known(d);if(old)return old;
       checkMatch(d);
       // Also tolerate a handset whose last poll preceded Stop cameras.
-      if(!view().count){if(d.trigger==='extra')throw fail('No photo was taken. Check the camera connection.');return {photos:[],trigger:d.trigger};}
+      if(!view().count){if(d.trigger==='extra'||['setup','prepare'].includes(d.kind))throw fail('No photo was taken. Check the camera connection.');return {photos:[],trigger:d.trigger};}
       if(pending){if(pending.id===d.id&&pending.key===signature(d))return pending.promise;throw fail('Another camera capture is in progress.');}
       if(d.kind!=null&&!['setup','prepare','declare','react','finish','continue','info','next','decline','correct'].includes(d.kind))throw fail('BAD_CAPTURE',400);
       const state=current(),setup=tableSetupActive(state);
       const recipient=setup?(d.audience||'public'):actorFor(state,{kind:d.kind||(state.phase==='handover'?'next':'finish')});
-      if(d.requestEvent!==undefined&&(setup||!requestedSlots(state,d,actorFor(state,{kind:'info'}),active())))throw fail('STALE');
-      const sharedAction=!setup&&d.trigger==='automatic'&&['finish','declare','next','react','info','continue','decline'].includes(d.kind)?d.kind:null;
+      if(d.requestEvent!==undefined&&!requestedSlots(state,d,setup?d.audience:actorFor(state,{kind:'info'}),active()))throw fail('STALE');
+      const sharedAction=d.trigger==='automatic'&&(setup?
+        recipient==='public'&&['setup','prepare'].includes(d.kind):
+        ['finish','declare','next','react','info','continue','decline'].includes(d.kind))?d.kind:null;
       const seats=state.players?.opponents?.map(p=>p.id)||['ai-1'];
       const requested=active().filter(s=>{
         if(d.cameraId)return s.id===d.cameraId||s.id===d.handCameraId;
@@ -165,11 +167,12 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
       });
       const available=s=>owner.ready.includes(s.id)&&(!s.deviceId.startsWith('wifi:')||remoteAvailable(s.deviceId));
       const slots=d.trigger==='automatic'?requested.filter(available):requested;
-      if(sharedAction&&slots.length!==requested.length)throw fail('Check the camera connection.');
+      const requireAll=!!sharedAction||d.trigger==='automatic'&&(setup||['setup','prepare'].includes(d.kind));
+      if(requireAll&&(!requested.length||slots.length!==requested.length))throw fail('Check the camera connection.');
       if(!slots.length)return {photos:[],trigger:d.trigger};
       if(!slots.every(s=>owner.ready.includes(s.id)&&(!s.deviceId.startsWith('wifi:')||remoteAvailable(s.deviceId))))throw fail('Cameras are not ready. Enable them on the computer.');
       let resolve,reject;const promise=new Promise((yes,no)=>{resolve=yes;reject=no;});
-      const job={...d,sharedAction,slots,key:signature(d),promise,resolve,reject,started:now(),processing:false};
+      const job={...d,sharedAction,requireAll,slots,key:signature(d),promise,resolve,reject,started:now(),processing:false};
       job.timer=setTimeout(()=>{if(pending===job)rejectPending('Camera capture timed out. Keep the desktop page open and try again.');},view().captureTimeoutMs);
       pending=job;wake();return promise;
     },
@@ -181,7 +184,7 @@ export async function cameraRig(directory,{savePhoto,current,now=Date.now,timeou
       if(d.error){rejectPending('A camera could not take a photo. Check the cameras on the computer.');return {ok:false};}
       const failed=d.failed||[];
       if(!Array.isArray(failed)||new Set(failed).size!==failed.length||failed.some(id=>!job.slots.some(s=>s.id===id))||failed.length&&job.trigger!=='automatic')throw fail('Incomplete camera capture.',400);
-      if(job.sharedAction&&failed.length){rejectPending('A camera could not take a photo. Check the cameras on the computer.');return {ok:false};}
+      if(job.requireAll&&failed.length){rejectPending('A camera could not take a photo. Check the cameras on the computer.');return {ok:false};}
       const slots=job.slots.filter(s=>!failed.includes(s.id));
       if(!Array.isArray(d.photos)||d.photos.length!==slots.length||new Set(d.photos.map(p=>p.cameraId)).size!==slots.length)throw fail('Incomplete camera capture.',400);
       // Validate every image before persisting any of the batch.

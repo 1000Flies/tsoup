@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Install the tsoup! plugin, prepare rules in your browser and play a physical board game using your phone or tablet.">
 <meta name="tsoup-guide-edition" content="plugin-1">
-<meta name="tsoup-guide-revision" content="2026122805">
+<meta name="tsoup-guide-revision" content="2026123002">
 <title>tsoup! — Plugin user guide</title>
 <style>
 :root{color-scheme:light;--paper:#fffef9;--ink:#20352f;--muted:#52665e;--accent:#1b6254;--line:#d8dfd5;--wash:#edf2e9;--soft:#f6f6ef}
@@ -259,7 +259,7 @@ footer{font-size:8pt;padding:15pt 0 0}
 <ol class="simple-steps">
 <li><span class="step-number" aria-hidden="true">1</span><h3>Open tsoup!</h3><p>Open <strong>ChatGPT Desktop</strong> and choose <span class="ui">Codex → This computer</span>, or open <strong>Claude Desktop</strong>.</p><p>In either app, start a new chat and send <strong>Open tsoup!</strong></p><a href="#install">First time? Install the plugin</a></li>
 <li><span class="step-number" aria-hidden="true">2</span><h3>Choose your game</h3><p>In your browser, select <span class="ui">Play → Create match</span>. Choose a prepared game, enter your name and choose your AI opponents.</p><p>Empty library? <a href="#import">Import a .tsoup game</a> or <a href="#prepare">prepare a game from files</a>.</p><a href="#new-match">Set up a match</a></li>
-<li><span class="step-number" aria-hidden="true">3</span><h3>Connect your controller</h3><p>Put your phone or tablet on the same local network as your computer. Scan the QR code and allow local-network access if asked. Your language and voices were set on the previous Opponent screen.</p><p>Without a webcam, select <span class="ui">Open table using phone photos</span>. Photos are optional. With a webcam, check the fresh snapshot on the computer and select <span class="ui">Next · Open table</span>. Aim it at the table using your controller’s live view.</p><a href="#phone-controller">Connect a phone or tablet</a></li>
+<li><span class="step-number" aria-hidden="true">3</span><h3>Connect your controller</h3><p>For Android, try <span class="ui">Standard connection</span> first. For iPhone or iPad, or if Android cannot connect, choose <span class="ui">Alternative connection</span>. Use the same Wi-Fi, scan the QR code shown on the computer and tap the link. Allow local access if asked. Your language and voices were set on the previous Opponent screen.</p><p>Without a webcam, select <span class="ui">Open table using phone photos</span>. Photos are optional. With a webcam, check the fresh snapshot on the computer and select <span class="ui">Next · Open table</span>. Aim it at the table using your controller’s live view.</p><a href="#phone-controller">Connect a phone or tablet</a></li>
 <li><span class="step-number" aria-hidden="true">4</span><h3>Set the table. Play.</h3><p>Follow the game's setup instructions. Tell the AI about any choices or changes it needs to know. When everyone is ready, select <span class="ui">Start playing</span>.</p><p>Describe your move on the controller, check the text and send it. Carry out the AI's moves on the board.</p><a href="#turns">Your turn and the AI's turn</a></li>
 </ol>
 <p class="flow-note">The chat opens tsoup! and reports whether it loaded. Use the external browser for the library and table. Use your controller for moves.</p>
@@ -318,7 +318,10 @@ footer{font-size:8pt;padding:15pt 0 0}
 <p>If there is no QR code, check the network profile on the computer. Open <span class="ui">Settings → Network &amp; internet → Wi-Fi or Ethernet</span> and select the connected network. Choose <span class="ui">Private</span> only on a trusted home network. On a shared, public or managed network, switch to a trusted private network instead. Connect the controller to that same network and select <span class="ui">Check again</span>.</p>
 <p>If <span class="ui">Allow controller connection</span> appears on the computer, select it and approve the Windows prompt. This allows the controller on your private local network. If a previous Windows prompt blocked this app, select <span class="ui">Repair controller connection</span> and approve the prompt. The repair only adjusts the controller ports in the matching private Windows app rule. Custom rules and managed policies stay unchanged. Keep your firewall on.</p>
 <p>The controller page does not require a separate ChatGPT login. Signing in to the same Google account on both devices does not pair them; the QR code does.</p>
-<p>The QR code loads the controller interface from a secure website. It exchanges moves and photos with the computer over the local network. AI requests still use your provider over the internet. The controller page and desktop plugin can be updated separately. If a control is missing after an update, finish sending drafts and scan the current QR code again.</p>
+<p><strong>Standard connection</strong> Start here on Android. Scan the Android QR code and tap the link. Allow local network access if asked.</p>
+<p><strong>Alternative connection</strong> Use this option for iPhone or iPad, or if Android cannot connect with the first option. Select <span class="ui">Alternative connection</span> on the computer, scan the new QR code and tap the link.</p>
+<p>Keep both devices on the same home network. The standard connection uses your local network. The alternative connection uses an online service to exchange encrypted connection details. After pairing, that connection closes. WebRTC carries photos, live previews, audio and commands directly between the devices. The service can see when devices pair and their network addresses. Pairing again after a disconnection needs Internet access. Allow local network access if asked. Keep the computer tab open. Select <span class="ui">Stop this link</span> to revoke the QR. If your network isolates devices or pairing fails, use the controller on the computer.</p>
+<p>The QR code loads the controller interface from a secure website. AI requests still use your provider over the internet. The controller page and desktop plugin can be updated separately. If a control is missing after an update, finish sending drafts and scan the current QR code again.</p>
 <p>Keep the controller visible while playing. If its screen sleeps, wake it, return to the page and let it reconnect. Use the computer's current QR if you need to connect again.</p>
 <p><a href="#connection-help">If it stays on Connecting or shows a network timeout</a></p>
 </div></details>
@@ -541,7 +544,7 @@ footer{font-size:8pt;padding:15pt 0 0}
 <script type="application/json" id="tsoup-help-data">
 {
   "version": "plugin-guide-1",
-  "reviewed": "2026-12-28",
+  "reviewed": "2026-12-30",
   "guide": {
     "home": [
       [
@@ -828,8 +831,8 @@ footer{font-size:8pt;padding:15pt 0 0}
     ],
     "phone": [
       [
-        "Scan the current QR on your phone or tablet, on the same local network as the computer. Allow local-network access when asked.",
-        "Σκάναρε το τωρινό QR στο κινητό ή tablet, στο ίδιο τοπικό δίκτυο με τον υπολογιστή. Επίτρεψε πρόσβαση στο τοπικό δίκτυο όταν ζητηθεί."
+        "On Android, try Standard connection first. For iPhone / iPad, or if Android cannot connect, choose Alternative connection on the computer. Use the same Wi-Fi, scan the displayed QR code and tap the link.",
+        "Στο Android δοκίμασε πρώτα την «Κανονική σύνδεση». Για iPhone / iPad ή αν δεν συνδέεται το Android, επίλεξε «Εναλλακτική σύνδεση» στον υπολογιστή. Συνδέσου στο ίδιο Wi-Fi, σκάναρε τον κωδικό QR που εμφανίζεται και πάτησε τον σύνδεσμο."
       ],
       [
         "Finish setup on the computer. Press Open table for a new match or Continue match to resume. The controller opens automatically.",

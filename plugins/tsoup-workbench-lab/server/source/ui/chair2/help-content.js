@@ -1,6 +1,6 @@
 // Generated from Development/tsoup-web/quick-guide.html. Do not edit.
 export const version = "plugin-guide-1";
-export const reviewed = "2026-12-28";
+export const reviewed = "2026-12-30";
 export const guide = {
   "home": [
     [
@@ -290,8 +290,8 @@ export const guide = {
   ],
   "phone": [
     [
-      "Scan the current QR on your phone or tablet, on the same local network as the computer. Allow local-network access when asked.",
-      "Σκάναρε το τωρινό QR στο κινητό ή tablet, στο ίδιο τοπικό δίκτυο με τον υπολογιστή. Επίτρεψε πρόσβαση στο τοπικό δίκτυο όταν ζητηθεί."
+      "On Android, try Standard connection first. For iPhone / iPad, or if Android cannot connect, choose Alternative connection on the computer. Use the same Wi-Fi, scan the displayed QR code and tap the link.",
+      "Στο Android δοκίμασε πρώτα την «Κανονική σύνδεση». Για iPhone / iPad ή αν δεν συνδέεται το Android, επίλεξε «Εναλλακτική σύνδεση» στον υπολογιστή. Συνδέσου στο ίδιο Wi-Fi, σκάναρε τον κωδικό QR που εμφανίζεται και πάτησε τον σύνδεσμο."
     ],
     [
       "Finish setup on the computer. Press Open table for a new match or Continue match to resume. The controller opens automatically.",

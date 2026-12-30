@@ -6,7 +6,7 @@ export function phoneCameraPreview({post,refresh}){
   const dialog=document.createElement('dialog');dialog.id='cameraPreviewDialog';
   dialog.innerHTML='<header><h2 id="cameraPreviewTitle"></h2><button type="button" id="closeCameraPreview"></button></header><label><span id="cameraPreviewLabel"></span><select id="previewCamera"></select><button type="button" id="retryCameraPreview"></button></label><p id="previewCameraDescription" class="hint"></p><div class="preview-image"><img id="liveCameraImage" hidden><p id="cameraPreviewStatus" role="status"></p></div><p id="cameraPreviewHelp" class="hint"></p>';
   document.body.append(dialog);const $=id=>document.getElementById(id),select=$('previewCamera'),image=$('liveCameraImage'),status=$('cameraPreviewStatus');
-  let state,request=null,timer,generation=0,url=null,lastFrame=0,watchdog,opening=false;
+  let state,request=null,timer,generation=0,url=null,lastFrame=0,waitingSince=0,watchdog,opening=false;
   const slots=c=>(c?.configuredCameras?.length?c.configuredCameras:c?.cameras||[])
     .filter(s=>s.enabled!==false&&(s.role==='table'||s.role==='ai_cards'));
   const mapping=c=>JSON.stringify([c?.revision,slots(c).map(s=>[s.id,s.role,s.owner,s.deviceKey])]);
@@ -44,8 +44,9 @@ export function phoneCameraPreview({post,refresh}){
     if(dialog.open&&!cams?.online){clearImage();status.textContent=t('Enable cameras on the computer first.');}
   }
   function stop(){tableFallback=false;const old=request;request=null;++generation;clearTimeout(timer);clearInterval(watchdog);clearImage();if(old)void call('previewStop',old,true).catch(()=>{});}
-  async function read(serial){
+  async function read(serial,failures=0){
     if(serial!==generation||!request||!dialog.open)return;
+    let retry=0;
     try{
       const result=await call('previewRead',request);if(serial!==generation)return;
       // The desktop's Open live view button also selects the active stream.
@@ -60,7 +61,8 @@ export function phoneCameraPreview({post,refresh}){
       if(request.version!==result.version){
         clearImage();delete request.after;request.version=result.version;
       }
-      $('retryCameraPreview').hidden=!['error','stalled'].includes(result.status);
+      $('retryCameraPreview').hidden=!['error','stalled'].includes(result.status)&&
+        !(result.status==='opening'&&performance.now()-waitingSince>6500);
       if(result.status!=='live'){clearImage();status.textContent=t(result.error||({opening:'Opening live view…',paused:'Taking photos for the move…',stalled:'Waiting for a fresh camera frame…'}[result.status]||'Camera preview stopped. Reconnect the camera and try again.'));}
       if(result.status==='error'){stop();return;}
       if(result.status==='live'&&result.image){
@@ -70,8 +72,20 @@ export function phoneCameraPreview({post,refresh}){
         if(serial!==generation){URL.revokeObjectURL(next);return;}
         const old=url;url=next;image.src=next;image.hidden=false;if(old)URL.revokeObjectURL(old);lastFrame=performance.now();request.after=result.sequence;image.dataset.sequence=String(result.sequence);image.dataset.camera=result.cameraId;status.textContent=t('Live');
       }
-    }catch(e){if(serial!==generation)return;stop();status.textContent=t(e.message);$('retryCameraPreview').hidden=false;return;}
-    finally{if(serial===generation&&request)timer=setTimeout(()=>read(serial),lastFrame?70:160);}
+    }catch(e){
+      if(serial!==generation)return;
+      // Only reread the same viewer. Never reclaim a stream that the PC
+      // stopped, repeat a capture, or reveal a different assignment.
+      if(failures<2&&dialog.open&&!document.hidden&&
+        (e instanceof TypeError||['TimeoutError','AbortError','EncodingError'].includes(e.name)||
+         ['NETWORK','Direct connection interrupted.','Network request timed out'].includes(e.message))){
+        retry=failures+1;clearImage();delete request.after;
+        status.textContent=t('Waiting for a fresh camera frame…');
+        return;
+      }
+      stop();status.textContent=t(e.message);$('retryCameraPreview').hidden=false;
+    }
+    finally{if(serial===generation&&request)timer=setTimeout(()=>read(serial,retry),retry?250*retry:lastFrame?70:160);}
   }
   async function start(){
     if(!dialog.open||document.hidden)return;
@@ -103,8 +117,13 @@ export function phoneCameraPreview({post,refresh}){
       pendingStart=task.catch(()=>{});
       await task;
       if(serial!==generation){void call('previewStop',{id},true).catch(()=>{});return;}
-      void read(serial);
-      watchdog=setInterval(()=>{if(lastFrame&&performance.now()-lastFrame>2000){clearImage();status.textContent=t('Waiting for a fresh camera frame…');}},400);
+      waitingSince=performance.now();void read(serial);
+      watchdog=setInterval(()=>{
+        if(lastFrame){
+          waitingSince=lastFrame;
+          if(performance.now()-lastFrame>2000){clearImage();status.textContent=t('Waiting for a fresh camera frame…');}
+        }
+      },400);
     }
     catch(e){if(serial===generation){stop();status.textContent=t(e.message);$('retryCameraPreview').hidden=false;}}
   }

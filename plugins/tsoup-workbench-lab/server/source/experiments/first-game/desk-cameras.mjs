@@ -71,6 +71,28 @@ function singleCameraInput({open,valid,releaseDelay=200}){
 }
 
 
+const videoPreviewTracks=new WeakSet();
+async function freshVideoFrame(video,track){
+  // The desktop camera panel can be hidden during a game. Some browsers
+  // stop compositing that video even though the same track keeps decoding.
+  await new Promise((resolve,reject)=>{
+    const time=video.currentTime,count=video.getVideoPlaybackQuality?.().totalVideoFrames;
+    let callback;
+    const finish=ok=>{
+      clearInterval(poll);clearTimeout(timeout);
+      if(callback!=null)video.cancelVideoFrameCallback?.(callback);
+      if(ok&&track.readyState==='live'&&!track.muted&&video.readyState>=2&&video.srcObject?.getVideoTracks().includes(track))resolve();
+      else reject(Error('Waiting for a fresh camera frame…'));
+    };
+    const timeout=setTimeout(()=>finish(false),1600);
+    const poll=setInterval(()=>{
+      if(track.readyState!=='live'||!video.srcObject?.getVideoTracks().includes(track))return finish(false);
+      const progress=count==null?video.currentTime>time:video.getVideoPlaybackQuality().totalVideoFrames>count;
+      if(progress&&video.readyState>=2&&!track.muted)finish(true);
+    },60);
+    callback=video.requestVideoFrameCallback?.(()=>finish(true));
+  });
+}
 async function previewJpeg(video,track){
   try{return await previewFrameJpeg(video,track);}
   catch(e){
@@ -84,8 +106,11 @@ async function previewFrameJpeg(video,track){
   if(track?.readyState!=='live'||track.muted)throw Error('Camera preview stopped. Reconnect the camera and try again.');
   let bitmap;
   try{
-    if(typeof ImageCapture==='function')bitmap=await deadline(new ImageCapture(track).grabFrame(),1500,'Waiting for a fresh camera frame…');
-    else await deadline(new Promise(resolve=>video.requestVideoFrameCallback?video.requestVideoFrameCallback(resolve):setTimeout(resolve,200)),1500,'Waiting for a fresh camera frame…');
+    if(typeof ImageCapture==='function'&&!videoPreviewTracks.has(track)){
+      try{bitmap=await deadline(new ImageCapture(track).grabFrame(),1500,'Waiting for a fresh camera frame…');}
+      catch{videoPreviewTracks.add(track);}
+    }
+    if(!bitmap)await freshVideoFrame(video,track);
     const width=bitmap?.width||video.videoWidth,height=bitmap?.height||video.videoHeight;
     if(!width||!height)throw Error('Waiting for a fresh camera frame…');
     const scale=Math.min(1,960/width,540/height),canvas=document.createElement('canvas');canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
@@ -384,13 +409,13 @@ export function desktopCameras({post}){
   function readyIds(){return rows.filter(r=>r.verified&&!r.error&&enabledSlots().some(s=>s.id===r.id&&s.deviceId===r.verifiedDeviceId&&devices.some(d=>d.deviceId===s.deviceId&&d.present))).map(r=>r.id);}
   const pollBody=()=>({owner,ready:readyIds(),mode:'sequential',previewVersion:remotePreview?.version});
   async function poll(){
-    if(!active||polling)return;polling=true;const serial=epoch;
+    if(!active||polling)return;polling=true;const serial=epoch;let listenAgain=false;
     try{
       // Keep the opted-in assignments visible even if every device is unplugged.
       // Empty readiness allows text/phone-only play and reports the missing views;
       // only an explicit Stop cameras removes the rig from the controller.
       const result=await post('/pc/cameras/poll',{...pollBody(),wait:true});if(serial!==epoch)return;liveState=result;
-      const previousPreview=remotePreview;remotePreview=result.preview||null;
+      listenAgain=!result.job;const previousPreview=remotePreview;remotePreview=result.preview||null;
       if(previousPreview&&!remotePreview&&previewId===previousPreview.cameraId&&!working&&!processing){releaseStreams();appliedPreview=null;}
       if(result.job&&!processing&&!working){
         processing=true;
@@ -400,22 +425,78 @@ export function desktopCameras({post}){
         try{
           await previewTask;if(serial!==epoch)return;
           previewId=null;appliedPreview=null;
-          const photos=[],failed=[];
+          const photos=[],failed=[],batchStarted=performance.now();
           // The ready camera is photographed AFTER the request. No cached still
           // is submitted. Reorder only capture; preserve configured order below.
           const ordered=[...result.job.slots].sort(usbOrder);
           for(const [index,s]of ordered.entries()){
              activity=t('Taking camera photo')+' '+(index+1)+' / '+result.job.slots.length;render();
-             try{photos.push({cameraId:s.id,...await takePhoto(s,serial,'capture')});}catch(e){if(result.job.trigger!=='automatic')throw e;failed.push(s.id);}
+             const take=()=>takePhoto(s,serial,'capture');
+             let started=performance.now();
+             try{
+               photos.push({cameraId:s.id,...await take()});
+             }catch(e){
+               const retryable=!isWifi(s)&&(e.name==='NotReadableError'||e.name==='NotFoundError'||
+                 e.message==='Camera disconnected. Reconnect it and enable cameras again.'||
+                 e.message==='Camera did not deliver a new frame.');
+               if(!retryable||serial!==epoch||!active)throw e;
+               releaseStreams();
+               activity=t('Waiting for the cameras to reconnect…');render();
+               const required=ordered.filter(slot=>!isWifi(slot)).map(slot=>slot.deviceId);
+               const intact=async()=>{
+                 const found=await navigator.mediaDevices.enumerateDevices();
+                 return required.every(id=>found.some(d=>d.kind==='videoinput'&&d.deviceId===id));
+               };
+               const checkJob=async()=>{
+                 if(serial!==epoch||!active)throw e;
+                 const {job}=await post('/pc/cameras/poll',pollBody());
+                 if(serial!==epoch||!active||job?.id!==result.job.id)throw e;
+               };
+               // Do not mistake stale enumeration for a fast reconnection.
+               // Bound recovery to this batch, including any delayed retry.
+               const limit=Math.min(batchStarted+32000,performance.now()+24000);
+               let stable=0,absent=false,done=false,retries=0;
+               while(performance.now()<limit&&serial===epoch&&active){
+                 await new Promise(resolve=>setTimeout(resolve,300));
+                 if(!await intact()){stable=0;absent=true;continue;}
+                 const now=performance.now();stable||=now;
+                 const sensitive=liveSyncProfile(s);
+                 if(sensitive&&now-started<8500)continue;
+                 if(now-stable<(absent?4500:retries?3000:1500))continue;
+                 await checkJob();
+                 if(performance.now()>=limit)break;
+                 retries++;started=performance.now();
+                 try{
+                   photos.push({cameraId:s.id,...await take()});
+                   done=true;break;
+                 }catch(again){
+                   // The first reopen can also reset the group. Start a new
+                   // stability window even when the stale handle fails instantly.
+                   if(!['NotReadableError','NotFoundError'].includes(again.name)||retries>=2)throw again;
+                   absent=false;stable=0;
+                 }
+               }
+               if(!done)throw e;
+               interrupted.delete(s.deviceId);
+             }
            }
           photos.sort((a,b)=>result.job.slots.findIndex(s=>s.id===a.cameraId)-result.job.slots.findIndex(s=>s.id===b.cameraId));
-          if(serial===epoch)await post('/pc/cameras/complete',{owner,id:result.job.id,photos,failed});
-        }catch(e){if(serial===epoch){releaseStreams();error=e.message;await post('/pc/cameras/complete',{owner,id:result.job.id,error:true}).catch(()=>{});}}
-        finally{clearInterval(heartbeat);processing=false;activity='';}
+          if(serial===epoch){await post('/pc/cameras/complete',{owner,id:result.job.id,photos,failed});error='';}
+        }catch(e){if(serial===epoch){releaseStreams();error=errors[e.name]||e.message;
+          for(const slot of result.job.slots)if(!isWifi(slot)&&failedInputs.has(slot.deviceId))interrupted.add(slot.deviceId);
+          if(interrupted.size)scheduleInventory(++inventoryTicket);
+          await post('/pc/cameras/complete',{owner,id:result.job.id,error:true}).catch(()=>{});}}
+        finally{clearInterval(heartbeat);processing=false;activity='';listenAgain=true;}
       }
       render();
     }catch(e){if(serial===epoch&&active){error=e.message;await stop(false);}}
-    finally{polling=false;if(active)timer=setTimeout(poll,10);}
+    finally{
+      polling=false;
+      if(active){
+        if(listenAgain&&serial===epoch){void poll();pumpPreview();}
+        else timer=setTimeout(poll,10);
+      }
+    }
   }
   function liveSyncProfile(s){
     if(isWifi(s))return false;
@@ -448,7 +529,12 @@ export function desktopCameras({post}){
     const capture=kind==='capture',size=nativeSizes.get(s.deviceId);
     const [width,height]=liveSyncProfile(s)||kind==='preview'?[960,540]:[640,360];
     const video={deviceId:{exact:s.deviceId},frameRate:{ideal:capture?30:12}};
+    // The Creative 041e:409f exposes a separate full-size still-friendly
+    // 1920x1080 @ 5 Hz mode. Opening its 30 Hz stream can reset the whole
+    // USB hub on Windows. Do not change aiming, other models or pixel size.
+    const stillMode=capture&&liveSyncProfile(s)&&size?.width===1920&&size.height===1080;
     if(capture){
+      if(stillMode)video.frameRate={exact:5};
       video.width=size?{exact:size.width}:{ideal:16384};
       video.height=size?{exact:size.height}:{ideal:16384};
       video.resizeMode=size?.native?{exact:'none'}:{ideal:'none'};
@@ -456,7 +542,13 @@ export function desktopCameras({post}){
       video.width={ideal:width};video.height={ideal:height};
     }
     let expired=false;
-    const request=requestCamera(serial,{video,audio:false});
+    const request=requestCamera(serial,{video,audio:false}).catch(error=>{
+      // Some driver revisions do not expose that cadence. Only relax the
+      // new frame-rate constraint, keeping the very same device and size.
+      if(!stillMode||expired||serial!==epoch||error.name!=='OverconstrainedError'||
+          (error.constraint&&error.constraint!=='frameRate'))throw error;
+      return requestCamera(serial,{video:{...video,frameRate:{ideal:30}},audio:false});
+    });
     request.then(stream=>{if(expired||serial!==epoch)stopStream(stream);},()=>{});
     try{return await deadline(request,8000,'Camera did not start. Reconnect it and retry this camera.');}
     catch(e){
@@ -541,18 +633,33 @@ export function desktopCameras({post}){
     }
     if(previewId===row.id&&(isWifi(selected().find(s=>s.id===row.id))||streams.get(row.id)?.getVideoTracks().some(t=>t.readyState==='live'&&!t.muted)))return;
     const serial=epoch;working=true;error='';activity='Opening camera preview…';render();
-    try{await takePhoto(selected().find(s=>s.id===row.id),serial,'setup',true);}
+    try{
+      const slot=selected().find(s=>s.id===row.id);
+      if(remote&&!isWifi(slot)){
+        const version=remotePreview?.version;
+        try{await ensureStream(slot,serial,'preview');}
+        catch(e){
+          // A driver can still be releasing the previous stream. One retry
+          // through the existing USB handover delay, for this viewer only.
+          if(e.name!=='NotReadableError'||!active||processing||serial!==epoch||
+            !remotePreview||version!==remotePreview.version||interrupted.has(slot.deviceId)||
+            !readyIds().includes(slot.id))throw e;
+          await ensureStream(slot,serial,'preview');
+        }
+        if(serial===epoch)previewId=row.id;
+      }else await takePhoto(slot,serial,'setup',true);
+    }
     catch(e){if(serial===epoch)error=errors[e.name]||e.message;}
     finally{if(serial===epoch){working=false;activity='';render();if(!remote&&!inSetup)releaseStreams();else if(!remote&&!row.video.hidden)row.box.scrollIntoView({block:'start'});}}
   }
   let failedPreview=null;
   function pumpPreview(){
     if(!remotePreview||!active||processing||working||streamingPreview||failedPreview===remotePreview.version)return;
-    const task=streamPreview();previewTask=task;
+    const version=remotePreview.version,task=streamPreview();previewTask=task;
     void task.then(again=>{
       if(previewTask!==task)return;
       previewTask=null;
-      if(again)pumpPreview();
+      if(again||remotePreview?.version!==version)pumpPreview();
     });
   }
   async function streamPreview(){

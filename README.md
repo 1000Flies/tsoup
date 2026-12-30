@@ -16,8 +16,9 @@ tsoup! is free. You’ll need a Windows PC, internet access and your own paid Ch
 
 1. In a new ChatGPT Desktop chat (**Codex → This computer**) or Claude Desktop chat, send **Open tsoup!**
 2. In your browser, choose **Library → Import package**, select a [prepared game](https://github.com/1000Flies/tsoup-games/releases/tag/prepared-games-tsoup%21) and confirm **Import / update games**. You can also prepare your own game from its rulebook.
-3. Choose **Play → Create match**, pick your opponents and scan the QR code with a tablet or phone on the same network.
-4. Open the table. Dictate a move, listen to the reply and move the pieces for both sides.
+3. Choose **Play → Create match** and pick your opponents. On Android, start with **Standard connection**. For iPhone or iPad, or if Android cannot connect, choose **Alternative connection**. Testing on iPhone and iPad is still pending.
+4. Scan the QR code with your phone or tablet. Keep both devices on the same network and leave the browser tab open on your PC.
+5. Open the table. Dictate a move, listen to the reply and move the pieces for both sides.
 
 ## What happens at the table?
 
